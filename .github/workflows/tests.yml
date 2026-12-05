@@ -1,0 +1,35 @@
+name: tests
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+    branches: [main]
+
+jobs:
+  tests:
+    name: tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the code with full history
+        uses: actions/checkout@v4
+        with:
+          # Full history is needed to check every commit of a pull request.
+          fetch-depth: 0
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Check commit attribution
+        if: github.event_name == 'pull_request'
+        # Check the pull request's own commits, not GitHub's temporary merge commit.
+        run: scripts/check_attribution.sh ${{ github.event.pull_request.base.sha }}..${{ github.event.pull_request.head.sha }}
+
+      - name: Run unit tests (the dataset is not available on GitHub)
+        run: pytest -m "not data"
