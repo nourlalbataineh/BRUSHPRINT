@@ -1,0 +1,21 @@
+# WikiArt archive: licensed and 32 GB, never committed
+Data/
+
+# Generated dataset and large outputs; only the two summary tables are tracked
+output/*
+!output/metadata.csv
+!output/counts.csv
+output_test/
+
+# Python environment and caches
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Review drafts and trained models
+proposed_exclusions*.txt
+*.joblib
+
+# macOS
+.DS_Store
