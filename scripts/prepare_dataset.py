@@ -1,6 +1,6 @@
 """Build a clean, balanced three-painter dataset from the WikiArt archive.
 
-Run from the project folder with:   .venv/bin/python prepare_dataset.py
+Run from the project folder with:   .venv/bin/python scripts/prepare_dataset.py
 
 The script copies images out of the archive, removes unsuitable ones in nine
 ordered steps, and writes the final images plus the tables and figures needed
@@ -32,8 +32,9 @@ from PIL import Image, ImageStat
 # =============================================================================
 
 # Paths are built from this file's location so the script behaves the same no
-# matter which folder it is started from.
-PROJECT_DIR = Path(__file__).resolve().parent
+# matter which folder it is started from. The file lives in scripts/, so the
+# project folder is one level up.
+PROJECT_DIR = Path(__file__).resolve().parent.parent
 WIKIART_DIR = PROJECT_DIR / "Data" / "wikiart"
 LABELS_CSV = WIKIART_DIR / "wclasses.csv"
 
@@ -49,7 +50,7 @@ else:
 
 # This file holds human decisions, so it must live OUTSIDE OUTPUT_DIR:
 # OUTPUT_DIR is wiped on every run and the decisions would be lost.
-MANUAL_EXCLUDE_FILE = PROJECT_DIR / "manual_exclude.txt"
+MANUAL_EXCLUDE_FILE = PROJECT_DIR / "config" / "manual_exclude.txt"
 
 # Exclusions suggested for human confirmation, one "file_name  # reason" per
 # line. They only draw red borders on the review sheets and remove nothing;
