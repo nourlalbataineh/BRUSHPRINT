@@ -1,0 +1,353 @@
+# Images removed in step 3. One file name per line; text after "#" is the
+# reason and is ignored by the script.
+
+# Same work as another file (pHash distance 8-10, checked by eye).
+# The copy named after "same work as" is kept.
+rembrandt_a-beggar-standing-and-leaning-on-a-stick-1632.jpg  # same work as rembrandt_beggar-in-a-high-cap-standing-1629.jpg
+rembrandt_a-peasant-carrying-milk-pales-1650.jpg  # same work as rembrandt_landscape-with-a-fisherman-1652.jpg
+rembrandt_saskia-as-flora-1634-oil-on-canvas-1634.jpg  # same work as rembrandt_flora-1634.jpg
+rembrandt_portrait-of-the-dortrecht-merchant-jacob-trip.jpg  # same work as rembrandt_jacob-tripp.jpg and rembrandt_portrait-of-jacob-trip-1661.jpg
+rembrandt_joris-de-caullery-1632.jpg  # same work as rembrandt_portrait-of-joris-de-caullery-1632.jpg
+rembrandt_landscape.jpg  # same work as rembrandt_stormy-landscape.jpg
+rembrandt_man-in-a-golden-helmet-1669.jpg  # same work as rembrandt_portrait-of-a-man-with-a-golden-helmet-1648.jpg
+rembrandt_minerva.jpg  # same work as rembrandt_minerva-1632.jpg
+rembrandt_portrait-of-a-woman-wearing-a-gold-chain.jpg  # same work as rembrandt_woman-wearing-a-gold-chain-1634.jpg
+rembrandt_self-portrait-drawing-at-a-window.jpg  # same work as rembrandt_self-portrait-drawing-at-a-window-1648.jpg
+rembrandt_the-great-jewish-bride.jpg  # same work as rembrandt_self-portrait-in-a-flat-cap-and-embroidered-dress-1642.jpg
+vincent-van-gogh_gypsum-torso-1886(1).jpg  # same work as vincent-van-gogh_plaster-statuette-of-a-female-torso.jpg
+vincent-van-gogh_man-with-spade-in-a-suburb-of-paris-1887.jpg  # same work as vincent-van-gogh_suburbs-of-paris-1887.jpg
+claude-monet_at-val-saint-nicolas-near-dieppe-in-the-morning.jpg  # same work as claude-monet_cliff-near-dieppe-in-the-morning.jpg (chain of three copies)
+claude-monet_at-val-saint-nicolas-near-dieppe-morning.jpg  # same work as claude-monet_cliff-near-dieppe-in-the-morning.jpg (chain of three copies; low confidence)
+claude-monet_landscape-with-thunderstorm-1.jpg  # same work as claude-monet_landscape-with-thunderstorm.jpg
+claude-monet_spring-1875.jpg  # same work as claude-monet_springtime.jpg
+claude-monet_the-palazzo-ducale.jpg  # same work as claude-monet_not_detected_212141.jpg
+claude-monet_rio-della-salute-03.jpg  # same work as claude-monet_venice-rio-de-santa-salute-1908.jpg (low confidence)
+claude-monet_sun-setting-over-the-seine-at-lavacourt-winter-effect-1880.jpg  # same work as claude-monet_sunset-on-the-seine-at-lavacourt-winter-effect.jpg
+claude-monet_the-marina-at-argenteuil-1872.jpg  # same work as claude-monet_the-basin-at-argenteuil.jpg
+claude-monet_rowboat-on-the-seine-at-jeufosse.jpg  # same work as claude-monet_banks-of-the-seine-at-jenfosse-clear-weather.jpg (low confidence)
+claude-monet_floating-ice-on-the-seine.jpg  # same work as claude-monet_floating-ice-near-vetheuil.jpg (low confidence)
+claude-monet_the-ice-floes.jpg  # same work as claude-monet_floating-ice-on-the-seine-02.jpg (low confidence)
+claude-monet_not_detected_212142.jpg  # same work as claude-monet_waterloo-bridge-1902.jpg (low confidence)
+claude-monet_palazzo-da-mulla.jpg  # same work as claude-monet_palazzo-da-mula-at-venice.jpg (low confidence)
+rembrandt_simeon-with-the-christ-child-in-the-temple.jpg  # same work as rembrandt_circumcision.jpg
+rembrandt_flora.jpg  # same work as rembrandt_saskia-van-uylenburgh-in-arcadian-costume-1635.jpg
+rembrandt_the-virgin-of-sorrow-1661.jpg  # same work as rembrandt_mater-dolorosa-1660.jpg
+rembrandt_portrait-of-an-old-woman.jpg  # same work as rembrandt_mater-dolorosa-1660.jpg (third copy)
+rembrandt_self-portrait-at-the-age-of-34-1640.jpg  # same work as rembrandt_self-portrait-1640.jpg
+rembrandt_the-concert-of-the-state.jpg  # same work as rembrandt_the-unity-agreement-in-the-country.jpg
+vincent-van-gogh_self-portrait-1889-3.jpg  # same work as vincent-van-gogh_self-portrait-1889.jpg
+
+# Not a colour reproduction of an oil painting (see the class rule in README.md).
+# Checked by eye on the low-saturation review sheets.
+vincent-van-gogh_enclosed-field-with-a-sower-in-the-rain-1889-1(1).jpg  # ink or reed-pen drawing
+vincent-van-gogh_montmajour-1888.jpg  # ink or reed-pen drawing
+vincent-van-gogh_a-public-garden-with-people-walking-in-the-rain-1886(1).jpg  # chalk, pencil or charcoal drawing
+vincent-van-gogh_enclosed-field-behind-saint-paul-hospital-1889(1).jpg  # ink or reed-pen drawing
+vincent-van-gogh_the-artist-s-house-in-arles-1888.jpg  # ink or reed-pen drawing
+vincent-van-gogh_wheat-field-with-sheaves-and-arles-in-the-background-1888-1.jpg  # ink or reed-pen drawing
+vincent-van-gogh_farmer-with-straw-hat-1888(1).jpg  # ink or reed-pen drawing
+vincent-van-gogh_church-in-nuenen-with-one-figure(1).jpg  # ink or reed-pen drawing
+vincent-van-gogh_a-fishing-boat-at-sea-1888-3(1).jpg  # ink or reed-pen drawing
+vincent-van-gogh_dog(1).jpg  # ink or reed-pen drawing
+vincent-van-gogh_bush-in-the-park-at-arles-1888(1).jpg  # ink or reed-pen drawing
+vincent-van-gogh_a-fishing-boat-at-sea-1888-1(1).jpg  # ink or reed-pen drawing
+vincent-van-gogh_a-row-of-bare-trees-1889(1).jpg  # chalk, pencil or charcoal drawing
+vincent-van-gogh_garden-with-flowers-1888-2(1).jpg  # ink or reed-pen drawing
+vincent-van-gogh_barn-and-farmhouse(1).jpg  # chalk, pencil or charcoal drawing
+vincent-van-gogh_female-nude-standing-1886(1).jpg  # chalk, pencil or charcoal drawing
+vincent-van-gogh_dead-leaf-and-pod-1890(1).jpg  # chalk, pencil or charcoal drawing
+vincent-van-gogh_a-weather-beaten-pine-tree-1889(1).jpg  # ink or reed-pen drawing
+vincent-van-gogh_a-group-of-pine-trees-near-a-house-1889(1).jpg  # ink or reed-pen drawing
+vincent-van-gogh_a-house-at-auvers-1890(1).jpg  # ink or reed-pen drawing
+vincent-van-gogh_a-sower-and-a-man-with-a-spade-1890(1).jpg  # chalk, pencil or charcoal drawing
+vincent-van-gogh_the-park-at-arles-1889.jpg  # ink or reed-pen drawing
+vincent-van-gogh_landscape-near-montmajour-with-train-1888.jpg  # ink or reed-pen drawing
+vincent-van-gogh_standing-female-nude-seen-from-the-side-1886.jpg  # chalk, pencil or charcoal drawing
+vincent-van-gogh_a-group-of-pine-trees-1889(1).jpg  # ink or reed-pen drawing
+vincent-van-gogh_the-park-at-arles-with-the-entrance-seen-through-the-trees-1888.jpg  # ink or reed-pen drawing
+vincent-van-gogh_bridge-near-the-schenkweg(1).jpg  # monochrome wash drawing (less certain)
+vincent-van-gogh_standing-female-nude-seen-from-the-front-1886.jpg  # pencil drawing with light colouring
+vincent-van-gogh_a-square-in-paris-1886(1).jpg  # monochrome wash drawing (less certain)
+vincent-van-gogh_barn-owl-viewed-from-the-side-1887(1).jpg  # chalk, pencil or charcoal drawing
+vincent-van-gogh_beach-sea-and-fishing-boats-1888(1).jpg  # ink or reed-pen drawing
+vincent-van-gogh_standing-male-and-seated-female-nudes.jpg  # chalk, pencil or charcoal drawing
+vincent-van-gogh_a-fishing-boat-at-sea-1888-2(1).jpg  # ink or reed-pen drawing
+vincent-van-gogh_drawbridge-with-lady-with-parasol-1888(1).jpg  # ink or reed-pen drawing
+rembrandt_faust.jpg  # etching or drypoint print
+rembrandt_lion-resting-1652-1.jpg  # ink and wash drawing
+rembrandt_saskia-looking-out-of-a-window-1635.jpg  # ink and wash drawing
+rembrandt_study-for-one-of-the-syndics-of-the-cloth-guild-1662.jpg  # ink and wash drawing
+rembrandt_the-bastion-in-amsterdam.jpg  # etching or drypoint print
+rembrandt_old-man-with-flowing-beard-looking-down-left.jpg  # etching or drypoint print
+rembrandt_madonna-and-child-in-the-clouds-1641.jpg  # etching or drypoint print
+rembrandt_seated-female-nude.jpg  # etching or drypoint print
+rembrandt_self-portrait-frowning-1630.jpg  # etching or drypoint print
+rembrandt_death-of-the-virgin.jpg  # etching or drypoint print
+rembrandt_peasant-family-on-the-tramp-1652.jpg  # etching or drypoint print
+rembrandt_st-anthonisgate-amsterdam-sun.jpg  # etching or drypoint print
+rembrandt_portrait-of-cornelis-claesz-1640.jpg  # etching or drypoint print
+rembrandt_hansken-1637.jpg  # chalk drawing
+rembrandt_self-portrait-wearing-a-soft-cap-full-face-head-only-1634.jpg  # etching or drypoint print
+rembrandt_studio-scenne-with-sitters-1650.jpg  # etching or drypoint print
+rembrandt_peasant-with-his-hands-behind-his-back-1631.jpg  # etching or drypoint print
+rembrandt_the-stoning-of-st-stephen-1635.jpg  # etching or drypoint print
+rembrandt_beggar-in-a-high-cap-standing-1629.jpg  # etching or drypoint print
+rembrandt_bridge-1645.jpg  # etching or drypoint print
+rembrandt_christ-raises-jairus.jpg  # Bowyer Bible print after Rembrandt, with printed caption
+rembrandt_the-blind-tobit-1651.jpg  # etching or drypoint print
+rembrandt_self-portrait-leaning-forward-bust-1628.jpg  # etching or drypoint print
+rembrandt_old-beggar-woman-with-a-gourd-1629.jpg  # etching or drypoint print
+rembrandt_the-skater-1639.jpg  # etching or drypoint print
+rembrandt_the-blind-fiddler-1631.jpg  # etching or drypoint print
+rembrandt_ragged-peasant-with-his-hands-behind-him-holding-a-stick-1630.jpg  # etching or drypoint print
+rembrandt_beggar-with-his-left-hand-extended-1631.jpg  # etching or drypoint print
+rembrandt_the-golf-player-1654.jpg  # etching or drypoint print
+rembrandt_the-pancake-woman-1635.jpg  # etching or drypoint print
+rembrandt_christ-taken-down.jpg  # Bowyer Bible print after Rembrandt, with printed caption
+rembrandt_diana-at-the-bath-1631.jpg  # etching or drypoint print
+rembrandt_self-portrait-1630.jpg  # etching or drypoint print
+rembrandt_beggar-leaning-on-a-stick-facing-left-1630.jpg  # etching or drypoint print
+rembrandt_self-portrait-in-a-flat-cap-and-embroidered-dress-1642.jpg  # etching or drypoint print
+rembrandt_jan-antonedis-van-der-linden-1665.jpg  # etching or drypoint print
+rembrandt_self-portrait-leaning-on-a-stone-sill-1639.jpg  # etching or drypoint print
+rembrandt_the-angel-appearing-to-the-shepherds-1634.jpg  # etching or drypoint print
+rembrandt_the-baptism-of-the-eunuch-1641.jpg  # etching or drypoint print
+rembrandt_the-blindness-of-tobit-1629.jpg  # etching or drypoint print
+rembrandt_abraham-franz-1656.jpg  # etching or drypoint print
+rembrandt_st-jerome-beside-a-pollard-willow-1648.jpg  # etching or drypoint print
+rembrandt_beggar-woman-leaning-on-a-stick-1646.jpg  # etching or drypoint print
+rembrandt_the-shell-conus-marmoreus-1650.jpg  # etching or drypoint print
+rembrandt_the-ship-of-fortune-1633.jpg  # etching or drypoint print
+rembrandt_the-card-player-1641.jpg  # etching or drypoint print
+rembrandt_the-rat-poison-peddler-the-rat-catcher-1632.jpg  # etching or drypoint print
+rembrandt_woman-sitting-half-dressed-beside-a-stove-1658.jpg  # etching or drypoint print
+rembrandt_the-rest-on-the-flight-1644.jpg  # etching or drypoint print
+rembrandt_beggar-man-and-woman-behind-a-bank.jpg  # etching or drypoint print
+rembrandt_beggar-man-and-beggar-woman-conversing-1630.jpg  # etching or drypoint print
+rembrandt_st-jerome-in-a-dark-chamber.jpg  # etching or drypoint print
+rembrandt_beggar-man-and-woman-1628.jpg  # etching or drypoint print
+rembrandt_ephraim-bonus-the-jew-with-the-banister-1647.jpg  # etching or drypoint print
+rembrandt_medea-or-the-marriage-of-jason-and-creusa-1648.jpg  # etching or drypoint print
+rembrandt_the-flight-into-egypt-a-night-piece-1651.jpg  # etching or drypoint print
+rembrandt_seated-naked-woman-woman-bathing-her-feet-at-a-brook-1658.jpg  # etching or drypoint print
+rembrandt_adam-and-eva-1638.jpg  # etching or drypoint print
+rembrandt_sleeping-puppy-1640.jpg  # etching or drypoint print
+rembrandt_self-portrait-with-plumed-cap-and-lowered-sabre-1634.jpg  # etching or drypoint print
+rembrandt_bust-of-an-old-man-with-a-flowing-beard-the-head-bowed-forward-the-left-shoulder-unshaded-1630.jpg  # etching or drypoint print
+rembrandt_student-at-a-table-by-candlelight-1642.jpg  # etching or drypoint print
+rembrandt_the-persian-1632.jpg  # etching or drypoint print
+rembrandt_landscape-with-a-shepherd-and-a-dog-1653.jpg  # etching or drypoint print
+rembrandt_self-portrait-with-raised-sabre-1634.jpg  # etching or drypoint print
+rembrandt_the-phoenix-or-the-statue-overthrown-1658.jpg  # etching or drypoint print
+rembrandt_four-orientals-seated-under-a-tree-ink-on-paper.jpg  # etching or drypoint print
+rembrandt_the-omval-1645.jpg  # etching or drypoint print
+rembrandt_man-drawing-from-a-cast-1641.jpg  # etching or drypoint print
+rembrandt_the-star-of-the-kings-1651.jpg  # etching or drypoint print
+rembrandt_ledikant-1646.jpg  # etching or drypoint print
+rembrandt_christ-before-pilate-1636.jpg  # etching or drypoint print
+rembrandt_peter-and-john-at-the-gate-of-the-temple-1629.jpg  # etching or drypoint print
+rembrandt_the-flute-player-1642.jpg  # etching or drypoint print
+rembrandt_beggar-with-a-crippled-hand-leaning-on-a-stick-1629.jpg  # etching or drypoint print
+rembrandt_self-portrait-in-a-soft-hat-and-embroidered-cloak-1631.jpg  # etching or drypoint print
+rembrandt_st-jerome-kneeling-in-prayer-looking-down-1635.jpg  # etching or drypoint print
+rembrandt_three-oriental-figures-jacob-and-laban-1641.jpg  # etching or drypoint print
+rembrandt_self-portrait-in-velvet-cap-and-plume-1638.jpg  # etching or drypoint print
+rembrandt_nude-man-seated-on-the-ground-with-one-leg-extended-1646.jpg  # etching or drypoint print
+rembrandt_the-descent-from-the-cross-1633.jpg  # etching or drypoint print
+rembrandt_the-three-trees-1643.jpg  # etching or drypoint print
+rembrandt_beggars-on-the-doorstep-of-a-house-1648.jpg  # etching or drypoint print
+rembrandt_the-entombment-1654.jpg  # etching or drypoint print
+rembrandt_an-old-man-with-a-beard-1630.jpg  # etching or drypoint print
+rembrandt_nude-man-seated-before-a-curtain-1646.jpg  # etching or drypoint print
+rembrandt_the-hog-1643.jpg  # etching or drypoint print
+rembrandt_landscape-with-a-fisherman-1652.jpg  # etching or drypoint print
+rembrandt_st-jerome-praying-1632.jpg  # etching or drypoint print
+rembrandt_st-jerome-reading-1634.jpg  # etching or drypoint print
+rembrandt_self-portrait-in-a-fur-cap-bust-1630.jpg  # etching or drypoint print
+rembrandt_seated-beggar-and-his-dog-1629.jpg  # etching or drypoint print
+rembrandt_a-woman-making-water-1631.jpg  # etching or drypoint print
+rembrandt_christ-at-emmaus-1634.jpg  # etching or drypoint print
+rembrandt_self-portrait-in-a-cap-and-scarf-with-the-face-dark-bust-1633.jpg  # etching or drypoint print
+rembrandt_christ-and-the-woman-of-samaria-among-ruins-1634.jpg  # etching or drypoint print
+rembrandt_portrait-of-clement-de-jonge-1651.jpg  # etching or drypoint print
+rembrandt_self-portrait-with-saskia-1636.jpg  # etching or drypoint print
+rembrandt_negress-lying-down-1658.jpg  # etching or drypoint print
+rembrandt_self-portrait-9.jpg  # etching or drypoint print
+rembrandt_the-raising-of-lazarus-1630-1.jpg  # etching or drypoint print
+rembrandt_landscape-with-a-cow-drinking-1649.jpg  # etching or drypoint print
+rembrandt_jan-cornelis-sylvius-1646.jpg  # etching or drypoint print
+rembrandt_christ-returning-from-the-temple-with-his-parents-1654.jpg  # etching or drypoint print
+rembrandt_the-schoolmaster-1641.jpg  # etching or drypoint print
+rembrandt_the-bull-1650.jpg  # etching or drypoint print
+rembrandt_portrait-of-jan-asselyn-1647.jpg  # etching or drypoint print
+rembrandt_landscape-with-three-huts-1650.jpg  # etching or drypoint print
+rembrandt_joseph-and-potiphar-s-wife-1634.jpg  # etching or drypoint print
+rembrandt_self-portrait-with-long-bushy-hair-1631.jpg  # etching or drypoint print
+rembrandt_a-man-in-an-arboug-1642.jpg  # etching or drypoint print
+rembrandt_the-shell-conus-marmoreus-1650-1.jpg  # etching or drypoint print
+rembrandt_peter-and-john-healing-the-cripple-at-the-gate-of-the-temple-1659.jpg  # etching or drypoint print
+rembrandt_angel-departing-from-the-family-of-tobias-1641.jpg  # etching or drypoint print
+rembrandt_landscape-with-an-obelisk-1650.jpg  # etching or drypoint print
+rembrandt_jesus-christ-s-body-carried-to-the-tomb-1645.jpg  # etching or drypoint print
+rembrandt_the-goldweigher-s-field-1651.jpg  # etching or drypoint print
+rembrandt_a-woman-seated-before-a-dutch-stove-1658.jpg  # etching or drypoint print
+rembrandt_a-beggar-and-a-companion-piece-turned-to-the-left-1634.jpg  # etching or drypoint print
+rembrandt_the-holy-family-with-a-cat-1654.jpg  # etching or drypoint print
+rembrandt_a-jew-with-the-high-cap-1639.jpg  # etching or drypoint print
+rembrandt_an-arched-landscape-with-a-flock-of-sheep-1650.jpg  # etching or drypoint print
+rembrandt_a-cottage-with-white-pales-1642.jpg  # etching or drypoint print
+rembrandt_the-boathouse-called-a-grotto-with-a-brook-1645.jpg  # etching or drypoint print
+rembrandt_the-return-of-the-prodigal-son-1636.jpg  # etching or drypoint print
+rembrandt_landscape-with-a-canal-and-large-boat-1650.jpg  # etching or drypoint print
+rembrandt_jacob-s-dream.jpg  # ink and wash drawing on a mount
+rembrandt_landscape-with-a-man-sketching-a-scene-1645.jpg  # etching or drypoint print
+rembrandt_a-woman-at-the-bath-with-a-hat-beside-her-1658.jpg  # etching or drypoint print
+rembrandt_christ-preaching-1652.jpg  # etching or drypoint print
+rembrandt_christ-at-emmaus-1654.jpg  # etching or drypoint print
+rembrandt_presentation-in-the-temple-1654.jpg  # etching or drypoint print
+rembrandt_the-mill-1641.jpg  # etching or drypoint print
+rembrandt_landscape-with-a-ruined-tower-and-a-clear-foreground-1650.jpg  # etching or drypoint print
+rembrandt_a-beggar-warming-his-hands-over-a-chafing-dish-1630.jpg  # etching or drypoint print
+rembrandt_st-jerome-in-an-italian-landscape-1653.jpg  # etching or drypoint print
+rembrandt_death-of-the-virgin-1639.jpg  # etching or drypoint print
+rembrandt_a-beggar-and-a-companion-piece-turned-to-the-right-1634.jpg  # etching or drypoint print
+rembrandt_the-strolling-musicians-1635.jpg  # etching or drypoint print
+rembrandt_the-triumph-of-mordechai-1641.jpg  # etching or drypoint print
+rembrandt_an-old-woman-sleeping-1635.jpg  # etching or drypoint print
+rembrandt_landscape-with-a-canal-and-swan-1650.jpg  # etching or drypoint print
+rembrandt_the-virgin-with-the-instruments-of-the-passion-1652.jpg  # etching or drypoint print
+rembrandt_the-spanish-gypsy-1644.jpg  # etching or drypoint print
+rembrandt_a-man-with-a-short-beard-and-embroidered-cloak-1631.jpg  # etching or drypoint print
+rembrandt_the-mountebank-1635.jpg  # etching or drypoint print
+rembrandt_rembrandt-s-mother-in-a-black-dress-as-small-upright-print-1631.jpg  # etching or drypoint print
+rembrandt_the-virgin-and-the-child-with-the-cat-and-snake-1654.jpg  # etching or drypoint print
+rembrandt_arnold-tholinx.jpg  # etching or drypoint print
+rembrandt_the-shepards-and-the-family-1644.jpg  # etching or drypoint print
+rembrandt_wittenboogaert-the-gold-weigher-1639.jpg  # etching or drypoint print
+rembrandt_self-portrait-drawing-at-a-window-1648.jpg  # etching or drypoint print
+rembrandt_view-of-amsterdam-1640.jpg  # etching or drypoint print
+rembrandt_a-man-making-water-1631.jpg  # etching or drypoint print
+rembrandt_an-old-man-wearing-a-rich-velvet-cap-1637.jpg  # etching or drypoint print
+rembrandt_an-old-man-seen-from-behind-1631.jpg  # etching or drypoint print
+rembrandt_a-young-woman-reading-1634.jpg  # etching or drypoint print
+rembrandt_samuel-menasseh-ben-israel-1636.jpg  # etching or drypoint print
+rembrandt_christ-seated-disputing-with-the-doctors-1654.jpg  # etching or drypoint print
+rembrandt_abraham-caressing-isaac-1636.jpg  # etching or drypoint print
+rembrandt_a-village-with-a-river-1645.jpg  # etching or drypoint print
+rembrandt_the-shepards-in-the-woods-1644.jpg  # etching or drypoint print
+rembrandt_a-large-landscape-with-a-mill-sail-1641.jpg  # etching or drypoint print
+rembrandt_the-descent-from-the-cross-by-torchlight-1654.jpg  # etching or drypoint print
+rembrandt_self-portrait-in-a-heavy-fur-cap-bust-1631.jpg  # etching or drypoint print
+rembrandt_the-synagogue-1648.jpg  # etching or drypoint print
+rembrandt_self-portrait-open-mouthed-1630.jpg  # etching or drypoint print
+rembrandt_st-jerome-kneeling-1630.jpg  # etching or drypoint print
+rembrandt_a-man-with-a-crucifix-and-chain-1641.jpg  # etching or drypoint print
+rembrandt_rembrandt-s-mother-in-a-widow-s-dress-1632.jpg  # etching or drypoint print
+rembrandt_portrait-of-coppenol-1658.jpg  # etching or drypoint print
+rembrandt_a-beggar-sitting-in-an-elbow-chair-1630.jpg  # etching or drypoint print
+rembrandt_a-landscape-of-irregular-form-1652.jpg  # etching or drypoint print
+rembrandt_a-village-with-a-square-tower-1650.jpg  # etching or drypoint print
+rembrandt_abraham-entertaining-the-angels-1656.jpg  # etching or drypoint print
+rembrandt_jacob-telling-his-dreams-1638.jpg  # etching or drypoint print
+rembrandt_johannes-uijtenbodaerd-1635.jpg  # etching or drypoint print
+rembrandt_rembrandt-s-wife-with-pearls-in-her-hair-1634.jpg  # etching or drypoint print
+rembrandt_king-david-at-prayer-1652.jpg  # etching or drypoint print
+rembrandt_head-and-bust-full-face-1630.jpg  # etching or drypoint print
+rembrandt_christ-driving-the-moneychangers-from-the-temple-1635.jpg  # etching or drypoint print
+rembrandt_a-portrait-of-a-man-with-a-broad-brimmed-hat-and-a-ruff-1638.jpg  # etching or drypoint print
+rembrandt_abraham-and-isaac-1645.jpg  # etching or drypoint print
+rembrandt_the-monk-in-the-cornfield-1646.jpg  # etching or drypoint print
+rembrandt_the-vista-1652.jpg  # etching or drypoint print
+rembrandt_the-beheading-of-john-the-baptist-1640.jpg  # etching or drypoint print
+rembrandt_bust-of-an-old-woman-rembrandt-s-mother-1628.jpg  # etching or drypoint print
+rembrandt_jan-cornelis-sylvius-1634.jpg  # etching or drypoint print
+rembrandt_self-portrait-leaning-forward-listening-1628.jpg  # etching or drypoint print
+rembrandt_a-beggar-with-a-wooden-leg-1630.jpg  # etching or drypoint print
+rembrandt_study-of-jewish-bride.jpg  # etching or drypoint print
+rembrandt_rembrandt-s-mother-seated-looking-to-the-right-1631.jpg  # etching or drypoint print
+rembrandt_an-old-man-with-a-large-beard-1630.jpg  # etching or drypoint print
+rembrandt_the-flight-into-egypt-called-in-the-style-of-elzheimer-1653.jpg  # etching or drypoint print
+rembrandt_jesus-christ-entombed-1654.jpg  # etching or drypoint print
+rembrandt_st-francis-beneath-a-tree-praying-1657.jpg  # etching or drypoint print
+rembrandt_an-artist-drawing-from-the-model-1648.jpg  # etching or drypoint print
+rembrandt_an-old-man-with-a-beard-fur-cap-and-a-velvet-cloak-1632.jpg  # etching or drypoint print
+rembrandt_the-hundred-guilder-print.jpg  # etching or drypoint print
+rembrandt_the-portrait-of-jan-six-1647.jpg  # etching or drypoint print
+rembrandt_saskia-as-st-catherine.jpg  # etching or drypoint print
+rembrandt_self-portrait-in-studio-attire.jpg  # pen drawing
+rembrandt_self-portrait-frowning-bust.jpg  # etching or drypoint print
+rembrandt_study-of-saskia-called-the-great-jewish-bride-1635.jpg  # etching or drypoint print
+rembrandt_esau-selling-his-birthright-to-jacob.jpg  # etching or drypoint print
+rembrandt_abraham-dismissing-hagar-1637.jpg  # etching or drypoint print
+rembrandt_self-portrait-with-a-broad-nose.jpg  # etching or drypoint print
+rembrandt_a-young-man-seated-turned-to-the-left-1637.jpg  # etching or drypoint print
+rembrandt_abraham-s-sacrifice-1655.jpg  # etching or drypoint print
+rembrandt_portrait-of-lieven-willemsz-van-coppenol-1653.jpg  # etching or drypoint print
+rembrandt_jean-lutma-1656.jpg  # etching or drypoint print
+rembrandt_christ-crowned-with-thorns.jpg  # etching or drypoint print
+rembrandt_the-holy-family-1632.jpg  # etching or drypoint print
+rembrandt_the-flight-into-egypt-1630.jpg  # etching or drypoint print
+rembrandt_old-woman-seated-in-a-cottage-with-a-string-of-onions-on-the-wall-1631.jpg  # etching or drypoint print
+rembrandt_christ-and-the-woman-of-samaria-an-arched-print-1658.jpg  # etching or drypoint print
+rembrandt_adam-and-eve.jpg  # etching or drypoint print
+rembrandt_jacob-haring-portrait-the-old-haring-1655.jpg  # etching or drypoint print
+rembrandt_beggar-woman-leaning-on-a-stick-1630.jpg  # ink and wash drawing on a mount
+rembrandt_the-crucifixion-an-oval-plate-1640.jpg  # etching or drypoint print
+rembrandt_an-elephant-1637.jpg  # chalk drawing
+rembrandt_christ-crucified-between-the-two-thieves-three-crosses-1659.jpg  # etching or drypoint print
+rembrandt_saint-francis-praying.jpg  # etching or drypoint print
+rembrandt_cottage-with-wooden-fence-amid-trees.jpg  # pen drawing
+rembrandt_man-pulling-a-rope-1628.jpg  # red chalk drawing
+rembrandt_the-molentje.jpg  # pen drawing
+rembrandt_a-seated-female-nude.jpg  # brown wash drawing
+rembrandt_beggar-man-and-woman-1631.jpg  # pen drawing on a mount
+rembrandt_the-tribute-money-1635-1.jpg  # etching (file title says tribute money, image is a crucifixion)
+rembrandt_self-portrait.jpg  # red chalk drawing
+rembrandt_thomas-jacobsz-haaring-the-younger-1656.jpg  # etching or drypoint print
+rembrandt_the-artist-s-son-titus-1656.jpg  # etching or drypoint print
+rembrandt_beggar-seated-warming-his-hands-at-a-chafing-dish-1630.jpg  # etching; step 6 removed it as a copy, but it would re-enter once its twin is excluded
+rembrandt_pharisees-in-the-temple-jews-in-the-synagogue-1648.jpg  # etching; step 6 removed it as a copy, but it would re-enter once its twin is excluded
+rembrandt_jesus-preaching-called-the-la-tombe-1652.jpg  # etching; step 6 removed it as a copy, but it would re-enter once its twin is excluded
+rembrandt_the-sleeping-herdsman-1644.jpg  # etching; step 6 removed it as a copy, but it would re-enter once its twin is excluded
+rembrandt_the-crucifixion-a-square-small-plate-1634.jpg  # etching; step 6 removed it as a copy, but it would re-enter once its twin is excluded
+rembrandt_jacob-caressing-benjamin-1637.jpg  # etching; step 6 removed it as a copy, but it would re-enter once its twin is excluded
+rembrandt_a-man-playing-cards-1641.jpg  # etching; step 6 removed it as a copy, but it would re-enter once its twin is excluded
+rembrandt_jacob-with-laban-1644.jpg  # etching; step 6 removed it as a copy, but it would re-enter once its twin is excluded
+rembrandt_the-three-cottages-1650.jpg  # etching; step 6 removed it as a copy, but it would re-enter once its twin is excluded
+rembrandt_view-of-omval-near-amsterdam-1645.jpg  # etching; step 6 removed it as a copy, but it would re-enter once its twin is excluded
+rembrandt_the-angel-departing-from-the-family-of-tobias-1641.jpg  # etching; step 6 removed it as a copy, but it would re-enter once its twin is excluded
+rembrandt_st-peter-and-st-john-at-the-entrance-to-the-temple-1649.jpg  # etching; step 6 removed it as a copy, but it would re-enter once its twin is excluded
+rembrandt_the-sense-of-sight.jpg  # black-and-white photograph of a painting
+vincent-van-gogh_gate-in-the-paris-ramparts-1887(1).jpg  # watercolour
+
+# Round 2: saturation 60-80 for Van Gogh and Rembrandt, below 40 for Monet.
+vincent-van-gogh_a-fishing-boat-at-sea-1888(1).jpg  # reed pen drawing (saturation 60.8)
+vincent-van-gogh_barn-owl-viewed-from-the-front-1887(1).jpg  # chalk drawing (saturation 61.3)
+vincent-van-gogh_old-vineyard-with-peasant-woman-1890.jpg  # pen and watercolour drawing (saturation 65.3)
+vincent-van-gogh_harvest-in-provence-at-the-left-montmajour-1888(1).jpg  # reed pen and watercolour drawing (saturation 66.5)
+vincent-van-gogh_enclosed-field-with-a-sower-in-the-rain-1889(1).jpg  # pencil and chalk drawing (saturation 67.8)
+vincent-van-gogh_shed-with-sunflowers-1887.jpg  # pen and watercolour drawing (saturation 75.3)
+vincent-van-gogh_the-zouave-half-length-1888.jpg  # reed pen and watercolour on paper (saturation 79.8)
+rembrandt_the-flight-into-egypt.jpg  # etching (saturation 61.1)
+rembrandt_view-over-the-amstel-from-the-rampart-1650.jpg  # pen and wash drawing (saturation 62.3)
+rembrandt_a-river-with-a-sailing-boat-on-nieuwe-meer.jpg  # pen and wash drawing (saturation 63.8)
+rembrandt_turbaned-soldier-on-horseback-1632.jpg  # pen drawing (saturation 66.6)
+rembrandt_self-portrait-1637.jpg  # pen and brown wash drawing (saturation 67.0)
+rembrandt_the-three-crosses-1653.jpg  # etching and drypoint (saturation 67.9)
+rembrandt_the-mill-on-the-het-blauwhoofd.jpg  # pen and wash drawing (saturation 68.6)
+rembrandt_the-tribute-money-1635.jpg  # etching (saturation 69.2)
+rembrandt_the-circumcision-small-plate.jpg  # etching (saturation 70.6)
+rembrandt_joseph-s-coat-brought-to-jacob-1633.jpg  # etching (saturation 72.9)
+rembrandt_two-thatched-cottages-with-figures-at-the-window.jpg  # pen drawing (saturation 73.0)
+rembrandt_the-barrel-organ-player-polander-standing-with-arms-folded-1631.jpg  # etching (saturation 74.0)
+rembrandt_the-artist-s-father.jpg  # red chalk and wash drawing (saturation 75.6)
+rembrandt_death-appearing-to-a-wedded-couple-from-an-open-grave-1639.jpg  # etching (saturation 76.2)
+rembrandt_a-wooded-road.jpg  # pen drawing (saturation 76.3)
+rembrandt_a-man-seated-at-a-table-covered-with-books-1636.jpg  # pen drawing (saturation 76.5)
+rembrandt_the-adoration-of-the-sheperds-1652.jpg  # etching (saturation 77.5)
+rembrandt_portrait-of-willem-bartholsz-ruyter.jpg  # brush and brown ink drawing (saturation 78.3)
+rembrandt_shah-jahan-and-dara-shikoh.jpg  # pen and wash drawing after a Mughal miniature (saturation 78.9)
+claude-monet_boats-on-the-thames-fog-effect.jpg  # probably pastel: chalky, no brushwork (less certain) (saturation 30.7)
+claude-monet_charing-cross-bridge-study-1901.jpg  # probably pastel study (less certain) (saturation 31.0)
+rembrandt_jesus-and-his-parents-returning-from-jerusalem-1654.jpg  # etching; copy of the-flight-into-egypt that step 6 removed, would re-enter once that is excluded
+rembrandt_the-flight-into-egypt-crossing-a-brook-1654.jpg  # etching; third copy of the same plate, would re-enter the same way
