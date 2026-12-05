@@ -1,0 +1,1027 @@
+image_id,class,artist,title,year,style,genre,width,height,bytes_per_pixel,phash,split
+claude-monet_a-farmyard-in-normandy(1),monet,claude-monet,a farmyard in normandy,,Realism,landscape,1818,1382,0.1216,c69091a0e16ffe9a,train
+claude-monet_andre-lauvray(1),monet,claude-monet,andre lauvray,,Impressionism,portrait,1382,1685,0.1491,beec639125ca8786,train
+claude-monet_antibes-seen-from-the-cape-mistral-wind(1),monet,claude-monet,antibes seen from the cape mistral wind,,Impressionism,landscape,1718,1382,0.1868,c5ecbb1275ad5032,train
+claude-monet_antibes-view-of-the-salis-gardens(1),monet,claude-monet,antibes view of the salis gardens,,Impressionism,landscape,1780,1382,0.1603,81b8abd41cb1f38e,train
+claude-monet_apple-trees-in-blossom-by-the-water(1),monet,claude-monet,apple trees in blossom by the water,,Impressionism,landscape,1382,1903,0.212,8ef0fc07d582d4c9,train
+claude-monet_apple-trees-near-vetheuil(1),monet,claude-monet,apple trees near vetheuil,,Impressionism,landscape,1898,1382,0.1486,c4e69cbb93394307,train
+claude-monet_argenteuil-the-seine(1),monet,claude-monet,argenteuil the seine,,Impressionism,landscape,1706,1382,0.1467,8592635d3e5f0479,train
+claude-monet_arm-of-the-seine-near-vetheuil(1),monet,claude-monet,arm of the seine near vetheuil,,Impressionism,landscape,1882,1382,0.1484,c3f1987f01c39cb4,train
+claude-monet_arriving-at-montegeron(1),monet,claude-monet,arriving at montegeron,,Impressionism,landscape,1382,1946,0.1344,978c8c3f5d30b8e1,train
+claude-monet_banks-of-the-seine-at-jeufosse-autumn,monet,claude-monet,banks of the seine at jeufosse autumn,,Impressionism,landscape,1695,1382,0.2342,c49385b923bc696e,train
+claude-monet_basket-of-graphes-quinces-and-pears-1885,monet,claude-monet,basket of graphes quinces and pears,1885,Impressionism,still_life,1382,1902,0.2599,cdb50da0375aba64,test
+claude-monet_beach-and-cliffs-at-pourville-morning-effect,monet,claude-monet,beach and cliffs at pourville morning effect,,Impressionism,landscape,1650,1382,0.1574,d8af5f6fb50840e0,test
+claude-monet_beach-in-juan-les-pins,monet,claude-monet,beach in juan les pins,,Impressionism,landscape,1723,1382,0.2146,f87803e3e40c9b73,train
+claude-monet_bennecourt,monet,claude-monet,bennecourt,,Impressionism,cityscape,1386,1382,0.181,aded93b2220ae599,train
+claude-monet_blanche-hoschede,monet,claude-monet,blanche hoschede,,Impressionism,portrait,1382,1686,0.21,b478bb918378c987,train
+claude-monet_boat-at-low-tide-at-fecamp,monet,claude-monet,boat at low tide at fecamp,,Impressionism,cityscape,1382,1897,0.2799,e2b55969956703c5,train
+claude-monet_boats-at-rest-at-petit-gennevilliers,monet,claude-monet,boats at rest at petit gennevilliers,,Impressionism,landscape,1682,1382,0.1885,8f919fe51a986439,train
+claude-monet_boats-in-the-pool-of-london-1871,monet,claude-monet,boats in the pool of london,1871,Impressionism,cityscape,2159,1382,0.1512,d5953638a2f34738,train
+claude-monet_boats-lying-at-low-tide-at-facamp,monet,claude-monet,boats lying at low tide at facamp,,Impressionism,cityscape,1382,1727,0.2237,fb8d4023c5b632ce,train
+claude-monet_boats-on-rapair,monet,claude-monet,boats on rapair,,Impressionism,unknown_genre,1382,1820,0.2013,9bc5647e912dc703,test
+claude-monet_boats-on-the-beach-at-etretat,monet,claude-monet,boats on the beach at etretat,,Impressionism,landscape,1729,1382,0.1762,c19e6b4f98274b16,train
+claude-monet_boats-on-the-beach,monet,claude-monet,boats on the beach,,Impressionism,landscape,1998,1382,0.1953,bde1990e364b9172,train
+claude-monet_bordighera-the-house-of-gardener,monet,claude-monet,bordighera the house of gardener,,Impressionism,landscape,1694,1382,0.214,e7e49c384b2b2764,train
+claude-monet_bouquet-of-gadiolas-lilies-and-dasies,monet,claude-monet,bouquet of gadiolas lilies and dasies,,Impressionism,unknown_genre,1382,1845,0.2079,e6ac5bd30c863365,train
+claude-monet_breakup-of-ice,monet,claude-monet,breakup of ice,,Impressionism,landscape,1878,1382,0.2304,c9ada44752cb9a6a,train
+claude-monet_camille-also-known-as-the-woman-in-a-green-dress,monet,claude-monet,camille also known as the woman in a green dress,,Realism,portrait,1382,2124,0.1051,8bd1bd4cf424d61a,test
+claude-monet_camille-and-jean-monet-in-the-garden-at-argenteuil,monet,claude-monet,camille and jean monet in the garden at argenteuil,,Impressionism,genre_painting,1382,1857,0.2096,aac2d4996c91756e,test
+claude-monet_camille-monet-in-the-garden-at-the-house-in-argenteuil,monet,claude-monet,camille monet in the garden at the house in argenteuil,,Impressionism,landscape,1382,1898,0.3288,ab8d5062979c496f,train
+claude-monet_camille-on-the-beach-at-trouville,monet,claude-monet,camille on the beach at trouville,,Impressionism,portrait,1683,1382,0.2228,9cf6aee183f0204f,train
+claude-monet_camille-with-green-parasol,monet,claude-monet,camille with green parasol,,Impressionism,portrait,1382,1907,0.2513,cc24739534f33339,train
+claude-monet_charing-cross-bridge-02,monet,claude-monet,charing cross bridge 02,,Impressionism,landscape,1715,1382,0.1528,cfcc0371e4393b34,train
+claude-monet_charing-cross-bridge-1903,monet,claude-monet,charing cross bridge,1903,Impressionism,cityscape,1742,1382,0.1968,8ca3d324c196ed7a,train
+claude-monet_charing-cross-bridge-2-1901,monet,claude-monet,charing cross bridge 2,1901,Impressionism,landscape,1735,1382,0.1821,94b587c2faccd982,train
+claude-monet_charing-cross-bridge-the-thames,monet,claude-monet,charing cross bridge the thames,,Impressionism,cityscape,1885,1382,0.1571,bbb6992b94e10b94,train
+claude-monet_chrysanthemums-1881,monet,claude-monet,chrysanthemums,1881,Impressionism,unknown_genre,1382,1731,0.3851,f5b906cc19f52a83,test
+claude-monet_chrysanthemums-1897-1,monet,claude-monet,chrysanthemums,1897,Impressionism,unknown_genre,2095,1382,0.2713,c1a53cf2f99105f4,train
+claude-monet_cliff-at-fecamp,monet,claude-monet,cliff at fecamp,,Impressionism,landscape,1677,1382,0.1925,a3ec03337da7c01d,train
+claude-monet_cliff-near-dieppe-2-1,monet,claude-monet,cliff near dieppe 2 1,,Impressionism,landscape,2225,1382,0.1324,dfc8bfc0591244d9,test
+claude-monet_cliff-near-fecamp,monet,claude-monet,cliff near fecamp,,Impressionism,landscape,1862,1382,0.1846,8425479f678af34a,test
+claude-monet_cliffs-at-pourville-morning,monet,claude-monet,cliffs at pourville morning,,Impressionism,landscape,2131,1382,0.1537,b4aecb6163b51958,train
+claude-monet_cliffs-of-les-petites-dalles-1,monet,claude-monet,cliffs of les petites dalles 1,,Impressionism,landscape,1662,1382,0.1941,e7ca0c8db3339323,train
+claude-monet_cliffs-of-the-porte-d-aval,monet,claude-monet,cliffs of the porte d aval,,Impressionism,landscape,1726,1382,0.2547,b6dbdac1c9962138,train
+claude-monet_corner-of-the-apartment,monet,claude-monet,corner of the apartment,,Impressionism,unknown_genre,1382,1904,0.3138,a991067e64cb983f,train
+claude-monet_customs-house-at-varengeville-in-the-fog,monet,claude-monet,customs house at varengeville in the fog,,Impressionism,landscape,2012,1382,0.1943,8bf5402d97b26971,train
+claude-monet_customs-house,monet,claude-monet,customs house,,Impressionism,landscape,1870,1382,0.2035,b0e9ce7295894e95,train
+claude-monet_dolceacqua-bridge,monet,claude-monet,dolceacqua bridge,,Impressionism,cityscape,1727,1382,0.1273,fe95c71aa81f3061,train
+claude-monet_edge-of-the-cliff-pourville,monet,claude-monet,edge of the cliff pourville,,Impressionism,landscape,1703,1382,0.1608,dcd3152c29cb9e94,test
+claude-monet_etretat-the-aval-door-fishing-boats-leaving-the-harbour,monet,claude-monet,etretat the aval door fishing boats leaving the harbour,,Impressionism,landscape,1899,1382,0.1698,93b3e8c9c06f44ce,train
+claude-monet_etretat-the-needle-rock-and-porte-d-aval,monet,claude-monet,etretat the needle rock and porte d aval,,Impressionism,landscape,1382,2392,0.1472,94c369b87e194fa4,test
+claude-monet_farm-near-honfleur,monet,claude-monet,farm near honfleur,,Impressionism,landscape,1643,1382,0.1694,fcfa83417afc8086,train
+claude-monet_farmyard,monet,claude-monet,farmyard,,Impressionism,landscape,1382,1709,0.3207,eff5407a1ae03907,train
+claude-monet_fishing-boats-at-pourville,monet,claude-monet,fishing boats at pourville,,Impressionism,unknown_genre,1719,1382,0.1133,eedac172858cc8e6,train
+claude-monet_fishing-boats-off-pourville,monet,claude-monet,fishing boats off pourville,,Impressionism,unknown_genre,1681,1382,0.1557,e72399dcf4320b0b,train
+claude-monet_fishing-on-the-river-epte,monet,claude-monet,fishing on the river epte,,Impressionism,genre_painting,1747,1382,0.3082,dbfe7c36c000ec34,test
+claude-monet_floating-ice-near-vetheuil,monet,claude-monet,floating ice near vetheuil,,Impressionism,landscape,2106,1382,0.1972,9df6f20579c03f10,train
+claude-monet_flood-at-giverny-1897,monet,claude-monet,flood at giverny,1897,Impressionism,landscape,1972,1382,0.1658,a9dd7087de844e89,train
+claude-monet_flowers-beds-at-vetheuil,monet,claude-monet,flowers beds at vetheuil,,Impressionism,landscape,1382,1761,0.2009,8397fde9f0604a31,train
+claude-monet_flowers-in-a-pot,monet,claude-monet,flowers in a pot,,Impressionism,unknown_genre,1382,1846,0.2487,e11b962489eb1bb6,train
+claude-monet_flowers-in-a-vase,monet,claude-monet,flowers in a vase,,Impressionism,unknown_genre,1382,2470,0.1524,aa9719a472f639a4,train
+claude-monet_garden-at-vetheuil,monet,claude-monet,garden at vetheuil,,Impressionism,landscape,1833,1382,0.3251,99a7746dc572c072,train
+claude-monet_gare-st-lazare,monet,claude-monet,gare st lazare,,Impressionism,genre_painting,1697,1382,0.1918,c99730cae350cd8f,train
+claude-monet_geldersekade-of-amsterdam-invierno-1874,monet,claude-monet,geldersekade of amsterdam invierno,1874,Impressionism,cityscape,1626,1382,0.2149,c3c99770d033cc37,train
+claude-monet_general-view-of-rouen-from-st-catherines-bank,monet,claude-monet,general view of rouen from st catherines bank,,Impressionism,cityscape,1761,1382,0.1665,d4b18e71461bf9e0,train
+claude-monet_gennevilliers-plain-1877,monet,claude-monet,gennevilliers plain,1877,Impressionism,landscape,1673,1382,0.1778,cbedc2501ccaf9c2,train
+claude-monet_girls-in-the-garden,monet,claude-monet,girls in the garden,,Impressionism,unknown_genre,1544,1382,0.26,f8d585003d3f8e2d,train
+claude-monet_gladioli,monet,claude-monet,gladioli,,Impressionism,genre_painting,1850,1382,0.279,90587ae71f0bf886,train
+claude-monet_grainstack-in-the-morning-snow-effect-1891,monet,claude-monet,grainstack in the morning snow effect,1891,Impressionism,landscape,1984,1382,0.2442,b9c4c7bf40381b65,test
+claude-monet_grainstacks-at-giverny-morning-effect,monet,claude-monet,grainstacks at giverny morning effect,,Impressionism,landscape,1935,1382,0.2008,dff6a029c43c29e4,train
+claude-monet_grainstacks-at-the-end-of-summer-morning-effect,monet,claude-monet,grainstacks at the end of summer morning effect,,Impressionism,landscape,2380,1382,0.2383,cdd0f02f99612fc8,train
+claude-monet_grainstacks-in-the-morning-snow-effect,monet,claude-monet,grainstacks in the morning snow effect,,Impressionism,landscape,2141,1382,0.1937,ee91916e93e02cd3,train
+claude-monet_grainstacks-snow-effect-1891,monet,claude-monet,grainstacks snow effect,1891,Impressionism,landscape,2352,1382,0.1673,ee90d12f926c1cd3,train
+claude-monet_grove-of-olive-trees-in-bordighera,monet,claude-monet,grove of olive trees in bordighera,,Impressionism,landscape,1730,1382,0.1945,dea53bccb4332849,train
+claude-monet_haystack-at-giverny-1886,monet,claude-monet,haystack at giverny,1886,Impressionism,landscape,1866,1382,0.1669,caa7c8d83a26c3d9,test
+claude-monet_haystacks-at-chailly-1865,monet,claude-monet,haystacks at chailly,1865,Impressionism,landscape,2767,1382,0.1877,d4d2126ce31eb46b,train
+claude-monet_haystacks-at-giverny-2,monet,claude-monet,haystacks at giverny 2,,Impressionism,landscape,2123,1382,0.2712,9699c12648b34fdb,test
+claude-monet_haystacks-at-sunset-frosty-weather-1891,monet,claude-monet,haystacks at sunset frosty weather,1891,Impressionism,landscape,1926,1382,0.227,bbc8c4b7c5283a27,train
+claude-monet_houses-in-the-snow-norway,monet,claude-monet,houses in the snow norway,,Impressionism,landscape,1954,1382,0.1176,811b1eec716b8e8e,train
+claude-monet_houses-of-parliament-london-sun-breaking-through,monet,claude-monet,houses of parliament london sun breaking through,,Impressionism,cityscape,1557,1382,0.2146,cdad8e56cacc24d4,test
+claude-monet_houses-of-parliament-sunset,monet,claude-monet,houses of parliament sunset,,Impressionism,cityscape,1561,1382,0.2295,cdad8e72118a9ea6,train
+claude-monet_houses-of-parliament-westminster-1901,monet,claude-monet,houses of parliament westminster,1901,Impressionism,cityscape,1590,1382,0.187,c780c93c5ac2b93f,train
+claude-monet_houses-of-parliament,monet,claude-monet,houses of parliament,,Impressionism,cityscape,1584,1382,0.2718,c9ad9e5232cb261e,test
+claude-monet_houses-on-the-zaan-river-at-zaandam,monet,claude-monet,houses on the zaan river at zaandam,,Impressionism,cityscape,1842,1382,0.2349,a8e4c3cb090e77c7,train
+claude-monet_isleets-at-port-villez,monet,claude-monet,isleets at port villez,,Impressionism,landscape,1972,1382,0.2417,91cce21d1f41fce8,train
+claude-monet_jean-monet-on-a-mechanical-horse,monet,claude-monet,jean monet on a mechanical horse,,Impressionism,portrait,1668,1382,0.1619,8e4eb031cba7c6cc,train
+claude-monet_lane-in-the-vineyards-at-argenteuil,monet,claude-monet,lane in the vineyards at argenteuil,,Impressionism,landscape,2183,1382,0.1819,85f3f03c84c378bc,train
+claude-monet_leon-peltier,monet,claude-monet,leon peltier,,Impressionism,portrait,1382,2057,0.1721,d8dc642531b3f692,train
+claude-monet_lighthouse-at-the-hospice,monet,claude-monet,lighthouse at the hospice,,Impressionism,cityscape,2086,1382,0.1794,ecf1e80c84e4f927,train
+claude-monet_lunch-on-the-grass-1,monet,claude-monet,lunch on the grass 1,,Impressionism,genre_painting,1382,1893,0.1378,9c270146dc5cfa9d,train
+claude-monet_madame-monet-on-the-divan,monet,claude-monet,madame monet on the divan,,Impressionism,portrait,1887,1382,0.1057,fa89982f29fb054a,test
+claude-monet_meadow-at-limetz,monet,claude-monet,meadow at limetz,,Impressionism,landscape,1825,1382,0.1895,e5e5529438df2496,train
+claude-monet_meadow-in-giverny,monet,claude-monet,meadow in giverny,,Impressionism,landscape,1948,1382,0.2699,a8e9c54336be9e18,test
+claude-monet_meadow,monet,claude-monet,meadow,,Impressionism,landscape,1668,1382,0.2307,909099cd6767c7c6,train
+claude-monet_mediteranian-coast-grey-day,monet,claude-monet,mediteranian coast grey day,,Impressionism,landscape,1758,1382,0.228,9a9d62d9ccec93a0,train
+claude-monet_misty-morning-on-the-seine-in-bue,monet,claude-monet,misty morning on the seine in bue,,Impressionism,landscape,1598,1382,0.1942,92ab93aca4a4b68f,train
+claude-monet_morning-by-the-sea,monet,claude-monet,morning by the sea,,Impressionism,landscape,1910,1382,0.1884,898761e56bb54ea1,train
+claude-monet_morning-landscape-giverny,monet,claude-monet,morning landscape giverny,,Impressionism,landscape,1526,1382,0.3101,ffd919b826274702,train
+claude-monet_morning-on-the-seine-1,monet,claude-monet,morning on the seine 1,,Impressionism,landscape,1415,1382,0.18,969bb79cadc9a084,test
+claude-monet_morning-on-the-seine-near-giverny-1,monet,claude-monet,morning on the seine near giverny 1,,Impressionism,landscape,1414,1382,0.2079,b4e626c96299a5d9,train
+claude-monet_mount-kolsaas-2,monet,claude-monet,mount kolsaas 2,,Impressionism,landscape,2132,1382,0.1232,f6e6c514199b324b,train
+claude-monet_mount-kolsaas-in-misty-weather,monet,claude-monet,mount kolsaas in misty weather,,Impressionism,landscape,2159,1382,0.1144,b644c5185b93736b,test
+claude-monet_not_detected_212148,monet,claude-monet,not detected 212148,,Impressionism,cityscape,1837,1382,0.1243,c096af294c5bc8fc,train
+claude-monet_olive-trees-study,monet,claude-monet,olive trees study,,Impressionism,landscape,1382,1711,0.3028,bf976932e4a11e81,train
+claude-monet_on-the-coast-at-trouville,monet,claude-monet,on the coast at trouville,,Impressionism,landscape,1879,1382,0.2342,e3e59c9892b1394b,train
+claude-monet_palazzo-contarini,monet,claude-monet,palazzo contarini,,Impressionism,cityscape,1780,1382,0.1498,f3333efce3200d88,train
+claude-monet_palazzo-da-mula-at-venice,monet,claude-monet,palazzo da mula at venice,,Impressionism,cityscape,1832,1382,0.1748,e52759e465d91ac4,train
+claude-monet_palm-trees-at-bordighera,monet,claude-monet,palm trees at bordighera,,Impressionism,landscape,1714,1382,0.156,8cf7f10a9cb11768,train
+claude-monet_park-monceau,monet,claude-monet,park monceau,,Impressionism,landscape,1688,1382,0.3183,c2e5dc1cf0933f42,test
+claude-monet_path-at-giverny,monet,claude-monet,path at giverny,,Impressionism,landscape,1904,1382,0.2794,8f87cd38ce717184,train
+claude-monet_pathway-in-monet-s-garden-at-giverny-1902,monet,claude-monet,pathway in monet s garden at giverny,1902,Impressionism,landscape,1437,1382,0.2933,ce2e384df3894633,train
+claude-monet_pheasants-and-plovers,monet,claude-monet,pheasants and plovers,,Impressionism,still_life,1785,1382,0.1428,e41c9378b346ccb3,train
+claude-monet_plum-trees-in-blossom-at-vetheuil,monet,claude-monet,plum trees in blossom at vetheuil,,Impressionism,landscape,1737,1382,0.2987,c4b93edac2d96c82,train
+claude-monet_plums-blossom,monet,claude-monet,plums blossom,,Impressionism,landscape,1382,1678,0.3053,d1d6658d9863076d,train
+claude-monet_pont-of-honfleur-sun,monet,claude-monet,pont of honfleur sun,,Realism,cityscape,1899,1382,0.184,f4868329d82395fd,train
+claude-monet_poplars-on-the-banks-of-the-river-epte-seen-from-the-marsh-1892,monet,claude-monet,poplars on the banks of the river epte seen from the marsh,1892,Impressionism,landscape,1442,1382,0.2607,bbb3198d25d92499,test
+claude-monet_poplars,monet,claude-monet,poplars,,Impressionism,landscape,1382,2266,0.2296,ea566b69716ce850,train
+claude-monet_poppy-field-in-a-hollow-near-giverny,monet,claude-monet,poppy field in a hollow near giverny,,Impressionism,landscape,1732,1382,0.213,a4d6d991d28f8e8c,train
+claude-monet_poppy-field-in-giverny-03,monet,claude-monet,poppy field in giverny 03,,Impressionism,landscape,2163,1382,0.2326,cde9d21212a5ed4d,train
+claude-monet_port-d-aval,monet,claude-monet,port d aval,,Impressionism,landscape,1916,1382,0.2347,9733c1ccedc4c0f2,train
+claude-monet_portrait-of-jeanne-serveau,monet,claude-monet,portrait of jeanne serveau,,Impressionism,portrait,1382,1671,0.205,f8a0b752c38b8dcc,train
+claude-monet_rain-in-belle-ile,monet,claude-monet,rain in belle ile,,Impressionism,landscape,1382,1382,0.1791,aeeb7c68f0e43430,train
+claude-monet_red-houses-at-bjornegaard-in-the-snow-norway,monet,claude-monet,red houses at bjornegaard in the snow norway,,Impressionism,cityscape,1711,1382,0.1914,e42edaae6859d151,test
+claude-monet_river-thawing-near-vetheuil,monet,claude-monet,river thawing near vetheuil,,Impressionism,landscape,1978,1382,0.1846,c1bebeb70084faa1,train
+claude-monet_riverbank-at-argenteuil,monet,claude-monet,riverbank at argenteuil,,Impressionism,landscape,1689,1382,0.2219,d5d5f52563ca3821,test
+claude-monet_road-near-giverny-02,monet,claude-monet,road near giverny 02,,Impressionism,landscape,1718,1382,0.2116,dbda9424b7d3a128,test
+claude-monet_road-near-giverny,monet,claude-monet,road near giverny,,Impressionism,landscape,1751,1382,0.2247,dbfad03827daa10c,train
+claude-monet_rocks-at-falaise-near-giverny,monet,claude-monet,rocks at falaise near giverny,,Impressionism,landscape,1729,1382,0.1797,849fcecc73a0d951,train
+claude-monet_rocks-at-port-coton-the-lion-rock-1886,monet,claude-monet,rocks at port coton the lion rock,1886,Impressionism,landscape,1735,1382,0.3158,9ceee0d1e2e16c8c,train
+claude-monet_rocks-on-the-mediterranean-coast,monet,claude-monet,rocks on the mediterranean coast,,Impressionism,landscape,1797,1382,0.2287,87ad90bc8e871379,train
+claude-monet_rose-arches-at-giverny,monet,claude-monet,rose arches at giverny,,Impressionism,landscape,1561,1382,0.2048,b6169191c9d14dcf,train
+claude-monet_rouen-cathedral-the-gate-grey-weather,monet,claude-monet,rouen cathedral the gate grey weather,,Impressionism,cityscape,1382,2205,0.2763,e6a11f9f8d0c76c0,train
+claude-monet_rouen-cathedral-the-portal-and-the-tour-d-albene-grey-weather,monet,claude-monet,rouen cathedral the portal and the tour d albene grey weather,,Impressionism,cityscape,1382,1913,0.3324,fbbb10b7ba0249a4,train
+claude-monet_rouen-cathedral-the-portal-at-midday,monet,claude-monet,rouen cathedral the portal at midday,,Impressionism,cityscape,1382,2045,0.2524,e6a5579bc56c640c,train
+claude-monet_rouen-cathedral-west-facade-sunlight-1894,monet,claude-monet,rouen cathedral west facade sunlight,1894,Impressionism,cityscape,1382,2113,0.1833,ccbb5b3111696761,train
+claude-monet_rough-sea-at-etretat-1883,monet,claude-monet,rough sea at etretat,1883,Impressionism,landscape,1702,1382,0.2572,93b61ac5ed8464e6,test
+claude-monet_sailboats-at-sea-pourville,monet,claude-monet,sailboats at sea pourville,,Impressionism,landscape,2938,1382,0.2208,9f8de07298bc0673,train
+claude-monet_saint-adresse-beached-sailboat,monet,claude-monet,saint adresse beached sailboat,,Impressionism,landscape,2028,1382,0.1832,fad2a73cc02338e3,train
+claude-monet_saint-lazare-station-arrival-of-a-train,monet,claude-monet,saint lazare station arrival of a train,,Impressionism,cityscape,1720,1382,0.1782,85ea160da3364bbb,train
+claude-monet_saint-lazare-station-exterior-view-2,monet,claude-monet,saint lazare station exterior view 2,,Impressionism,cityscape,1751,1382,0.2249,90aa6f6be958c28b,train
+claude-monet_saint-lazare-station-exterior,monet,claude-monet,saint lazare station exterior,,Impressionism,cityscape,1673,1382,0.1762,9fa730dae740c88b,train
+claude-monet_saint-lazare-station-sunlight-effect,monet,claude-monet,saint lazare station sunlight effect,,Impressionism,cityscape,1841,1382,0.239,91c49956b62b43fc,train
+claude-monet_saint-lazare-station-track-coming-out,monet,claude-monet,saint lazare station track coming out,,Impressionism,cityscape,1864,1382,0.2329,c0e3af3c11c36e9c,train
+claude-monet_san-giorgio-maggiore-2,monet,claude-monet,san giorgio maggiore 2,,Impressionism,cityscape,1689,1382,0.2849,aba6958b297162e6,train
+claude-monet_san-giorgio-maggiore,monet,claude-monet,san giorgio maggiore,,Impressionism,cityscape,1967,1382,0.2266,c1b7961d8973561c,train
+claude-monet_scaters-in-giverny,monet,claude-monet,scaters in giverny,,Impressionism,landscape,1914,1382,0.2649,c2da82af15bdb425,train
+claude-monet_seascape-near-fecamp,monet,claude-monet,seascape near fecamp,,Impressionism,landscape,1895,1382,0.2304,80d6f9e6f05c4734,test
+claude-monet_seascape-night-effect,monet,claude-monet,seascape night effect,,Impressionism,unknown_genre,1701,1382,0.2067,c9a2b00d37e2569f,train
+claude-monet_section-of-the-seine-near-giverny,monet,claude-monet,section of the seine near giverny,,Impressionism,landscape,1852,1382,0.3047,81ba3e33e06e5a4e,train
+claude-monet_ships-in-harbor,monet,claude-monet,ships in harbor,,Impressionism,unknown_genre,1678,1382,0.1968,b5d0c807fd3050bf,train
+claude-monet_small-boat-on-the-small-branch-of-the-seine-at-argenteuil,monet,claude-monet,small boat on the small branch of the seine at argenteuil,,Impressionism,landscape,1650,1382,0.1329,c7d870275da00bdd,train
+claude-monet_small-branch-of-the-seine-1878,monet,claude-monet,small branch of the seine,1878,Impressionism,landscape,1926,1382,0.2147,bbb3a3292cc8d8c6,train
+claude-monet_small-country-farm-in-bordighera,monet,claude-monet,small country farm in bordighera,,Impressionism,landscape,1712,1382,0.2309,97b0397f0607e4d8,train
+claude-monet_snow-at-argenteuil-02,monet,claude-monet,snow at argenteuil 02,,Impressionism,landscape,1859,1382,0.1923,989ee7b1c0187f43,train
+claude-monet_snow-at-argenteuil,monet,claude-monet,snow at argenteuil,,Impressionism,landscape,1850,1382,0.206,989de7b340057f49,train
+claude-monet_snow-effect-the-street-in-argentuil,monet,claude-monet,snow effect the street in argentuil,,Impressionism,cityscape,1866,1382,0.1539,d9d4a72968c2d533,train
+claude-monet_spring-flowers-1864,monet,claude-monet,spring flowers,1864,Impressionism,unknown_genre,1382,1899,0.2712,a5432f6c9ab54c33,test
+claude-monet_springtime-1886,monet,claude-monet,springtime,1886,Impressionism,genre_painting,1730,1382,0.2611,80b36da726ac52ed,train
+claude-monet_springtime-at-giverny,monet,claude-monet,springtime at giverny,,Impressionism,landscape,1566,1382,0.259,c0f67a777f22110a,train
+claude-monet_still-life-with-bottles-1863,monet,claude-monet,still life with bottles,1863,Realism,still_life,2081,1382,0.149,9639dc426f906aad,train
+claude-monet_storm-at-belle-ile,monet,claude-monet,storm at belle ile,,Impressionism,unknown_genre,1670,1382,0.2048,dca3c2b061c2d737,test
+claude-monet_strada-romada-in-bordighera,monet,claude-monet,strada romada in bordighera,,Impressionism,landscape,1718,1382,0.2358,e09df8073d601f6c,test
+claude-monet_study-rushes-at-argenteuil,monet,claude-monet,study rushes at argenteuil,,Impressionism,landscape,1655,1382,0.1591,808062f47efe617d,train
+claude-monet_sunset-on-the-seine-at-lavacourt-winter-effect,monet,claude-monet,sunset on the seine at lavacourt winter effect,,Impressionism,landscape,2045,1382,0.2174,dea0a64ba09645f7,train
+claude-monet_the-ally-point-low-tide,monet,claude-monet,the ally point low tide,,Impressionism,landscape,2270,1382,0.1787,dccc60b33d8f43a1,test
+claude-monet_the-alps-seen-from-cap-d-antibes,monet,claude-monet,the alps seen from cap d antibes,,Impressionism,landscape,1705,1382,0.192,a8f34c3867228777,train
+claude-monet_the-arm-of-the-seine,monet,claude-monet,the arm of the seine,,Impressionism,landscape,1720,1382,0.1594,c1a6859eda70f271,train
+claude-monet_the-ball-shaped-tree-argenteuil,monet,claude-monet,the ball shaped tree argenteuil,,Impressionism,landscape,1864,1382,0.2599,c3d2bc963d2c85c9,test
+claude-monet_the-banks-of-the-seine-at-argenteuil,monet,claude-monet,the banks of the seine at argenteuil,,Impressionism,landscape,1862,1382,0.2168,c46e2bed98b19ce0,train
+claude-monet_the-beach-at-sainte-adresse,monet,claude-monet,the beach at sainte adresse,,Impressionism,landscape,1866,1382,0.1645,8fb1962d902ef907,train
+claude-monet_the-bend-of-the-seine-at-lavacourt-winter,monet,claude-monet,the bend of the seine at lavacourt winter,,Impressionism,landscape,1668,1382,0.2274,eca49e32d25a17e2,train
+claude-monet_the-big-blue-at-antibes,monet,claude-monet,the big blue at antibes,,Impressionism,landscape,1681,1382,0.1895,9afdcf90cb4024da,test
+claude-monet_the-big-blue-meditarranean-at-antibes,monet,claude-monet,the big blue meditarranean at antibes,,Impressionism,landscape,1682,1382,0.2083,8ab5ec9c936d221d,train
+claude-monet_the-big-blue-sea-in-antibes,monet,claude-monet,the big blue sea in antibes,,Impressionism,landscape,1715,1382,0.2133,ace3dea499816e38,train
+claude-monet_the-boats-regatta-at-argenteuil,monet,claude-monet,the boats regatta at argenteuil,,Impressionism,landscape,2084,1382,0.2714,94bbf1700dce4e38,train
+claude-monet_the-bodmer-oak,monet,claude-monet,the bodmer oak,,Impressionism,landscape,1382,1853,0.271,8b5859b1a6664fcc,train
+claude-monet_the-boulevard-heloise-in-argenteuil,monet,claude-monet,the boulevard heloise in argenteuil,,Impressionism,cityscape,2362,1382,0.1758,d2d4e42034be2dfa,train
+claude-monet_the-bridge-at-argenteuil-1,monet,claude-monet,the bridge at argenteuil 1,,Impressionism,cityscape,1838,1382,0.27,85399dc6f2d25233,test
+claude-monet_the-cabin-at-saint-adresse,monet,claude-monet,the cabin at saint adresse,,Impressionism,landscape,1647,1382,0.2288,c4fb80fd0e703f30,train
+claude-monet_the-church-at-vetheuil,monet,claude-monet,the church at vetheuil,,Impressionism,cityscape,1671,1382,0.224,855ad26c6c05d773,test
+claude-monet_the-coast-of-varengeville,monet,claude-monet,the coast of varengeville,,Impressionism,landscape,1741,1382,0.215,d1d0ff3484b530ce,test
+claude-monet_the-cour-d-albane,monet,claude-monet,the cour d albane,,Impressionism,cityscape,1382,1751,0.2127,aea4934ac552af59,train
+claude-monet_the-creuse-valley-evening-effect-1889,monet,claude-monet,the creuse valley evening effect,1889,Impressionism,landscape,1761,1382,0.1477,92cd92f0b9b2bd06,test
+claude-monet_the-doges-palace,monet,claude-monet,the doges palace,,Impressionism,cityscape,2093,1382,0.179,d6ed29ec0bd214c5,train
+claude-monet_the-entrance-to-giverny-under-the-snow,monet,claude-monet,the entrance to giverny under the snow,,Impressionism,landscape,1705,1382,0.2792,deae117164966b23,test
+claude-monet_the-flood,monet,claude-monet,the flood,,Impressionism,landscape,1382,1924,0.2326,a3e340f03e079797,train
+claude-monet_the-fonds-at-varengeville,monet,claude-monet,the fonds at varengeville,,Impressionism,landscape,1722,1382,0.2479,97d1713829ee8b64,train
+claude-monet_the-garden-of-the-princess-1867,monet,claude-monet,the garden of the princess,1867,Realism,cityscape,1382,2073,0.1906,8e83db186ce296b3,train
+claude-monet_the-grand-canal-02,monet,claude-monet,the grand canal 02,,Impressionism,cityscape,1744,1382,0.1386,90e39f946768c82f,train
+claude-monet_the-grand-canal-03,monet,claude-monet,the grand canal 03,,Impressionism,cityscape,1723,1382,0.1876,f8f19c1667c80a3e,test
+claude-monet_the-grande-creuse-by-the-bridge-at-vervy,monet,claude-monet,the grande creuse by the bridge at vervy,,Impressionism,landscape,1768,1382,0.2189,d19ec2e1bec6a192,train
+claude-monet_the-green-wave,monet,claude-monet,the green wave,,Impressionism,unknown_genre,1860,1382,0.1671,b3e1ecbeb6e26080,train
+claude-monet_the-gulf-juan-at-antibes,monet,claude-monet,the gulf juan at antibes,,Impressionism,landscape,1936,1382,0.2123,ced9e467196ec0e0,train
+claude-monet_the-hamlet-of-chantemesie-at-the-foot-of-the-rock,monet,claude-monet,the hamlet of chantemesie at the foot of the rock,,Impressionism,cityscape,1867,1382,0.2505,c1eade3e324265d8,train
+claude-monet_the-headland-of-the-heve-at-low-tide,monet,claude-monet,the headland of the heve at low tide,,Impressionism,landscape,2342,1382,0.2312,d483b3b4cdc036e3,train
+claude-monet_the-hills-of-vetheuil,monet,claude-monet,the hills of vetheuil,,Impressionism,cityscape,2331,1382,0.191,85e09ef7634f190c,train
+claude-monet_the-house-seen-from-the-rose-garden-3-1924,monet,claude-monet,the house seen from the rose garden 3,1924,Impressionism,landscape,1548,1382,0.3084,caee9210fbb09d62,train
+claude-monet_the-house-seen-through-the-roses,monet,claude-monet,the house seen through the roses,,Impressionism,landscape,1734,1382,0.2222,c783b4786a6ed48a,test
+claude-monet_the-hut-at-trouville-low-tide-1881,monet,claude-monet,the hut at trouville low tide,1881,Impressionism,landscape,1690,1382,0.1713,9ec030cef18ca7f8,train
+claude-monet_the-iris-garden-at-giverny-1900,monet,claude-monet,the iris garden at giverny,1900,Impressionism,landscape,1438,1382,0.282,eeda5fa20930468f,test
+claude-monet_the-japanese-bridge-10-1924,monet,claude-monet,the japanese bridge 10,1924,Impressionism,landscape,1935,1382,0.2917,d92dfaca24b18599,train
+claude-monet_the-japanese-bridge-1924,monet,claude-monet,the japanese bridge,1924,Impressionism,landscape,1456,1382,0.334,d7bde02493c06ce5,train
+claude-monet_the-japanese-bridge-4-1924,monet,claude-monet,the japanese bridge 4,1924,Impressionism,landscape,1537,1382,0.2132,dbf1dfc8e0802d64,train
+claude-monet_the-japanese-bridge-5-1924,monet,claude-monet,the japanese bridge 5,1924,Impressionism,landscape,1457,1382,0.2736,d73dc08099d26ced,test
+claude-monet_the-japanese-bridge-6-1924,monet,claude-monet,the japanese bridge 6,1924,Impressionism,landscape,1548,1382,0.2506,9a6df05668a18d9e,train
+claude-monet_the-japanese-bridge-at-giverny-1926,monet,claude-monet,the japanese bridge at giverny,1926,Impressionism,landscape,1486,1382,0.3045,d7791ac41992487f,train
+claude-monet_the-japanese-bridge-the-bridge-over-the-water-lily-pond-1,monet,claude-monet,the japanese bridge the bridge over the water lily pond 1,,Impressionism,landscape,1527,1382,0.2144,cd2cc6c6ce233cd1,test
+claude-monet_the-japanese-bridge-the-water-lily-pond-and-path-by-the-water,monet,claude-monet,the japanese bridge the water lily pond and path by the water,,Impressionism,landscape,1641,1382,0.2919,b9dd4dbca06a4a43,train
+claude-monet_the-japanese-bridge-the-water-lily-pond-water-irises,monet,claude-monet,the japanese bridge the water lily pond water irises,,Impressionism,landscape,1444,1382,0.2677,f0dc7e3b8089cb62,train
+claude-monet_the-landing-state,monet,claude-monet,the landing state,,Impressionism,genre_painting,1912,1382,0.1939,cfe63a223799cc09,test
+claude-monet_the-luncheon,monet,claude-monet,the luncheon,,Realism,genre_painting,1382,2163,0.1192,9fff70c092253949,test
+claude-monet_the-manneport-reflections-of-water,monet,claude-monet,the manneport reflections of water,,Impressionism,landscape,1726,1382,0.2137,dca85362acad94b3,test
+claude-monet_the-manneport-seen-from-the-east,monet,claude-monet,the manneport seen from the east,,Impressionism,landscape,1724,1382,0.211,c3b48eb5b18a9279,train
+claude-monet_the-mannerport-near-etretat,monet,claude-monet,the mannerport near etretat,,Impressionism,landscape,1382,1744,0.2817,a1bd1776f01c568c,test
+claude-monet_the-mill-at-vervy,monet,claude-monet,the mill at vervy,,Impressionism,landscape,1763,1382,0.1919,e4b9c0cfc98e89b1,train
+claude-monet_the-needle-of-etretat-low-tide,monet,claude-monet,the needle of etretat low tide,,Impressionism,landscape,1862,1382,0.2011,fbc823d5a01fe550,train
+claude-monet_the-old-rue-de-la-chaussee-argenteuil,monet,claude-monet,the old rue de la chaussee argenteuil,,Impressionism,cityscape,1976,1382,0.1958,f4c769308caee90b,train
+claude-monet_the-palazzo-ducale-2,monet,claude-monet,the palazzo ducale 2,,Impressionism,cityscape,1718,1382,0.2108,c2b5c52c3df29236,train
+claude-monet_the-pave-de-chailly-in-the-fontainbleau-forest,monet,claude-monet,the pave de chailly in the fontainbleau forest,,Impressionism,landscape,1867,1382,0.1991,cc0cc67331cb2ee6,train
+claude-monet_the-pave-de-chailly-in-the-forest,monet,claude-monet,the pave de chailly in the forest,,Impressionism,landscape,1950,1382,0.1927,ccc6e27139cc6693,train
+claude-monet_the-pointe-of-heve-1864,monet,claude-monet,the pointe of heve,1864,Impressionism,landscape,2524,1382,0.1682,c758912f685e33c6,train
+claude-monet_the-pond-at-montgeron-2,monet,claude-monet,the pond at montgeron 2,,Impressionism,landscape,1918,1382,0.2141,c7e638c63338f8c4,test
+claude-monet_the-port-of-le-havre-night-effect,monet,claude-monet,the port of le havre night effect,,Impressionism,unknown_genre,1845,1382,0.1793,9be4f7906f86014d,train
+claude-monet_the-port-of-london,monet,claude-monet,the port of london,,Impressionism,cityscape,2165,1382,0.1691,daa0292eda1c37e9,train
+claude-monet_the-promenade-argenteuil,monet,claude-monet,the promenade argenteuil,,Impressionism,genre_painting,1869,1382,0.2122,b99066c21df3c47a,train
+claude-monet_the-promenade-at-argenteuil-soleil-couchant,monet,claude-monet,the promenade at argenteuil soleil couchant,,Impressionism,landscape,1904,1382,0.2036,c123a3c366ecc739,train
+claude-monet_the-promenade-near-argenteuil,monet,claude-monet,the promenade near argenteuil,,Impressionism,genre_painting,1847,1382,0.2326,cbc98c881b27f3c9,train
+claude-monet_the-promenade-near-the-bridge-of-argenteuil,monet,claude-monet,the promenade near the bridge of argenteuil,,Impressionism,landscape,1842,1382,0.2064,9ec2e0bd4a4399b6,train
+claude-monet_the-promenade-study,monet,claude-monet,the promenade study,,Impressionism,genre_painting,1382,1932,0.2443,aea71170e259ec1d,train
+claude-monet_the-pyramids-cliffs-at-belle-ile,monet,claude-monet,the pyramids cliffs at belle ile,,Impressionism,landscape,1714,1382,0.3443,b1caadd9d486a8aa,train
+claude-monet_the-red-house,monet,claude-monet,the red house,,Impressionism,cityscape,1732,1382,0.2098,fac04387ff25c606,test
+claude-monet_the-river-epte,monet,claude-monet,the river epte,,Impressionism,landscape,1382,1754,0.2415,99ea4e31669e7344,train
+claude-monet_the-road-to-monte-carlo,monet,claude-monet,the road to monte carlo,,Impressionism,landscape,1693,1382,0.2667,d5e8b0c2f43cc770,train
+claude-monet_the-road-to-the-farm-of-saint-simeon-in-winter,monet,claude-monet,the road to the farm of saint simeon in winter,,Impressionism,landscape,1853,1382,0.1668,cb5ab0246ec87ba3,train
+claude-monet_the-road-to-the-farm-of-saint-simeon,monet,claude-monet,the road to the farm of saint simeon,,Impressionism,landscape,1382,2595,0.2357,9aacd16ac4c371d9,train
+claude-monet_the-rock-needle-and-porte-d-aval-etretat,monet,claude-monet,the rock needle and porte d aval etretat,,Impressionism,landscape,1721,1382,0.1174,d3d455728ea13a8e,train
+claude-monet_the-rock-needle-and-the-porte-d-aval-1,monet,claude-monet,the rock needle and the porte d aval 1,,Impressionism,landscape,1820,1382,0.2056,cbb026b3d996f00e,train
+claude-monet_the-rose-bush-1926,monet,claude-monet,the rose bush,1926,Impressionism,unknown_genre,2157,1382,0.2368,a934f640e2e9e5c3,train
+claude-monet_the-rose-path-giverny-1922,monet,claude-monet,the rose path giverny,1922,Impressionism,unknown_genre,1537,1382,0.3875,ad8cccba894f6ca8,train
+claude-monet_the-sea-at-fecamp,monet,claude-monet,the sea at fecamp,,Impressionism,landscape,1714,1382,0.2312,cced49ba44a4eb64,train
+claude-monet_the-sea-at-pourville,monet,claude-monet,the sea at pourville,,Impressionism,unknown_genre,2282,1382,0.232,d5ad423d2bd53d02,train
+claude-monet_the-seacoast-of-pourville-low-tide,monet,claude-monet,the seacoast of pourville low tide,,Impressionism,unknown_genre,1698,1382,0.1769,bbc09e4bad937884,train
+claude-monet_the-seine-at-argenteuil-1875,monet,claude-monet,the seine at argenteuil,1875,Impressionism,landscape,1870,1382,0.2525,963672539ab15bc1,train
+claude-monet_the-seine-at-asnieres-03,monet,claude-monet,the seine at asnieres 03,,Impressionism,cityscape,1872,1382,0.1891,bfd0e81f80a4cd35,train
+claude-monet_the-seine-at-bennecourt-winter,monet,claude-monet,the seine at bennecourt winter,,Impressionism,landscape,2339,1382,0.1902,f032e9c8374ecda2,train
+claude-monet_the-seine-at-bougival-in-the-evening,monet,claude-monet,the seine at bougival in the evening,,Impressionism,landscape,1691,1382,0.2499,d4d6f2099de52d24,train
+claude-monet_the-seine-at-port-villez-snow-effect-02,monet,claude-monet,the seine at port villez snow effect 02,,Impressionism,landscape,1706,1382,0.2296,e84d937935829c37,train
+claude-monet_the-seine-at-port-villez,monet,claude-monet,the seine at port villez,,Impressionism,landscape,2073,1382,0.2212,d195b63261c4763b,train
+claude-monet_the-seine-at-vetheuil-1,monet,claude-monet,the seine at vetheuil 1,,Impressionism,landscape,1754,1382,0.2147,c1eab764af934825,test
+claude-monet_the-seine-at-vetheuil-2-1,monet,claude-monet,the seine at vetheuil 2 1,,Impressionism,landscape,1865,1382,0.252,cd91d3126aed7251,test
+claude-monet_the-seine-below-rouen,monet,claude-monet,the seine below rouen,,Impressionism,cityscape,1912,1382,0.1372,c0bfb64895d52a35,train
+claude-monet_the-seine-near-argenteuil,monet,claude-monet,the seine near argenteuil,,Impressionism,landscape,1642,1382,0.1953,81dc3303e43bcc3f,train
+claude-monet_the-seine-near-giverny,monet,claude-monet,the seine near giverny,,Impressionism,landscape,1972,1382,0.1818,c0fedf2939866524,test
+claude-monet_the-seine-near-vetheuil-stormy-weather,monet,claude-monet,the seine near vetheuil stormy weather,,Impressionism,landscape,2233,1382,0.1626,a6d8e48b5f12cca6,train
+claude-monet_the-seine-near-vetheuil,monet,claude-monet,the seine near vetheuil,,Impressionism,landscape,1833,1382,0.2044,c5b68238396f4bc3,test
+claude-monet_the-siene-at-argentuil,monet,claude-monet,the siene at argentuil,,Impressionism,cityscape,2904,1382,0.1864,81b87c4b97cef2a0,test
+claude-monet_the-small-arm-of-the-seine-at-mosseaux-evening,monet,claude-monet,the small arm of the seine at mosseaux evening,,Impressionism,landscape,1689,1382,0.1365,93f1b329240edcd3,train
+claude-monet_the-steps,monet,claude-monet,the steps,,Impressionism,cityscape,1382,1690,0.323,b2c329aecb390af1,train
+claude-monet_the-stream-of-robec-at-rouen-1872,monet,claude-monet,the stream of robec at rouen,1872,Impressionism,cityscape,1821,1382,0.2381,d6a59d2b0b407c3d,train
+claude-monet_the-summer-poppy-field,monet,claude-monet,the summer poppy field,,Impressionism,landscape,1880,1382,0.2957,dcf6432311f1fe10,test
+claude-monet_the-sunken-road-in-the-cliff-at-varangeville,monet,claude-monet,the sunken road in the cliff at varangeville,,Impressionism,landscape,1696,1382,0.1995,979589cae2f0e171,train
+claude-monet_the-thames-below-westminster-1871,monet,claude-monet,the thames below westminster,1871,Impressionism,cityscape,2036,1382,0.1501,c8b3a66cd5a93cc2,train
+claude-monet_the-thaw-at-vetheuil,monet,claude-monet,the thaw at vetheuil,,Impressionism,landscape,2293,1382,0.3115,c3c0feb539e88b12,train
+claude-monet_the-valley-of-sasso,monet,claude-monet,the valley of sasso,,Impressionism,landscape,1734,1382,0.2604,8897cbda72a66163,train
+claude-monet_the-valley-of-the-nervia-with-dolceacqua,monet,claude-monet,the valley of the nervia with dolceacqua,,Impressionism,landscape,1701,1382,0.1742,9fc4b03fc8b34478,train
+claude-monet_the-valley-of-the-nervia,monet,claude-monet,the valley of the nervia,,Impressionism,landscape,1845,1382,0.1806,c0d4ab7f7f974010,train
+claude-monet_the-valley-of-the-scie-at-pouville,monet,claude-monet,the valley of the scie at pouville,,Impressionism,landscape,1831,1382,0.1643,9ce3d7682590cb74,train
+claude-monet_the-village-of-la-coche-blond-evening,monet,claude-monet,the village of la coche blond evening,,Impressionism,landscape,1737,1382,0.2176,a5a2d75a492d34b5,train
+claude-monet_the-wheat-field,monet,claude-monet,the wheat field,,Impressionism,landscape,1718,1382,0.2774,b19ce3c31cb8e233,train
+claude-monet_the-willows-on-the-river,monet,claude-monet,the willows on the river,,Impressionism,landscape,1382,1718,0.2368,cbc7c336a125ac8b,train
+claude-monet_the-willows,monet,claude-monet,the willows,,Impressionism,landscape,1710,1382,0.2194,84bb7fe4c9a614c1,train
+claude-monet_the-yellow-irises-1917,monet,claude-monet,the yellow irises,1917,Impressionism,unknown_genre,1382,2811,0.223,9e9e566329f99884,train
+claude-monet_three-fishing-boats,monet,claude-monet,three fishing boats,,Impressionism,unknown_genre,1761,1382,0.1888,fa86f56b033cf084,train
+claude-monet_three-pots-of-tulips,monet,claude-monet,three pots of tulips,,Impressionism,unknown_genre,1382,1947,0.2298,ede87ac6a911453c,train
+claude-monet_three-trees-autumn-effect,monet,claude-monet,three trees autumn effect,,Impressionism,landscape,1382,1757,0.2554,a8bc5e7a621735c8,train
+claude-monet_train-in-the-snow-at-argenteuil-1875,monet,claude-monet,train in the snow at argenteuil,1875,Impressionism,landscape,1908,1382,0.1679,d8a1e7307967984e,train
+claude-monet_trees-by-the-seashore-at-antibes,monet,claude-monet,trees by the seashore at antibes,,Impressionism,landscape,1788,1382,0.2251,da61618a9fb5f904,train
+claude-monet_trees-in-bloom,monet,claude-monet,trees in bloom,,Impressionism,landscape,1730,1382,0.2451,84b7c169ea6e2cd4,test
+claude-monet_tulip-fields-at-sassenheim-near-leiden-1886,monet,claude-monet,tulip fields at sassenheim near leiden,1886,Impressionism,landscape,1675,1382,0.1914,a4991b2765989b67,train
+claude-monet_two-trees-in-a-meadow,monet,claude-monet,two trees in a meadow,,Impressionism,landscape,1560,1382,0.1626,991998a5276beaca,train
+claude-monet_valley-of-the-creuse-sunset,monet,claude-monet,valley of the creuse sunset,,Impressionism,landscape,1382,1452,0.212,9bee91f38c131c51,train
+claude-monet_vase-of-peonies,monet,claude-monet,vase of peonies,,Impressionism,unknown_genre,1382,1730,0.2528,b29955331ccfc934,train
+claude-monet_vernon-church-in-fog-1893,monet,claude-monet,vernon church in fog,1893,Impressionism,cityscape,1924,1382,0.208,f8c4b483834f46fc,train
+claude-monet_vetheuil-1,monet,claude-monet,vetheuil 1,,Impressionism,landscape,2317,1382,0.1892,9ee781632736cc83,train
+claude-monet_vetheuil-2,monet,claude-monet,vetheuil 2,,Impressionism,landscape,2088,1382,0.2253,c2f0d837392dcb4c,train
+claude-monet_vetheuil-3,monet,claude-monet,vetheuil 3,,Impressionism,landscape,2406,1382,0.2432,9687c120633eafc7,train
+claude-monet_vetheuil-at-sunset,monet,claude-monet,vetheuil at sunset,,Impressionism,landscape,1430,1382,0.2071,d5e6e8a9d1f08cc1,train
+claude-monet_vetheuil-ice-floes,monet,claude-monet,vetheuil ice floes,,Impressionism,cityscape,1944,1382,0.174,9196c9cc4e70b3d3,train
+claude-monet_vetheuil-in-the-fog-1879,monet,claude-monet,vetheuil in the fog,1879,Impressionism,landscape,1623,1382,0.179,80f45fdf2202d5b5,train
+claude-monet_vetheuil-in-winter,monet,claude-monet,vetheuil in winter,,Impressionism,landscape,1808,1382,0.2078,bcb37a8c471f30a8,train
+claude-monet_vetheuil-l-inondation,monet,claude-monet,vetheuil l inondation,,Impressionism,landscape,1713,1382,0.206,ecb8bb38a181768e,train
+claude-monet_vetheuil-paysage,monet,claude-monet,vetheuil paysage,,Impressionism,landscape,1723,1382,0.2389,d286b561324eceb5,train
+claude-monet_vetheuil-seen-from-ile-saint-martin,monet,claude-monet,vetheuil seen from ile saint martin,,Impressionism,landscape,1844,1382,0.2051,ccadd21b2c1b93a3,train
+claude-monet_vetheuil,monet,claude-monet,vetheuil,,Impressionism,landscape,1876,1382,0.1971,d78cdd2659c82635,test
+claude-monet_view-of-the-voorzaan-1871,monet,claude-monet,view of the voorzaan,1871,Impressionism,cityscape,3008,1382,0.1819,9ec1c13ee18d36e1,train
+claude-monet_view-of-ventimiglia-1884,monet,claude-monet,view of ventimiglia,1884,Impressionism,landscape,1979,1382,0.178,a3cc290d7ff2072c,train
+claude-monet_water-lilies-11,monet,claude-monet,water lilies 11,,Impressionism,unknown_genre,1724,1382,0.1671,d6816ee896b01f6c,train
+claude-monet_water-lilies-18,monet,claude-monet,water lilies 18,,Impressionism,unknown_genre,1382,1770,0.1674,c6663fe023661bd8,train
+claude-monet_water-lilies-1899,monet,claude-monet,water lilies,1899,Impressionism,unknown_genre,2189,1382,0.1681,cbf32444a16da6ba,train
+claude-monet_water-lilies-1907,monet,claude-monet,water lilies,1907,Impressionism,unknown_genre,2019,1382,0.2641,b8c11f682fe46d92,train
+claude-monet_water-lilies-1917-10,monet,claude-monet,water lilies,1917,Impressionism,unknown_genre,1508,1382,0.229,a6f4988eab94a87c,test
+claude-monet_water-lilies-1917-2,monet,claude-monet,water lilies,1917,Impressionism,unknown_genre,1382,1937,0.2846,84d68b158d3fa6aa,train
+claude-monet_water-lilies-1917-3,monet,claude-monet,water lilies,1917,Impressionism,unknown_genre,1382,1398,0.2081,caf11985361ee6f0,train
+claude-monet_water-lilies-1917-4,monet,claude-monet,water lilies,1917,Impressionism,unknown_genre,1838,1382,0.2146,bed49c87c332e20b,train
+claude-monet_water-lilies-1917-6,monet,claude-monet,water lilies,1917,Impressionism,unknown_genre,1594,1382,0.211,aaac271de691c4d3,train
+claude-monet_water-lilies-1917,monet,claude-monet,water lilies,1917,Impressionism,unknown_genre,1535,1382,0.2373,b75b3a1be62582c8,train
+claude-monet_water-lilies-1919-9,monet,claude-monet,water lilies,1919,Impressionism,unknown_genre,2857,1382,0.2213,ce6c629987c0b95b,test
+claude-monet_water-lilies-1919,monet,claude-monet,water lilies,1919,Impressionism,unknown_genre,1382,1539,0.2743,869a530b3a05eecf,train
+claude-monet_water-lilies-1926-1,monet,claude-monet,water lilies,1926,Impressionism,unknown_genre,4202,1382,0.2588,946b31bc0fe0eae8,test
+claude-monet_water-lilies-27,monet,claude-monet,water lilies 27,,Impressionism,unknown_genre,1382,1713,0.2274,8c6c3cc13e729375,train
+claude-monet_water-lilies-31,monet,claude-monet,water lilies 31,,Impressionism,unknown_genre,1382,1419,0.1766,d09f5ce234b5541e,train
+claude-monet_water-lilies-38,monet,claude-monet,water lilies 38,,Impressionism,unknown_genre,1853,1382,0.216,d2cec6c4908ef66c,train
+claude-monet_water-lilies-42,monet,claude-monet,water lilies 42,,Impressionism,unknown_genre,2163,1382,0.3149,9c45bb78b1067bc8,train
+claude-monet_water-lilies-44,monet,claude-monet,water lilies 44,,Impressionism,unknown_genre,2809,1382,0.2706,f6cec36816e4788c,train
+claude-monet_water-lilies-46,monet,claude-monet,water lilies 46,,Impressionism,unknown_genre,2767,1382,0.2123,c4ce2ed9375ce0d0,test
+claude-monet_water-lilies-5,monet,claude-monet,water lilies 5,,Impressionism,unknown_genre,1722,1382,0.2315,cba78425d91afd30,test
+claude-monet_water-lilies-red-1919,monet,claude-monet,water lilies red,1919,Impressionism,unknown_genre,1382,1715,0.2291,b8f5b4d68417a83a,train
+claude-monet_water-lily-pond-1919-1,monet,claude-monet,water lily pond,1919,Impressionism,unknown_genre,2740,1382,0.2459,f0380ec629abc577,test
+claude-monet_water-lily-pond-1919-2,monet,claude-monet,water lily pond,1919,Impressionism,unknown_genre,2807,1382,0.1965,95cd81be8cdf520a,train
+claude-monet_water-lily-pond-evening-left-panel-1926,monet,claude-monet,water lily pond evening left panel,1926,Impressionism,unknown_genre,2081,1382,0.2034,aa6e75934876854d,train
+claude-monet_waterloo-bridge-1902,monet,claude-monet,waterloo bridge,1902,Impressionism,cityscape,2154,1382,0.2145,bfd0826f40bfd320,test
+claude-monet_waterloo-bridge-2-1901,monet,claude-monet,waterloo bridge 2,1901,Impressionism,cityscape,1803,1382,0.1514,ebe88a61e88ea74a,train
+claude-monet_waterloo-bridge-at-sunset-pink-effect,monet,claude-monet,waterloo bridge at sunset pink effect,,Impressionism,cityscape,1976,1382,0.2262,d596927ff0107721,train
+claude-monet_waterloo-bridge-effect-of-fog-1903,monet,claude-monet,waterloo bridge effect of fog,1903,Impressionism,cityscape,2033,1382,0.1949,f7ea86c98c982ba8,train
+claude-monet_waterloo-bridge-sunlight-effect-2,monet,claude-monet,waterloo bridge sunlight effect 2,,Impressionism,cityscape,2141,1382,0.2047,d4d8bd6b482b23f0,train
+claude-monet_waterloo-bridge-sunlight-effect-4,monet,claude-monet,waterloo bridge sunlight effect 4,,Impressionism,cityscape,2170,1382,0.2174,c5f40ce3d8067fc8,train
+claude-monet_waterloo-bridge-sunlight-in-the-fog,monet,claude-monet,waterloo bridge sunlight in the fog,,Impressionism,cityscape,1900,1382,0.1531,a9849766c59b7456,train
+claude-monet_waterloo-bridge,monet,claude-monet,waterloo bridge,,Impressionism,cityscape,2165,1382,0.1775,90d99e9261d89b6d,train
+claude-monet_watermill-at-limetz,monet,claude-monet,watermill at limetz,,Impressionism,landscape,1382,1775,0.2178,a56760b9e1a79368,train
+claude-monet_waves-breaking,monet,claude-monet,waves breaking,,Impressionism,unknown_genre,1895,1382,0.2416,e5a11ede416e4693,train
+claude-monet_weeping-willow-1,monet,claude-monet,weeping willow 1,,Impressionism,landscape,1382,1642,0.3541,89e739d8788c701f,train
+claude-monet_weeping-willow-1919,monet,claude-monet,weeping willow,1919,Impressionism,landscape,1661,1382,0.2567,aa357e8625cc4f89,train
+claude-monet_weeping-willow-1922,monet,claude-monet,weeping willow,1922,Impressionism,landscape,1382,1818,0.2966,ea8ba8f6b9f090c2,train
+claude-monet_weeping-willow-and-water-lily-pond-1919,monet,claude-monet,weeping willow and water lily pond,1919,Impressionism,landscape,1382,1562,0.3259,ca7bf8ae2882f4c1,test
+claude-monet_weeping-willow-and-water-lily-pond-2-1919,monet,claude-monet,weeping willow and water lily pond 2,1919,Impressionism,landscape,1382,1565,0.2485,9f9d9440e751a9b4,test
+claude-monet_weeping-willow-giverny-1922,monet,claude-monet,weeping willow giverny,1922,Impressionism,landscape,1382,1501,0.319,fe08906ef734b072,train
+claude-monet_weeping-willow,monet,claude-monet,weeping willow,,Impressionism,landscape,1382,1404,0.3299,b2ecf6c3f882e089,train
+claude-monet_windmill-on-the-onbekende-canal-amsterdam,monet,claude-monet,windmill on the onbekende canal amsterdam,,Impressionism,cityscape,1614,1382,0.1825,b1d1ce6ebd02831e,test
+claude-monet_windmills-in-holland,monet,claude-monet,windmills in holland,,Impressionism,cityscape,2205,1382,0.1351,c5bf9a1276893562,test
+claude-monet_winter-on-the-seine-lavacourt-1880,monet,claude-monet,winter on the seine lavacourt,1880,Impressionism,landscape,2324,1382,0.2234,da9aad261489caee,train
+claude-monet_wisteria-1920,monet,claude-monet,wisteria,1920,Impressionism,unknown_genre,2725,1382,0.2136,ea7d884ab636b851,train
+claude-monet_wisteria-left-half-1919,monet,claude-monet,wisteria left half,1919,Impressionism,unknown_genre,1835,1382,0.2116,ba75545e69cc2c31,train
+claude-monet_woman-with-a-parasol-also-known-as-study-of-a-figure-outdoors-facing-left,monet,claude-monet,woman with a parasol also known as study of a figure outdoors facing left,,Impressionism,genre_painting,1382,2148,0.3195,a1e41e3fe30439e9,train
+claude-monet_women-in-the-garden,monet,claude-monet,women in the garden,,Impressionism,genre_painting,1382,1761,0.1913,f42b29d632c937e0,train
+rembrandt_a-bust-of-an-old-man-1633,rembrandt,rembrandt,a bust of an old man,1633,Baroque,portrait,1382,1972,0.1453,ef8c3ed013639895,train
+rembrandt_a-man-in-a-room-1630,rembrandt,rembrandt,a man in a room,1630,Baroque,genre_painting,1382,1636,0.0564,c9c97432f31d3839,train
+rembrandt_a-man-in-armour-1655,rembrandt,rembrandt,a man in armour,1655,Baroque,portrait,1382,1827,0.1366,d0ed33a6ce20ec99,train
+rembrandt_a-portrait-of-a-young-woman-1632,rembrandt,rembrandt,a portrait of a young woman,1632,Baroque,portrait,1382,1811,0.1018,dc88366769b4913b,train
+rembrandt_a-scholar-1631,rembrandt,rembrandt,a scholar,1631,Baroque,portrait,1382,1591,0.1767,c8196666398bf23e,train
+rembrandt_a-scholar-seated-at-a-table-with-books-1634,rembrandt,rembrandt,a scholar seated at a table with books,1634,Baroque,portrait,1381,1472,0.1049,e4c24b17b5a5ce4a,train
+rembrandt_a-study-of-an-elderly-man-in-a-cap,rembrandt,rembrandt,a study of an elderly man in a cap,,Baroque,portrait,1382,1744,0.0551,eca4337383cccc6c,train
+rembrandt_a-warrior-1627,rembrandt,rembrandt,a warrior,1627,Baroque,portrait,1382,1877,0.1023,cc7403b13c3be167,train
+rembrandt_a-woman-weeping,rembrandt,rembrandt,a woman weeping,,Baroque,portrait,1382,1766,0.1062,c22f6d98a645ce72,train
+rembrandt_a-young-man-and-a-girl-playing-cards,rembrandt,rembrandt,a young man and a girl playing cards,,Baroque,genre_painting,1382,1648,0.0893,97f3642c1c9d270e,train
+rembrandt_a-young-woman-at-her-toilet-1633,rembrandt,rembrandt,a young woman at her toilet,1633,Baroque,portrait,1382,1608,0.0751,98986763bcccd989,test
+rembrandt_a-young-woman-in-profile-with-a-fan-1632,rembrandt,rembrandt,a young woman in profile with a fan,1632,Baroque,portrait,1382,1881,0.1035,d8986667b3934c6c,test
+rembrandt_a-young-woman-trying-on-earings,rembrandt,rembrandt,a young woman trying on earings,,Baroque,portrait,1382,1736,0.0632,9af36534c64d1999,train
+rembrandt_abraham-receives-the-three-angels-1646,rembrandt,rembrandt,abraham receives the three angels,1646,Baroque,religious_painting,1825,1382,0.1301,cc2f39cc85199f62,train
+rembrandt_adoration-of-the-magi-1632,rembrandt,rembrandt,adoration of the magi,1632,Baroque,religious_painting,1382,1589,0.1465,c1664e9923c639d7,train
+rembrandt_adoration-of-the-shepherds-1646,rembrandt,rembrandt,adoration of the shepherds,1646,Baroque,religious_painting,1382,1698,0.1276,df2c72c33e23c06c,train
+rembrandt_agatha-bas-1641,rembrandt,rembrandt,agatha bas,1641,Baroque,portrait,1382,2014,0.1286,ca3e74a393742ec1,train
+rembrandt_ahasuerus-xerxes-haman-and-esther,rembrandt,rembrandt,ahasuerus xerxes haman and esther,,Baroque,religious_painting,1798,1382,0.103,98d86da7964a5aa5,train
+rembrandt_albert-cuyper,rembrandt,rembrandt,albert cuyper,,Baroque,portrait,1382,1837,0.05,afccf032c5cd901e,train
+rembrandt_alexander-the-great,rembrandt,rembrandt,alexander the great,,Baroque,portrait,1382,1825,0.1198,99dc26d31b79cc84,test
+rembrandt_an-old-man-in-military-costume-formerly-called-portrait-of-rembrandt-s-father-1630,rembrandt,rembrandt,an old man in military costume formerly called portrait of rembrandt s father,1630,Baroque,portrait,1382,1765,0.1244,fc9359cc067926cc,train
+rembrandt_anatomy-of-doctor-deyman-1656,rembrandt,rembrandt,anatomy of doctor deyman,1656,Baroque,genre_painting,1853,1382,0.0828,b061a8bd6abea598,train
+rembrandt_andromeda,rembrandt,rembrandt,andromeda,,Baroque,unknown_genre,1382,1946,0.0985,8e73318cb6cfa318,train
+rembrandt_anna-and-the-blind-tobit,rembrandt,rembrandt,anna and the blind tobit,,Baroque,religious_painting,1382,1860,0.1218,e0721b0ff6b80b17,train
+rembrandt_apostle-paul-1635,rembrandt,rembrandt,apostle paul,1635,Baroque,religious_painting,1382,1652,0.1436,8c4e5ab12b5a956d,train
+rembrandt_aristotle-with-a-bust-of-homer-1653,rembrandt,rembrandt,aristotle with a bust of homer,1653,Baroque,portrait,1382,1445,0.1661,e45a3ba4c65b398c,test
+rembrandt_artemisia-1634,rembrandt,rembrandt,artemisia,1634,Baroque,portrait,1493,1382,0.094,9d3163cd3606f338,test
+rembrandt_artist-in-his-studio-1626,rembrandt,rembrandt,artist in his studio,1626,Baroque,genre_painting,1774,1382,0.2013,c62cd91ae29a1be5,train
+rembrandt_baerte-martens-wife-of-herman-doomer,rembrandt,rembrandt,baerte martens wife of herman doomer,,Baroque,portrait,1382,1857,0.1843,8cb073738e354d99,train
+rembrandt_balaam-s-ass-1626,rembrandt,rembrandt,balaam s ass,1626,Baroque,religious_painting,1382,1900,0.1903,ebaf1716d68c8819,train
+rembrandt_batavernas-trohetsed-1662,rembrandt,rembrandt,batavernas trohetsed,1662,Baroque,genre_painting,2580,1382,0.1822,c5196ea09c7aae9c,train
+rembrandt_bathing-river,rembrandt,rembrandt,bathing river,,Baroque,genre_painting,1382,1799,0.1826,cd34333bc2cec638,train
+rembrandt_bathsheba-bathing-1654,rembrandt,rembrandt,bathsheba bathing,1654,Baroque,religious_painting,1395,1382,0.1845,964b6f89d1a51c65,train
+rembrandt_bearded-man-with-a-beret-1655,rembrandt,rembrandt,bearded man with a beret,1655,Baroque,portrait,1382,1640,0.1298,f9f1062ec99b1934,train
+rembrandt_bellona-1633,rembrandt,rembrandt,bellona,1633,Baroque,unknown_genre,1382,1799,0.0831,8c3177e693591cc6,test
+rembrandt_belshazzar-s-feast-1635,rembrandt,rembrandt,belshazzar s feast,1635,Baroque,religious_painting,1694,1382,0.2324,acb4376668513b72,train
+rembrandt_boys-cup,rembrandt,rembrandt,boys cup,,Baroque,portrait,1382,1917,0.1513,fbd02725c89e3343,train
+rembrandt_bust-of-a-bearded-old-man,rembrandt,rembrandt,bust of a bearded old man,,Baroque,portrait,1382,2073,0.056,8787521b964e2acf,test
+rembrandt_bust-of-a-laughing-young-man,rembrandt,rembrandt,bust of a laughing young man,,Baroque,portrait,1382,1683,0.2397,c4e933b6c318cc6d,test
+rembrandt_bust-of-a-young-woman-1632,rembrandt,rembrandt,bust of a young woman,1632,Baroque,portrait,1382,1812,0.0882,ae94f16a9126c6cd,train
+rembrandt_bust-of-a-young-woman-in-a-cap-1632,rembrandt,rembrandt,bust of a young woman in a cap,1632,Baroque,portrait,1382,1770,0.0958,ae4af1b7d06c84ca,train
+rembrandt_bust-of-an-old-man-1631,rembrandt,rembrandt,bust of an old man,1631,Baroque,portrait,1382,1760,0.1011,cc8c3373738786c3,train
+rembrandt_bust-of-an-old-man-in-a-fur-cap,rembrandt,rembrandt,bust of an old man in a fur cap,,Baroque,portrait,1382,1749,0.1314,e5a41ace84977a39,train
+rembrandt_bust-of-an-old-man-with-a-beret-1631,rembrandt,rembrandt,bust of an old man with a beret,1631,Baroque,portrait,1382,1668,0.0742,8ca433736ac78dcc,train
+rembrandt_bust-of-young-woman-probably-saskia-van-uylenburgh-1633,rembrandt,rembrandt,bust of young woman probably saskia van uylenburgh,1633,Baroque,portrait,1382,1844,0.0686,cecc3133c61cd8ce,train
+rembrandt_charitable-samaritan-also-known-as-the-good-samaritan-1638,rembrandt,rembrandt,charitable samaritan also known as the good samaritan,1638,Baroque,religious_painting,1382,1772,0.1491,e931760e8d61539d,train
+rembrandt_christ-and-st-mary-magdalene-at-the-tomb-1638,rembrandt,rembrandt,christ and st mary magdalene at the tomb,1638,Baroque,religious_painting,1382,1745,0.1102,c1291794ed933ce5,test
+rembrandt_christ-and-the-samaritan-at-the-well-1659,rembrandt,rembrandt,christ and the samaritan at the well,1659,Baroque,religious_painting,1382,1592,0.1517,f0c78520341f177f,train
+rembrandt_christ-driving-the-moneychangers-from-the-temple-1626,rembrandt,rembrandt,christ driving the moneychangers from the temple,1626,Baroque,religious_painting,1382,1835,0.1285,dfc95229cd24d343,test
+rembrandt_christ-in-the-storm-1633,rembrandt,rembrandt,christ in the storm,1633,Baroque,religious_painting,1382,1709,0.11,c09f39e31ce31798,train
+rembrandt_christ-on-the-cross-1631,rembrandt,rembrandt,christ on the cross,1631,Baroque,religious_painting,1382,1940,0.0993,ecaeb3b1b4f4c0c0,train
+rembrandt_christ-resurected-1634,rembrandt,rembrandt,christ resurected,1634,Baroque,religious_painting,1442,1382,0.1374,994c6627d89665b9,train
+rembrandt_circumcision,rembrandt,rembrandt,circumcision,,Baroque,genre_painting,1382,1697,0.1884,c66f2db070cc9933,train
+rembrandt_cupid-blowing-soap-bubbles-1634,rembrandt,rembrandt,cupid blowing soap bubbles,1634,Baroque,unknown_genre,1710,1382,0.1036,ce7931c6389887cb,test
+rembrandt_danae-1643,rembrandt,rembrandt,danae,1643,Baroque,unknown_genre,1522,1382,0.1247,95a0628e9f3dc9c6,train
+rembrandt_daniel-and-king-cyrus-in-front-of-the-idol-of-bel-1633,rembrandt,rembrandt,daniel and king cyrus in front of the idol of bel,1633,Baroque,religious_painting,1798,1382,0.1578,87d9739768427487,train
+rembrandt_david-and-jonathan-1642,rembrandt,rembrandt,david and jonathan,1642,Baroque,religious_painting,1382,1658,0.1921,dce16712813d1e2f,train
+rembrandt_david-and-uriah-1665,rembrandt,rembrandt,david and uriah,1665,Baroque,religious_painting,1382,1537,0.1525,c43719cc761867d9,train
+rembrandt_david-offering-the-head-of-goliath-to-king-saul-1627,rembrandt,rembrandt,david offering the head of goliath to king saul,1627,Baroque,religious_painting,1996,1382,0.137,d5a186d75cd222ba,train
+rembrandt_david-playing-the-harp-to-saul,rembrandt,rembrandt,david playing the harp to saul,,Baroque,religious_painting,1382,1689,0.134,da3966c4903bec39,train
+rembrandt_dead-peacocks,rembrandt,rembrandt,dead peacocks,,Baroque,unknown_genre,1382,1470,0.1561,9333b669896cc4b6,train
+rembrandt_deposition-from-the-cross-1634,rembrandt,rembrandt,deposition from the cross,1634,Baroque,religious_painting,1381,1827,0.1392,aaadf37494b1b144,train
+rembrandt_diana-bathing-with-the-stories-of-actaeon-and-callisto-1634,rembrandt,rembrandt,diana bathing with the stories of actaeon and callisto,1634,Baroque,unknown_genre,1778,1382,0.1436,f07fc31760d0344f,train
+rembrandt_dr-ephraim-bueno-jewish-physician-and-writer-1647,rembrandt,rembrandt,dr ephraim bueno jewish physician and writer,1647,Baroque,portrait,1382,1796,0.1258,cbe63c31c393648d,train
+rembrandt_ecce-homo-1634,rembrandt,rembrandt,ecce homo,1634,Baroque,religious_painting,1382,1719,0.1735,9ba633d964b64a29,train
+rembrandt_ecce-homo,rembrandt,rembrandt,ecce homo,,Baroque,religious_painting,1382,1725,0.1275,c93ee3b1376294c1,train
+rembrandt_evangelist-writing,rembrandt,rembrandt,evangelist writing,,Baroque,religious_painting,1382,1687,0.1039,8e8c31d13b7bc41e,test
+rembrandt_family-group-1668,rembrandt,rembrandt,family group,1668,Baroque,portrait,1841,1382,0.1582,9067e9ccb41b3ac3,train
+rembrandt_flora-1634,rembrandt,rembrandt,flora,1634,Baroque,portrait,1382,1700,0.1381,9b716486b223676d,train
+rembrandt_frederick-rihel-on-horseback-1663,rembrandt,rembrandt,frederick rihel on horseback,1663,Baroque,portrait,1382,1704,0.106,96926b6d2d3456c9,train
+rembrandt_full-length-portrait-of-a-standing-man-1639,rembrandt,rembrandt,full length portrait of a standing man,1639,Baroque,portrait,1382,2240,0.1572,e20eca701d7330fb,train
+rembrandt_girl-in-the-window-1645,rembrandt,rembrandt,girl in the window,1645,Baroque,portrait,1382,1730,0.1081,da2da9926ce9b4b0,train
+rembrandt_haman-begging-esther-for-mercy,rembrandt,rembrandt,haman begging esther for mercy,,Baroque,religious_painting,1382,1756,0.0555,e55b19cee3308c47,test
+rembrandt_head-of-an-old-man,rembrandt,rembrandt,head of an old man,,Baroque,portrait,1406,1382,0.159,e0851e7b8f1c654e,train
+rembrandt_head-of-christ-1650,rembrandt,rembrandt,head of christ,1650,Baroque,religious_painting,1382,2203,0.0788,ca9c6163b9c6c699,test
+rembrandt_head-of-christ-1652,rembrandt,rembrandt,head of christ,1652,Baroque,religious_painting,1382,1634,0.1462,c8e9a737149cda98,train
+rembrandt_hendrickje-at-an-open-doo-1656,rembrandt,rembrandt,hendrickje at an open doo,1656,Baroque,portrait,1382,1824,0.0796,9b6c6421b23679d9,train
+rembrandt_history-painting-1626,rembrandt,rembrandt,history painting,1626,Baroque,unknown_genre,1867,1382,0.1351,9abe8392715d6459,test
+rembrandt_holy-family-1634,rembrandt,rembrandt,holy family,1634,Baroque,religious_painting,1382,2079,0.1374,c87a3ba8ace2a1bc,train
+rembrandt_holy-family-1640,rembrandt,rembrandt,holy family,1640,Baroque,religious_painting,1382,1764,0.1778,c4671b8cf3c90e71,train
+rembrandt_holy-family-with-a-curtain-1646,rembrandt,rembrandt,holy family with a curtain,1646,Baroque,religious_painting,2010,1382,0.1771,a42ee8e8afacf085,test
+rembrandt_homer-1663,rembrandt,rembrandt,homer,1663,Baroque,portrait,1382,1810,0.086,c4ce3f7163079c1c,train
+rembrandt_jacob-blessing-the-children-of-joseph-1656,rembrandt,rembrandt,jacob blessing the children of joseph,1656,Baroque,religious_painting,1692,1382,0.1031,c21e3c6961339ee6,train
+rembrandt_jacob-iii-de-gheyn-1632,rembrandt,rembrandt,jacob iii de gheyn,1632,Baroque,portrait,1382,1684,0.1018,f1972e688b34694b,train
+rembrandt_jacob-wrestling-with-the-angel-1659,rembrandt,rembrandt,jacob wrestling with the angel,1659,Baroque,religious_painting,1382,1634,0.1747,f1996d66f292982c,train
+rembrandt_jan-six-1654,rembrandt,rembrandt,jan six,1654,Baroque,portrait,1382,1516,0.1646,9f7928c7369ac630,train
+rembrandt_jeremiah-mourning-over-the-destruction-of-jerusalem-1630,rembrandt,rembrandt,jeremiah mourning over the destruction of jerusalem,1630,Baroque,religious_painting,1382,1806,0.0973,fd073c600ffb8066,train
+rembrandt_john-the-baptist-preaching-1635,rembrandt,rembrandt,john the baptist preaching,1635,Baroque,religious_painting,1813,1382,0.1115,c6e06d1d31665ab5,train
+rembrandt_joseph-accused-by-potiphar-s-wife-1655,rembrandt,rembrandt,joseph accused by potiphar s wife,1655,Baroque,religious_painting,1382,1574,0.104,9a6127dae331cc33,test
+rembrandt_joseph-s-dream-in-the-stable-in-bethlehem-1645,rembrandt,rembrandt,joseph s dream in the stable in bethlehem,1645,Baroque,religious_painting,1877,1382,0.1262,95366c319e59266d,train
+rembrandt_joseph-tells-his-dreams-to-his-parents-and-brothers,rembrandt,rembrandt,joseph tells his dreams to his parents and brothers,,Baroque,religious_painting,1382,1804,0.1231,82350cebe72f638c,test
+rembrandt_juno,rembrandt,rembrandt,juno,,Baroque,unknown_genre,1382,1556,0.1017,88dd217796da2d25,train
+rembrandt_knee-length-figure-of-a-man-in-an-oriental-dress-1632,rembrandt,rembrandt,knee length figure of a man in an oriental dress,1632,Baroque,portrait,1382,1714,0.0684,ac547961a7d33338,train
+rembrandt_lady-with-a-lap-dog,rembrandt,rembrandt,lady with a lap dog,,Baroque,portrait,1382,1716,0.0672,8ece2464d39b7133,train
+rembrandt_landscape-with-a-castle,rembrandt,rembrandt,landscape with a castle,,Baroque,landscape,1871,1382,0.1217,95896d5a9a8de472,train
+rembrandt_landscape-with-a-long-arched-bridge,rembrandt,rembrandt,landscape with a long arched bridge,,Baroque,landscape,1927,1382,0.1199,c2da390cdffd0870,train
+rembrandt_landscape-with-a-stone-bridge,rembrandt,rembrandt,landscape with a stone bridge,,Baroque,landscape,1974,1382,0.133,e1fe0c80bf4ce067,test
+rembrandt_landscape-with-the-good-smaritan,rembrandt,rembrandt,landscape with the good smaritan,,Baroque,landscape,1937,1382,0.1331,e17b0b1e39e607c2,train
+rembrandt_large-self-portrait-1652,rembrandt,rembrandt,large self portrait,1652,Baroque,unknown_genre,1382,1959,0.1279,cc4c3f3373230cce,train
+rembrandt_lighting-study-of-an-elderly-woman-in-a-white-cap,rembrandt,rembrandt,lighting study of an elderly woman in a white cap,,Baroque,portrait,1382,1959,0.0599,cbcf243c3c3073c3,test
+rembrandt_lion-resting-1652,rembrandt,rembrandt,lion resting,1652,Baroque,unknown_genre,2072,1382,0.1652,f3328dcd768d0c34,train
+rembrandt_little-self-portrait-1658,rembrandt,rembrandt,little self portrait,1658,Baroque,unknown_genre,1382,1657,0.0845,986c73318cda9d35,train
+rembrandt_lucretia,rembrandt,rembrandt,lucretia,,Baroque,portrait,1382,1653,0.0824,8c7632d993da7225,train
+rembrandt_man-in-oriental-costume,rembrandt,rembrandt,man in oriental costume,,Baroque,portrait,1382,1767,0.0788,8eeebab9e8b0e480,train
+rembrandt_man-sharpening-a-quill-1632,rembrandt,rembrandt,man sharpening a quill,1632,Baroque,portrait,1382,1771,0.0607,efc073381cdec321,train
+rembrandt_man-standing-up-1632,rembrandt,rembrandt,man standing up,1632,Baroque,portrait,1382,1767,0.0952,c9df5720261ed88d,train
+rembrandt_man-with-a-magnifying-glass-1629,rembrandt,rembrandt,man with a magnifying glass,1629,Baroque,portrait,1382,1762,0.1094,ce4c3333b132ccce,test
+rembrandt_maria-bockennolle-wife-of-johannes-elison-1634,rembrandt,rembrandt,maria bockennolle wife of johannes elison,1634,Baroque,portrait,1382,1941,0.0598,bd802676f2499fc8,train
+rembrandt_maria-trip-1639,rembrandt,rembrandt,maria trip,1639,Baroque,portrait,1381,2008,0.0697,9c6962979b606d96,train
+rembrandt_marten-looten,rembrandt,rembrandt,marten looten,,Baroque,portrait,1382,1684,0.1109,fd4227332684d9b9,train
+rembrandt_mater-dolorosa-1660,rembrandt,rembrandt,mater dolorosa,1660,Baroque,portrait,1382,1988,0.1366,ce396693c93431ce,train
+rembrandt_minerva-1632,rembrandt,rembrandt,minerva,1632,Baroque,unknown_genre,1382,1729,0.1447,9232ec0de39a86fa,train
+rembrandt_minerva-1635,rembrandt,rembrandt,minerva,1635,Baroque,unknown_genre,1382,1639,0.1082,c42e3bb0e34f9c32,train
+rembrandt_money,rembrandt,rembrandt,money,,Baroque,genre_painting,1382,2619,0.0923,b9f856036bdd30c2,test
+rembrandt_moses-smashing-the-tablets-of-the-law-1659,rembrandt,rembrandt,moses smashing the tablets of the law,1659,Baroque,religious_painting,1382,1699,0.1366,e0f1571a82d4af63,train
+rembrandt_musical-allegory-1626,rembrandt,rembrandt,musical allegory,1626,Baroque,unknown_genre,1382,1842,0.103,937a2d8c70b36e85,train
+rembrandt_not_detected_220255,rembrandt,rembrandt,not detected 220255,,Baroque,portrait,1382,1790,0.1122,eea5a17af10cc6a1,train
+rembrandt_old-man-1,rembrandt,rembrandt,old man 1,,Baroque,portrait,1382,1805,0.1166,c40d3f1f30787333,train
+rembrandt_old-man-dressed-as-saint-paul-1632,rembrandt,rembrandt,old man dressed as saint paul,1632,Baroque,portrait,1382,1642,0.1366,98cc337333338cdc,train
+rembrandt_old-man-seated-in-an-armchair-full-length,rembrandt,rembrandt,old man seated in an armchair full length,,Baroque,portrait,1382,1989,0.1415,ed85861ed0738769,train
+rembrandt_old-man-sleeping-1629,rembrandt,rembrandt,old man sleeping,1629,Baroque,portrait,1382,1774,0.1193,d316ac6d83728c73,test
+rembrandt_old-man-with-a-beret-1654,rembrandt,rembrandt,old man with a beret,1654,Baroque,portrait,1382,1695,0.0927,acac1d72f38495cc,train
+rembrandt_old-man-with-a-black-hat-and-gorget,rembrandt,rembrandt,old man with a black hat and gorget,,Baroque,portrait,1382,1530,0.0998,ee843f62959e5861,test
+rembrandt_old-man-with-turban,rembrandt,rembrandt,old man with turban,,Baroque,portrait,1382,1842,0.0548,eec40931f22335db,test
+rembrandt_old-rabbi,rembrandt,rembrandt,old rabbi,,Baroque,portrait,1382,1833,0.1313,aca453518caed373,train
+rembrandt_old-soldier,rembrandt,rembrandt,old soldier,,Baroque,portrait,1382,1844,0.1026,ee83b9cb94394127,train
+rembrandt_old-woman-in-prayer-1630,rembrandt,rembrandt,old woman in prayer,1630,Baroque,portrait,1382,1749,0.1376,ccce33701ce66633,train
+rembrandt_old-woman-reading,rembrandt,rembrandt,old woman reading,,Baroque,portrait,1382,1705,0.1049,997a669658219d5b,train
+rembrandt_petronella-buys-wife-of-philips-lucasz-1635,rembrandt,rembrandt,petronella buys wife of philips lucasz,1635,Baroque,portrait,1382,1882,0.0965,ee6cb093856cd6b0,train
+rembrandt_philemon-and-baucis,rembrandt,rembrandt,philemon and baucis,,Baroque,unknown_genre,1837,1382,0.0898,bc054bdaa56dda42,train
+rembrandt_philosopher-in-meditation-1632,rembrandt,rembrandt,philosopher in meditation,1632,Baroque,genre_painting,2075,1382,0.0617,cfc53832cd3067c3,train
+rembrandt_philosopher-reading-1631,rembrandt,rembrandt,philosopher reading,1631,Baroque,genre_painting,1382,1785,0.1,d2af6df08929069e,train
+rembrandt_polish-nobleman-1637,rembrandt,rembrandt,polish nobleman,1637,Baroque,portrait,1382,2057,0.1004,96c86975ca964d33,train
+rembrandt_portrait-of-a-bearded-man-1661,rembrandt,rembrandt,portrait of a bearded man,1661,Baroque,portrait,1382,1644,0.1184,99996c266664fb13,test
+rembrandt_portrait-of-a-bearded-man-bust-length-in-a-red-doublet-1633,rembrandt,rembrandt,portrait of a bearded man bust length in a red doublet,1633,Baroque,portrait,1382,1751,0.0821,ee1eb9e1a518c4c6,train
+rembrandt_portrait-of-a-bearded-man-in-a-wide-brimmed-hat-1633,rembrandt,rembrandt,portrait of a bearded man in a wide brimmed hat,1633,Baroque,portrait,1382,1741,0.0708,af8cf039c1e6949c,train
+rembrandt_portrait-of-a-couple-in-an-interior,rembrandt,rembrandt,portrait of a couple in an interior,,Baroque,portrait,1382,1680,0.1375,e47aca31b56acac4,train
+rembrandt_portrait-of-a-gentleman-with-a-tall-hat-and-gloves-1660,rembrandt,rembrandt,portrait of a gentleman with a tall hat and gloves,1660,Baroque,portrait,1382,1693,0.1216,bccc313366869a6d,train
+rembrandt_portrait-of-a-jewish-young-man-1648,rembrandt,rembrandt,portrait of a jewish young man,1648,Baroque,portrait,1382,1654,0.1088,8c283372b399decc,train
+rembrandt_portrait-of-a-lady-with-an-ostrich-feather-fan,rembrandt,rembrandt,portrait of a lady with an ostrich feather fan,,Baroque,portrait,1382,1691,0.125,cc66383367c9b638,train
+rembrandt_portrait-of-a-man-1632,rembrandt,rembrandt,portrait of a man,1632,Baroque,portrait,1382,1794,0.0747,8ec6783931c3c72d,train
+rembrandt_portrait-of-a-man-1647,rembrandt,rembrandt,portrait of a man,1647,Baroque,portrait,1382,1569,0.0817,86fd3163c38c6c8e,train
+rembrandt_portrait-of-a-man-1667,rembrandt,rembrandt,portrait of a man,1667,Baroque,portrait,1382,1656,0.1066,9c88b63363b74a36,train
+rembrandt_portrait-of-a-man-in-a-tall-hat-1662,rembrandt,rembrandt,portrait of a man in a tall hat,1662,Baroque,portrait,1382,1747,0.0501,b98d2676429bd994,train
+rembrandt_portrait-of-a-man-in-military-costume-1650,rembrandt,rembrandt,portrait of a man in military costume,1650,Baroque,portrait,1382,1770,0.0921,ae1d71574a585cca,test
+rembrandt_portrait-of-a-man-in-oriental-costume-1633,rembrandt,rembrandt,portrait of a man in oriental costume,1633,Baroque,portrait,1382,1845,0.1465,ab19f4e6e42b94c8,train
+rembrandt_portrait-of-a-man-in-oriental-garment-1635,rembrandt,rembrandt,portrait of a man in oriental garment,1635,Baroque,portrait,1381,1809,0.0877,cecc393233716363,train
+rembrandt_portrait-of-a-man-possibly-the-poet-jan-harmensz-krul-1633,rembrandt,rembrandt,portrait of a man possibly the poet jan harmensz krul,1633,Baroque,portrait,1382,1780,0.0891,efce113139c18ec3,train
+rembrandt_portrait-of-a-man-wearing-a-black-hat,rembrandt,rembrandt,portrait of a man wearing a black hat,,Baroque,portrait,1382,1771,0.058,c5943253c76c3cd9,train
+rembrandt_portrait-of-a-man-with-a-golden-helmet-1648,rembrandt,rembrandt,portrait of a man with a golden helmet,1648,Baroque,portrait,1382,1858,0.1276,cc8d7233383333ce,train
+rembrandt_portrait-of-a-man-workshop-of-rembrandt,rembrandt,rembrandt,portrait of a man workshop of rembrandt,,Baroque,portrait,1382,1820,0.0831,cecc33336d927131,train
+rembrandt_portrait-of-a-rabbi,rembrandt,rembrandt,portrait of a rabbi,,Baroque,portrait,1382,1694,0.2251,adb966629299996c,train
+rembrandt_portrait-of-a-seated-man,rembrandt,rembrandt,portrait of a seated man,,Baroque,portrait,1382,1832,0.1212,8cd873337286c66b,train
+rembrandt_portrait-of-a-seated-woman,rembrandt,rembrandt,portrait of a seated woman,,Baroque,portrait,1382,1841,0.1225,dab2676869cc3067,train
+rembrandt_portrait-of-a-woman-1632,rembrandt,rembrandt,portrait of a woman,1632,Baroque,portrait,1382,1778,0.0752,8ecc3c716997c332,test
+rembrandt_portrait-of-a-woman-with-a-lapdog-1662,rembrandt,rembrandt,portrait of a woman with a lapdog,1662,Baroque,portrait,1382,1753,0.0723,9c4c2ce5f3936931,train
+rembrandt_portrait-of-a-young-girl,rembrandt,rembrandt,portrait of a young girl,,Baroque,portrait,1382,1638,0.0892,8e69323833c76bc6,train
+rembrandt_portrait-of-a-young-man-1663,rembrandt,rembrandt,portrait of a young man,1663,Baroque,portrait,1382,1773,0.1467,9df8632636d28c99,train
+rembrandt_portrait-of-a-young-woman-1633,rembrandt,rembrandt,portrait of a young woman,1633,Baroque,portrait,1382,1842,0.0638,9c6c61933768c69d,test
+rembrandt_portrait-of-a-young-woman-1655,rembrandt,rembrandt,portrait of a young woman,1655,Baroque,portrait,1382,1635,0.0976,cccc723399ccc696,test
+rembrandt_portrait-of-a-young-woman-with-a-fan-1633,rembrandt,rembrandt,portrait of a young woman with a fan,1633,Baroque,portrait,1382,1769,0.0751,cdcc3225639a99f1,train
+rembrandt_portrait-of-a-young-woman,rembrandt,rembrandt,portrait of a young woman,,Baroque,portrait,1382,1661,0.0742,eeccb1339166c68c,train
+rembrandt_portrait-of-aechje-claesdar-1634,rembrandt,rembrandt,portrait of aechje claesdar,1634,Baroque,portrait,1382,1773,0.0958,ae8eb178e027b558,test
+rembrandt_portrait-of-alijdt-adriaensdr-1639,rembrandt,rembrandt,portrait of alijdt adriaensdr,1639,Baroque,portrait,1382,1649,0.139,9d297ac68769d892,train
+rembrandt_portrait-of-amalia-van-solms-1632,rembrandt,rembrandt,portrait of amalia van solms,1632,Baroque,portrait,1382,1799,0.0734,984d6797336d8c92,train
+rembrandt_portrait-of-an-elderly-man-1667,rembrandt,rembrandt,portrait of an elderly man,1667,Baroque,portrait,1382,1673,0.1463,bdc2a56566860add,test
+rembrandt_portrait-of-an-old-jew-1654,rembrandt,rembrandt,portrait of an old jew,1654,Baroque,portrait,1382,1623,0.1221,8cb8637370cc39ce,train
+rembrandt_portrait-of-an-old-man-1665,rembrandt,rembrandt,portrait of an old man,1665,Baroque,portrait,1382,1679,0.0889,ce4c713331cd3e70,train
+rembrandt_portrait-of-an-old-man-in-red-1654-1,rembrandt,rembrandt,portrait of an old man in red,1654,Baroque,portrait,1382,1738,0.1216,cccc337333d88c74,train
+rembrandt_portrait-of-an-old-man-in-red-1654,rembrandt,rembrandt,portrait of an old man in red,1654,Baroque,portrait,1382,1594,0.1213,c80d3263cfcc35d9,test
+rembrandt_portrait-of-an-old-man,rembrandt,rembrandt,portrait of an old man,,Baroque,portrait,1382,1731,0.1267,8c8c687993e66769,train
+rembrandt_portrait-of-an-old-woman-1,rembrandt,rembrandt,portrait of an old woman 1,,Baroque,portrait,1382,1793,0.0945,d9a426331dc8ee66,train
+rembrandt_portrait-of-cornelia-pronck-wife-of-albert-cuyper-at-the-age-of-33-1633,rembrandt,rembrandt,portrait of cornelia pronck wife of albert cuyper at the age of 33,1633,Baroque,portrait,1382,1792,0.0606,ef94b84bb125c1d2,train
+rembrandt_portrait-of-cornelis-claesz-1640-1,rembrandt,rembrandt,portrait of cornelis claesz,1640,Baroque,portrait,1382,1689,0.2124,a9e495969a59a969,train
+rembrandt_portrait-of-eleazer-swalmius,rembrandt,rembrandt,portrait of eleazer swalmius,,Baroque,portrait,1382,1679,0.0793,ae8c66397170a6cd,train
+rembrandt_portrait-of-floris-soop-1654,rembrandt,rembrandt,portrait of floris soop,1654,Baroque,portrait,1382,1679,0.0889,8ece233333ccc6a6,test
+rembrandt_portrait-of-haesje-van-cleyburgh-1634,rembrandt,rembrandt,portrait of haesje van cleyburgh,1634,Baroque,portrait,1382,1848,0.0762,cf9c3860c73266cb,train
+rembrandt_portrait-of-hendrickje-stofells-as-flora-1659,rembrandt,rembrandt,portrait of hendrickje stofells as flora,1659,Baroque,portrait,1382,1486,0.0892,9d7b64971a31619c,test
+rembrandt_portrait-of-hendrickje-stoffels-1659,rembrandt,rembrandt,portrait of hendrickje stoffels,1659,Baroque,portrait,1382,1655,0.0995,cc6b3d90c30f3cc9,test
+rembrandt_portrait-of-hendrickje-stoffels-1660,rembrandt,rembrandt,portrait of hendrickje stoffels,1660,Baroque,portrait,1382,1575,0.1241,98ec62b379cccc92,train
+rembrandt_portrait-of-hendrikje-stoffels-1654,rembrandt,rembrandt,portrait of hendrikje stoffels,1654,Baroque,portrait,1382,1732,0.1297,8c6c33e33133ccce,test
+rembrandt_portrait-of-herman-doomer-1640,rembrandt,rembrandt,portrait of herman doomer,1640,Baroque,portrait,1382,1866,0.1385,c6de39e1c60f3c0c,train
+rembrandt_portrait-of-jacob-trip-1661,rembrandt,rembrandt,portrait of jacob trip,1661,Baroque,portrait,1382,1858,0.0568,ce4e3331f9591a25,test
+rembrandt_portrait-of-johannes-elison-1634,rembrandt,rembrandt,portrait of johannes elison,1634,Baroque,portrait,1382,1956,0.0683,e60ceb49b131974e,train
+rembrandt_portrait-of-johannes-wtenbogaert-1633,rembrandt,rembrandt,portrait of johannes wtenbogaert,1633,Baroque,portrait,1382,1732,0.072,fdc2423d3d1ac2c5,train
+rembrandt_portrait-of-joris-de-caullery-1632,rembrandt,rembrandt,portrait of joris de caullery,1632,Baroque,portrait,1382,1675,0.1031,848b792de3933b4c,train
+rembrandt_portrait-of-maerten-soolmans-1634,rembrandt,rembrandt,portrait of maerten soolmans,1634,Baroque,portrait,1382,2441,0.0986,c126c9393c19be5b,train
+rembrandt_portrait-of-maertgen-van-bilderbeecq-1633,rembrandt,rembrandt,portrait of maertgen van bilderbeecq,1633,Baroque,portrait,1382,1691,0.0613,afbc78c3a52cc292,test
+rembrandt_portrait-of-margeretha-de-geer-1661,rembrandt,rembrandt,portrait of margeretha de geer,1661,Baroque,portrait,1382,1656,0.1253,8cb073ca963569cb,train
+rembrandt_portrait-of-margheride-geer-wife-of-jacob-trip,rembrandt,rembrandt,portrait of margheride geer wife of jacob trip,,Baroque,portrait,1382,1859,0.1432,ce9833675bc98631,train
+rembrandt_portrait-of-nicolaes-ruts-1631,rembrandt,rembrandt,portrait of nicolaes ruts,1631,Baroque,portrait,1382,1876,0.1542,ae94433ba496cc6d,train
+rembrandt_portrait-of-nicolas-van-bambeeck-1641,rembrandt,rembrandt,portrait of nicolas van bambeeck,1641,Baroque,portrait,1382,1772,0.1794,e6d03947ce383cc3,train
+rembrandt_portrait-of-oopjen-coppit-1634,rembrandt,rembrandt,portrait of oopjen coppit,1634,Baroque,portrait,1382,2210,0.1518,d90ce436e367c638,train
+rembrandt_portrait-of-philips-lucasz-1635,rembrandt,rembrandt,portrait of philips lucasz,1635,Baroque,portrait,1382,1843,0.0961,ee9cb1e3c43ec2c0,train
+rembrandt_portrait-of-rembrandt-s-mother,rembrandt,rembrandt,portrait of rembrandt s mother,,Baroque,portrait,1382,1750,0.087,cce1a3c68cdedc11,train
+rembrandt_portrait-of-rembrandt-van-rijn,rembrandt,rembrandt,portrait of rembrandt van rijn,,Baroque,portrait,1382,1786,0.084,cca3739c8cd98c66,test
+rembrandt_portrait-of-saskia-van-uylenburgh,rembrandt,rembrandt,portrait of saskia van uylenburgh,,Baroque,portrait,1382,1764,0.1276,990966663b996c67,train
+rembrandt_portrait-of-the-artist-at-his-easel-detail-of-the-face-1660,rembrandt,rembrandt,portrait of the artist at his easel detail of the face,1660,Baroque,portrait,1382,1836,0.1796,cc8e8f7978313334,test
+rembrandt_portrait-of-the-artist-s-mother,rembrandt,rembrandt,portrait of the artist s mother,,Baroque,portrait,1382,1760,0.0861,8cec3393cc1c9e27,train
+rembrandt_portrait-of-the-young-saskia-1633,rembrandt,rembrandt,portrait of the young saskia,1633,Baroque,portrait,1382,1753,0.1779,9a6d65920ac9b766,train
+rembrandt_portrait-of-titus-1653,rembrandt,rembrandt,portrait of titus,1653,Baroque,portrait,1382,1720,0.0911,99d9663639d8cc89,train
+rembrandt_presentation-in-the-temple-1628,rembrandt,rembrandt,presentation in the temple,1628,Baroque,religious_painting,1382,1768,0.1405,d9f9648d13263633,test
+rembrandt_rape-of-proserpina,rembrandt,rembrandt,rape of proserpina,,Baroque,unknown_genre,1382,1452,0.1142,c2ccf1d90e3d7107,train
+rembrandt_rembrandt-as-shepherd-1636,rembrandt,rembrandt,rembrandt as shepherd,1636,Baroque,unknown_genre,1382,1643,0.1376,853c63c33ac69c73,train
+rembrandt_rembrandt-christ-and-the-woman-of-samaria-1659,rembrandt,rembrandt,rembrandt christ and the woman of samaria,1659,Baroque,genre_painting,1718,1382,0.129,adaca4a59d42ea3a,test
+rembrandt_repentant-judas-returning-the-pieces-of-silver-1629,rembrandt,rembrandt,repentant judas returning the pieces of silver,1629,Baroque,religious_painting,1801,1382,0.1074,fae20e7c610ff680,train
+rembrandt_rest-on-the-flight-to-egypt-1647,rembrandt,rembrandt,rest on the flight to egypt,1647,Baroque,religious_painting,1938,1382,0.1084,c691cac363c76179,train
+rembrandt_return-of-the-prodigal-son-fragment-1662,rembrandt,rembrandt,return of the prodigal son fragment,1662,Baroque,portrait,1382,1944,0.1073,cd19336376789983,test
+rembrandt_river-landscape-with-a-windmill-1640,rembrandt,rembrandt,river landscape with a windmill,1640,Baroque,landscape,1808,1382,0.1553,d1f625647a832f34,test
+rembrandt_samson-accusing-his-father-in-law,rembrandt,rembrandt,samson accusing his father in law,,Baroque,religious_painting,1382,1675,0.1065,a5965a61a4de6b2c,test
+rembrandt_samson-and-delilah-1628,rembrandt,rembrandt,samson and delilah,1628,Baroque,religious_painting,1382,1787,0.1546,ddf3e30cc2d804f2,train
+rembrandt_samson-at-the-wedding-1638,rembrandt,rembrandt,samson at the wedding,1638,Baroque,religious_painting,1953,1382,0.1472,99066f92de6fa430,test
+rembrandt_saskia-at-her-toilet,rembrandt,rembrandt,saskia at her toilet,,Baroque,portrait,1382,1727,0.0995,c95c66331bcb2cb4,train
+rembrandt_saskia-van-uylenburgh-in-arcadian-costume-1635,rembrandt,rembrandt,saskia van uylenburgh in arcadian costume,1635,Baroque,portrait,1382,1782,0.1545,c2196d67a6963c4e,train
+rembrandt_saskia-wearing-a-veil-1634,rembrandt,rembrandt,saskia wearing a veil,1634,Baroque,portrait,1382,1852,0.0571,cccc3133cccc99c7,train
+rembrandt_saskia-with-a-red-flower-1641,rembrandt,rembrandt,saskia with a red flower,1641,Baroque,portrait,1382,1679,0.1425,8b1c66b79acb3491,train
+rembrandt_saul-and-david-1660,rembrandt,rembrandt,saul and david,1660,Baroque,religious_painting,1803,1382,0.1082,e3478f325d393838,train
+rembrandt_schellingwou-seen-from-the-diemerdijk,rembrandt,rembrandt,schellingwou seen from the diemerdijk,,Baroque,landscape,2340,1382,0.3871,a7856ab7ec03f02c,train
+rembrandt_self-portrait-1,rembrandt,rembrandt,self portrait 1,,Baroque,unknown_genre,1382,1649,0.096,eecdb133818cc68d,train
+rembrandt_self-portrait-1629,rembrandt,rembrandt,self portrait,1629,Baroque,unknown_genre,1382,1810,0.0994,cccc3133e23b39c3,test
+rembrandt_self-portrait-1630-1,rembrandt,rembrandt,self portrait,1630,Baroque,unknown_genre,1382,1729,0.1592,a8a177cc995ac837,train
+rembrandt_self-portrait-1632,rembrandt,rembrandt,self portrait,1632,Baroque,unknown_genre,1382,1889,0.1011,ae94f3da813cc19a,train
+rembrandt_self-portrait-1640,rembrandt,rembrandt,self portrait,1640,Baroque,unknown_genre,1382,1684,0.199,fcee23b1d0c4e530,train
+rembrandt_self-portrait-1642,rembrandt,rembrandt,self portrait,1642,Baroque,unknown_genre,1382,1643,0.0869,bcac3373cccccc24,train
+rembrandt_self-portrait-1643,rembrandt,rembrandt,self portrait,1643,Baroque,unknown_genre,1382,1808,0.116,98cd73639f8c9849,train
+rembrandt_self-portrait-1654,rembrandt,rembrandt,self portrait,1654,Baroque,unknown_genre,1382,1718,0.1031,cc9633e38eccc839,train
+rembrandt_self-portrait-1658,rembrandt,rembrandt,self portrait,1658,Baroque,unknown_genre,1382,1790,0.0932,cc2a33f943cffc00,train
+rembrandt_self-portrait-1659-1,rembrandt,rembrandt,self portrait,1659,Baroque,unknown_genre,1382,1718,0.1145,cbcb2d3c36363381,train
+rembrandt_self-portrait-1659,rembrandt,rembrandt,self portrait,1659,Baroque,unknown_genre,1382,1760,0.1721,d19be4262666db98,test
+rembrandt_self-portrait-1660-1,rembrandt,rembrandt,self portrait,1660,Baroque,unknown_genre,1382,1740,0.0571,99996767662e9898,train
+rembrandt_self-portrait-1660-2,rembrandt,rembrandt,self portrait,1660,Baroque,unknown_genre,1382,1611,0.1703,cccc333393cccccc,train
+rembrandt_self-portrait-1665-1,rembrandt,rembrandt,self portrait,1665,Baroque,unknown_genre,1382,1643,0.164,eed641293c323373,train
+rembrandt_self-portrait-1665,rembrandt,rembrandt,self portrait,1665,Baroque,unknown_genre,1382,1774,0.1685,dc8d693636614b96,train
+rembrandt_self-portrait-1669-1,rembrandt,rembrandt,self portrait,1669,Baroque,unknown_genre,1382,1494,0.1456,8dc47233c2c79d3c,train
+rembrandt_self-portrait-1669,rembrandt,rembrandt,self portrait,1669,Baroque,unknown_genre,1382,1786,0.1656,cccf31323333d3c1,train
+rembrandt_self-portrait-3,rembrandt,rembrandt,self portrait 3,,Baroque,unknown_genre,1382,1673,0.1476,dcd963a41dd2233a,train
+rembrandt_self-portrait-4,rembrandt,rembrandt,self portrait 4,,Baroque,unknown_genre,1382,1738,0.0864,be94e07385ccc731,train
+rembrandt_self-portrait-5,rembrandt,rembrandt,self portrait 5,,Baroque,unknown_genre,1382,1775,0.151,dccc3333c6c29d98,train
+rembrandt_self-portrait-7,rembrandt,rembrandt,self portrait 7,,Baroque,unknown_genre,1382,1715,0.1478,cdcd303037c7c39c,train
+rembrandt_self-portrait-8,rembrandt,rembrandt,self portrait 8,,Baroque,unknown_genre,1382,1658,0.1273,dc0c33f22679cd86,train
+rembrandt_self-portrait-as-a-young-man-1634,rembrandt,rembrandt,self portrait as a young man,1634,Baroque,unknown_genre,1382,1694,0.1885,f88c3673b384ccc9,train
+rembrandt_self-portrait-as-a-young-man,rembrandt,rembrandt,self portrait as a young man,,Baroque,unknown_genre,1382,1681,0.1173,b7ec10d2c61be986,train
+rembrandt_self-portrait-as-the-apostle-paul-1661,rembrandt,rembrandt,self portrait as the apostle paul,1661,Baroque,unknown_genre,1382,1726,0.0889,cccec73371383073,train
+rembrandt_self-portrait-at-an-early-age-1629,rembrandt,rembrandt,self portrait at an early age,1629,Baroque,unknown_genre,1382,1646,0.1777,bce813875c3247d9,train
+rembrandt_self-portrait-bareheaded,rembrandt,rembrandt,self portrait bareheaded,,Baroque,unknown_genre,1382,1787,0.0555,becce133b14e8499,train
+rembrandt_self-portrait-in-a-gorget,rembrandt,rembrandt,self portrait in a gorget,,Baroque,unknown_genre,1382,1699,0.1081,cc8c3373c639e0ce,train
+rembrandt_self-portrait-in-at-the-age-of-63-1669,rembrandt,rembrandt,self portrait in at the age of 63,1669,Baroque,unknown_genre,1382,1709,0.0818,cccc433333336b95,test
+rembrandt_self-portrait-in-oriental-attire-with-poodle-1631,rembrandt,rembrandt,self portrait in oriental attire with poodle,1631,Baroque,unknown_genre,1382,1815,0.1531,c2da871cec38b34d,test
+rembrandt_self-portrait-with-beret-1634,rembrandt,rembrandt,self portrait with beret,1634,Baroque,unknown_genre,1382,1695,0.1272,a4a55393cfcf1238,train
+rembrandt_self-portrait-with-beret-and-gold-chain-1631,rembrandt,rembrandt,self portrait with beret and gold chain,1631,Baroque,unknown_genre,1382,1795,0.1152,818516da991d7767,train
+rembrandt_self-portrait-with-bittern-1639,rembrandt,rembrandt,self portrait with bittern,1639,Baroque,unknown_genre,1382,1936,0.1663,c6ee3930c44e9be1,test
+rembrandt_self-portrait-with-gorget-and-beret,rembrandt,rembrandt,self portrait with gorget and beret,,Baroque,unknown_genre,1382,1789,0.1386,9fc032cc9c3361ee,train
+rembrandt_self-portrait-with-hat-and-gold-chain-1633,rembrandt,rembrandt,self portrait with hat and gold chain,1633,Baroque,unknown_genre,1382,1786,0.1103,bec4e13b94cec630,test
+rembrandt_self-portrait-with-hat,rembrandt,rembrandt,self portrait with hat,,Baroque,unknown_genre,1382,1841,0.11,acc57333c4ce3938,test
+rembrandt_self-portrait-with-helmet-1634,rembrandt,rembrandt,self portrait with helmet,1634,Baroque,unknown_genre,1382,1716,0.0807,ae8cfb71a48cb123,train
+rembrandt_self-portrait-with-plumed-beret-1629,rembrandt,rembrandt,self portrait with plumed beret,1629,Baroque,unknown_genre,1382,1740,0.1155,f6c839e30c34e30f,train
+rembrandt_self-portrait-with-saskia-in-the-parable-of-the-prodigal-son,rembrandt,rembrandt,self portrait with saskia in the parable of the prodigal son,,Baroque,unknown_genre,1382,1729,0.1529,cb823c61733ec653,train
+rembrandt_self-portrait-with-shaded-eyes-1634,rembrandt,rembrandt,self portrait with shaded eyes,1634,Baroque,unknown_genre,1382,1788,0.0794,fed00b8f8c3c31b2,test
+rembrandt_simeon-in-the-temple,rembrandt,rembrandt,simeon in the temple,,Baroque,religious_painting,1382,1861,0.123,db26b4c9a7b08d92,train
+rembrandt_small-gray-landscape-a-house-and-trees-beside-a-pool-1640,rembrandt,rembrandt,small gray landscape a house and trees beside a pool,1640,Baroque,landscape,2764,1382,0.2358,ef87a064e059da96,train
+rembrandt_st-bartholomew-1657,rembrandt,rembrandt,st bartholomew,1657,Baroque,religious_painting,1382,1873,0.129,c6be8cda31633931,train
+rembrandt_st-matthew-and-the-angel-1661,rembrandt,rembrandt,st matthew and the angel,1661,Baroque,religious_painting,1382,1660,0.1736,cccca4339324379f,train
+rembrandt_st-paul-at-his-writing-desk-1630,rembrandt,rembrandt,st paul at his writing desk,1630,Baroque,religious_painting,1382,1649,0.2057,fbede4445312a4ac,train
+rembrandt_st-paul-in-prison-1627,rembrandt,rembrandt,st paul in prison,1627,Baroque,religious_painting,1382,1680,0.1324,9e967722634cccc9,train
+rembrandt_stormy-landscape,rembrandt,rembrandt,stormy landscape,,Baroque,landscape,1921,1382,0.1831,d6df4d89cb06845c,train
+rembrandt_supper-at-emmaus-1649,rembrandt,rembrandt,supper at emmaus,1649,Baroque,religious_painting,1382,1505,0.1833,f7e35a4ae051b90a,train
+rembrandt_susanna-and-the-elders-1647,rembrandt,rembrandt,susanna and the elders,1647,Baroque,religious_painting,1381,2039,0.099,c3381fe6382f87b0,train
+rembrandt_susanna-and-the-elders,rembrandt,rembrandt,susanna and the elders,,Baroque,religious_painting,1382,1744,0.1691,dd6a6291484eb763,train
+rembrandt_the-abduction-of-ganymede-1635,rembrandt,rembrandt,the abduction of ganymede,1635,Baroque,unknown_genre,1382,1954,0.0893,89cc769b8946e2e9,train
+rembrandt_the-abduction-of-proserpina,rembrandt,rembrandt,the abduction of proserpina,,Baroque,unknown_genre,1382,1459,0.142,c3def1d0071ef103,train
+rembrandt_the-adoration-of-the-shepherds-fragment-1646,rembrandt,rembrandt,the adoration of the shepherds fragment,1646,Baroque,religious_painting,1382,1912,0.058,baeca9bae4b1a0a4,train
+rembrandt_the-agony-in-the-garden-1657,rembrandt,rembrandt,the agony in the garden,1657,Baroque,religious_painting,1382,1792,0.275,fa4eb58488b5c731,train
+rembrandt_the-anatomy-lesson-of-dr-nicolaes-tulp-1632,rembrandt,rembrandt,the anatomy lesson of dr nicolaes tulp,1632,Baroque,genre_painting,1831,1382,0.091,ce631cce718e2770,train
+rembrandt_the-anatomy-lesson-of-dr-nicolaes-tulp-fragment-1632-1,rembrandt,rembrandt,the anatomy lesson of dr nicolaes tulp fragment,1632,Baroque,genre_painting,1382,1663,0.1644,f02f299431fc7c16,train
+rembrandt_the-anatomy-lesson-of-dr-nicolaes-tulp-fragment-1632,rembrandt,rembrandt,the anatomy lesson of dr nicolaes tulp fragment,1632,Baroque,genre_painting,1875,1382,0.0906,c626d4388cbbed43,train
+rembrandt_the-apostle-bartholomew-1661,rembrandt,rembrandt,the apostle bartholomew,1661,Baroque,religious_painting,1382,1590,0.1126,cc492b36e06736dc,test
+rembrandt_the-apostle-paul,rembrandt,rembrandt,the apostle paul,,Baroque,religious_painting,1382,1752,0.0565,a695963272868fcd,train
+rembrandt_the-apostle-simon-1661,rembrandt,rembrandt,the apostle simon,1661,Baroque,religious_painting,1382,1768,0.125,c99f328e36601bd9,train
+rembrandt_the-archangel-raphael-taking-leave-of-the-tobit-family-1637,rembrandt,rembrandt,the archangel raphael taking leave of the tobit family,1637,Baroque,religious_painting,1382,1816,0.2004,91b1ae4e6566932b,train
+rembrandt_the-artist-s-wife-saskia,rembrandt,rembrandt,the artist s wife saskia,,Baroque,portrait,1382,1731,0.0653,8c2433739b6c996e,train
+rembrandt_the-ascension-of-christ-1636,rembrandt,rembrandt,the ascension of christ,1636,Baroque,religious_painting,1382,1845,0.1128,efe8b1b1a5c49416,train
+rembrandt_the-baptism-of-the-eunuch-1626,rembrandt,rembrandt,the baptism of the eunuch,1626,Baroque,genre_painting,1382,1832,0.1221,8fb3d1c52e4e16a8,train
+rembrandt_the-beheading-of-john-the-baptist,rembrandt,rembrandt,the beheading of john the baptist,,Baroque,religious_painting,1382,1714,0.1597,87355c698f34964b,train
+rembrandt_the-blinding-of-samson-1636,rembrandt,rembrandt,the blinding of samson,1636,Baroque,religious_painting,1842,1382,0.1735,cc22319f3e9c39c9,train
+rembrandt_the-carcass-of-an-ox-1657,rembrandt,rembrandt,the carcass of an ox,1657,Baroque,unknown_genre,1382,1968,0.1114,c8ee23b2b8ace8a9,train
+rembrandt_the-circumcision-1661,rembrandt,rembrandt,the circumcision,1661,Baroque,religious_painting,1839,1382,0.0656,ce71268c71e698a7,train
+rembrandt_the-conspiration-of-the-bataves-1662,rembrandt,rembrandt,the conspiration of the bataves,1662,Baroque,religious_painting,2189,1382,0.2177,e1dd5f6aa8905a26,train
+rembrandt_the-denial-of-peter-1660,rembrandt,rembrandt,the denial of peter,1660,Baroque,religious_painting,1510,1382,0.1609,d9c82676b14f8b2c,train
+rembrandt_the-dream-of-st-joseph-1655,rembrandt,rembrandt,the dream of st joseph,1655,Baroque,religious_painting,1382,1765,0.1639,e27811079ceaf91e,train
+rembrandt_the-elevation-of-the-cross,rembrandt,rembrandt,the elevation of the cross,,Baroque,religious_painting,1382,1828,0.0935,baba2eece8b2a0a4,train
+rembrandt_the-entombment-1635,rembrandt,rembrandt,the entombment,1635,Baroque,religious_painting,1742,1382,0.1222,c4e23f8f39846639,train
+rembrandt_the-entombment-1639,rembrandt,rembrandt,the entombment,1639,Baroque,religious_painting,1382,1873,0.0998,fabbbbe0e424c0d0,test
+rembrandt_the-holy-family-1645,rembrandt,rembrandt,the holy family,1645,Baroque,religious_painting,1382,1813,0.1174,e27ee450bd43360d,train
+rembrandt_the-holy-family-fragment-1645,rembrandt,rembrandt,the holy family fragment,1645,Baroque,religious_painting,1382,1869,0.1389,c99c3ed3f06c4c23,train
+rembrandt_the-holy-family-night,rembrandt,rembrandt,the holy family night,,Baroque,religious_painting,1818,1382,0.2232,df386693996e902a,train
+rembrandt_the-jewish-bride-1666,rembrandt,rembrandt,the jewish bride,1666,Baroque,genre_painting,1917,1382,0.1507,db2f3c38c3633132,train
+rembrandt_the-knight-with-the-falcon,rembrandt,rembrandt,the knight with the falcon,,Baroque,portrait,1382,1682,0.0808,bbf982b67698411c,train
+rembrandt_the-lamentation-over-the-dead-christ,rembrandt,rembrandt,the lamentation over the dead christ,,Baroque,religious_painting,1382,1688,0.1696,97eaae95689e30a8,train
+rembrandt_the-mennonite-minister-cornelis-claesz-1641,rembrandt,rembrandt,the mennonite minister cornelis claesz,1641,Baroque,portrait,1658,1382,0.1277,eaeb0a3ea9a9b888,test
+rembrandt_the-mill,rembrandt,rembrandt,the mill,,Baroque,landscape,1645,1382,0.0925,819a6c7eb1994fa4,train
+rembrandt_the-nightwatch-1642,rembrandt,rembrandt,the nightwatch,1642,Baroque,genre_painting,1658,1382,0.1122,c33c2593dc67934c,train
+rembrandt_the-philosopher,rembrandt,rembrandt,the philosopher,,Baroque,portrait,1382,1755,0.0527,8eac31937388ce4f,train
+rembrandt_the-pilgrims-at-emmaus,rembrandt,rembrandt,the pilgrims at emmaus,,Baroque,religious_painting,1834,1382,0.0794,e85c3f21c43f71c4,train
+rembrandt_the-poet-jeremia-de-decker-1666,rembrandt,rembrandt,the poet jeremia de decker,1666,Baroque,portrait,1382,1777,0.1695,8f8530b3c7c83c4f,train
+rembrandt_the-polish-rider-1655,rembrandt,rembrandt,the polish rider,1655,Baroque,portrait,1647,1382,0.1969,87bebcf8c3931860,test
+rembrandt_the-prophetess-anna-rembrandt-s-mother-1631,rembrandt,rembrandt,the prophetess anna rembrandt s mother,1631,Baroque,portrait,1382,1715,0.153,922d6d92b26dd992,train
+rembrandt_the-raising-of-lazarus-1630,rembrandt,rembrandt,the raising of lazarus,1630,Baroque,religious_painting,1382,1632,0.1978,f4e11e116b3e34e1,test
+rembrandt_the-rape-of-europe,rembrandt,rembrandt,the rape of europe,,Baroque,unknown_genre,1768,1382,0.1114,fb66181928df04de,train
+rembrandt_the-resurection-of-christ-1639,rembrandt,rembrandt,the resurection of christ,1639,Baroque,religious_painting,1382,1853,0.1256,9bba6fe4b4d09190,train
+rembrandt_the-return-of-the-prodigal-son-1669,rembrandt,rembrandt,the return of the prodigal son,1669,Baroque,religious_painting,1382,1701,0.1325,c13f3e60de64a163,train
+rembrandt_the-rich-man-from-the-parable-1627,rembrandt,rembrandt,the rich man from the parable,1627,Baroque,genre_painting,1825,1382,0.1217,948872a7eb583da3,train
+rembrandt_the-sacrifice-of-abraham-1635,rembrandt,rembrandt,the sacrifice of abraham,1635,Baroque,religious_painting,1382,2004,0.1236,d2e74c9963f21274,train
+rembrandt_the-shipbuilder-and-his-wife-1633,rembrandt,rembrandt,the shipbuilder and his wife,1633,Baroque,genre_painting,1960,1382,0.1215,c29e33f13de16c0c,test
+rembrandt_the-standard-bearer-1636,rembrandt,rembrandt,the standard bearer,1636,Baroque,portrait,1382,1739,0.1157,e2c70fe438cf1c32,test
+rembrandt_the-stone-bridge,rembrandt,rembrandt,the stone bridge,,Baroque,landscape,1967,1382,0.129,c3f63c01935ec1e3,train
+rembrandt_the-stoning-of-st-stephen-1625,rembrandt,rembrandt,the stoning of st stephen,1625,Baroque,religious_painting,1865,1382,0.14,93c5c68395ba3a9c,test
+rembrandt_the-supper-at-emmaus-1648,rembrandt,rembrandt,the supper at emmaus,1648,Baroque,religious_painting,1475,1382,0.1334,dbbb38c2285c8733,train
+rembrandt_the-supper-at-emmaus,rembrandt,rembrandt,the supper at emmaus,,Baroque,religious_painting,1560,1382,0.1348,9a95654dcb92568d,train
+rembrandt_the-syndics,rembrandt,rembrandt,the syndics,,Baroque,portrait,2061,1382,0.1261,8fd282d5e5ae7106,test
+rembrandt_the-toilet-of-bathsheba-1643,rembrandt,rembrandt,the toilet of bathsheba,1643,Baroque,religious_painting,1833,1382,0.1306,ca65730cdc33cf90,train
+rembrandt_the-unity-agreement-in-the-country,rembrandt,rembrandt,the unity agreement in the country,,Baroque,unknown_genre,1867,1382,0.1296,8c69659c99877e98,train
+rembrandt_the-visitation-1640,rembrandt,rembrandt,the visitation,1640,Baroque,genre_painting,1381,1659,0.1372,f82eaeb8e3b0f090,train
+rembrandt_the-woman-taken-in-adultery-1644,rembrandt,rembrandt,the woman taken in adultery,1644,Baroque,genre_painting,1382,1802,0.0979,8baa6ad22ea9e29a,train
+rembrandt_the-woman-with-the-arrow-1661,rembrandt,rembrandt,the woman with the arrow,1661,Baroque,nude_painting,1382,2229,0.3044,ee2a633791638791,train
+rembrandt_the-young-rembrandt-as-democritus-the-laughing-philosopher-1629,rembrandt,rembrandt,the young rembrandt as democritus the laughing philosopher,1629,Baroque,genre_painting,1382,1812,0.1079,b7d2492dfa006fc2,train
+rembrandt_titus-reading-1657,rembrandt,rembrandt,titus reading,1657,Baroque,portrait,1382,1511,0.155,beecf2216192c58b,train
+rembrandt_titus-the-artist-s-son,rembrandt,rembrandt,titus the artist s son,,Baroque,portrait,1382,1637,0.1555,ee0a377328dce123,train
+rembrandt_titus-van-rijn-in-a-monk-s-habit-1660,rembrandt,rembrandt,titus van rijn in a monk s habit,1660,Baroque,portrait,1382,1627,0.1122,8c6973376bcc8436,train
+rembrandt_titus,rembrandt,rembrandt,titus,,Baroque,portrait,1382,1712,0.1879,c85c33671ed871c6,train
+rembrandt_tobias-cured-with-his-son-1636,rembrandt,rembrandt,tobias cured with his son,1636,Baroque,religious_painting,1382,1718,0.1385,c0c31f3ec46d3d70,train
+rembrandt_tobit-and-anna-1659,rembrandt,rembrandt,tobit and anna,1659,Baroque,religious_painting,1810,1382,0.1348,fcf83e664a0b1703,train
+rembrandt_tobit-and-anna-with-the-kid-1645,rembrandt,rembrandt,tobit and anna with the kid,1645,Baroque,religious_painting,1931,1382,0.1404,c0780767970f326f,test
+rembrandt_tobit-s-wife-with-the-goat,rembrandt,rembrandt,tobit s wife with the goat,,Baroque,religious_painting,1854,1382,0.1158,fc7c0147970d30ee,test
+rembrandt_two-negroes-1661,rembrandt,rembrandt,two negroes,1661,Baroque,portrait,1382,1736,0.1465,fd84c3f3d00a941f,train
+rembrandt_two-old-men-disputing,rembrandt,rembrandt,two old men disputing,,Baroque,genre_painting,1382,1744,0.1108,976f38984cd3a598,train
+rembrandt_winter-landscape-1646,rembrandt,rembrandt,winter landscape,1646,Baroque,landscape,1859,1382,0.1196,c03f427ef5903fc0,test
+rembrandt_woman-carrying-a-child-downstairs-1636,rembrandt,rembrandt,woman carrying a child downstairs,1636,Baroque,genre_painting,1382,1933,0.2009,f6d2804dbb59b44c,test
+rembrandt_woman-in-bed-1645,rembrandt,rembrandt,woman in bed,1645,Baroque,portrait,1382,1869,0.1087,e63728f9b4a1e8e0,train
+rembrandt_woman-wearing-a-gold-chain-1634,rembrandt,rembrandt,woman wearing a gold chain,1634,Baroque,portrait,1382,1836,0.113,bf4ce093b178c48d,train
+rembrandt_woman-with-a-pink-1630,rembrandt,rembrandt,woman with a pink,1630,Baroque,portrait,1382,1984,0.0971,d81c66f31bc8cccc,train
+rembrandt_young-girl-at-the-window,rembrandt,rembrandt,young girl at the window,,Baroque,portrait,1382,1718,0.0678,d99c26e3236e3899,train
+rembrandt_young-woman-with-a-broom,rembrandt,rembrandt,young woman with a broom,,Baroque,portrait,1382,1618,0.0516,ced63123c3783ccc,train
+vincent-van-gogh_a-lane-near-arles-1888(1),van_gogh,vincent-van-gogh,a lane near arles,1888,Post_Impressionism,landscape,1382,1681,0.133,993bc6e69c117392,train
+vincent-van-gogh_a-pair-of-leather-clogs-1888(1),van_gogh,vincent-van-gogh,a pair of leather clogs,1888,Post_Impressionism,still_life,1723,1382,0.1592,edd1a45b933c1325,train
+vincent-van-gogh_a-pair-of-shoes-1887(1),van_gogh,vincent-van-gogh,a pair of shoes,1887,Post_Impressionism,still_life,1731,1382,0.1544,a75cf8c3ce349132,train
+vincent-van-gogh_a-pair-of-shoes-1887-1(1),van_gogh,vincent-van-gogh,a pair of shoes,1887,Post_Impressionism,still_life,1677,1382,0.1117,fa49c62ea6f1cb08,train
+vincent-van-gogh_a-road-in-st-remy-with-female-figures-1889(1),van_gogh,vincent-van-gogh,a road in st remy with female figures,1889,Post_Impressionism,landscape,1818,1382,0.1791,c69bc84cc65ba54b,train
+vincent-van-gogh_a-sunday-in-eindhoven(1),van_gogh,vincent-van-gogh,a sunday in eindhoven,,Post_Impressionism,cityscape,1957,1382,0.1278,93893d170ccc9677,train
+vincent-van-gogh_a-vase-of-roses-1890(1),van_gogh,vincent-van-gogh,a vase of roses,1890,Post_Impressionism,unknown_genre,1382,1736,0.1503,971e6009ce5ef926,train
+vincent-van-gogh_a-view-of-paris-with-the-op-1886(1),van_gogh,vincent-van-gogh,a view of paris with the op,1886,Post_Impressionism,cityscape,1790,1382,0.17,82c53f0a3794dfa4,train
+vincent-van-gogh_a-woman-walking-in-garden-1887(1),van_gogh,vincent-van-gogh,a woman walking in garden,1887,Post_Impressionism,genre_painting,1697,1382,0.1654,8c0e3573f861b873,train
+vincent-van-gogh_almond-tree-in-blossom-1888(1),van_gogh,vincent-van-gogh,almond tree in blossom,1888,Post_Impressionism,landscape,1382,1887,0.1693,b34c995b13266d69,train
+vincent-van-gogh_alychamps-1888(1),van_gogh,vincent-van-gogh,alychamps,1888,Post_Impressionism,landscape,1382,1749,0.1996,94f6a76f54237214,test
+vincent-van-gogh_alychamps-autumn-1888(1),van_gogh,vincent-van-gogh,alychamps autumn,1888,Post_Impressionism,genre_painting,1767,1382,0.2041,f3457cc6919bc708,test
+vincent-van-gogh_an-old-woman-of-arles-1888(1),van_gogh,vincent-van-gogh,an old woman of arles,1888,Post_Impressionism,portrait,1382,1924,0.1523,b9e565134e87c1d8,train
+vincent-van-gogh_apricot-trees-in-blossom-1888(1),van_gogh,vincent-van-gogh,apricot trees in blossom,1888,Post_Impressionism,landscape,1685,1382,0.2176,b3bd2be548406b93,train
+vincent-van-gogh_arles-view-from-the-wheat-fields-1888(1),van_gogh,vincent-van-gogh,arles view from the wheat fields,1888,Post_Impressionism,landscape,1382,1673,0.1783,bbc3f9de8480b0a5,train
+vincent-van-gogh_at-the-foot-of-the-mountains-1889(1),van_gogh,vincent-van-gogh,at the foot of the mountains,1889,Post_Impressionism,landscape,1382,1637,0.1769,c4c72bb40e557a8e,train
+vincent-van-gogh_avenue-in-voyer-d-argenson-park-at-asnieres-1887(1),van_gogh,vincent-van-gogh,avenue in voyer d argenson park at asnieres,1887,Post_Impressionism,landscape,1706,1382,0.1518,915f35ced8cd3203,train
+vincent-van-gogh_avenue-with-flowering-chestnut-trees-at-arles-1889(1),van_gogh,vincent-van-gogh,avenue with flowering chestnut trees at arles,1889,Post_Impressionism,cityscape,1718,1382,0.1817,916ac01dea65da6d,train
+vincent-van-gogh_banks-of-the-seine-near-pont-de-clichy-1887(1),van_gogh,vincent-van-gogh,banks of the seine near pont de clichy,1887,Post_Impressionism,landscape,1736,1382,0.145,9f9d6d3a818c42ad,train
+vincent-van-gogh_blossoming-almond-branch-in-a-glass-1888(1),van_gogh,vincent-van-gogh,blossoming almond branch in a glass,1888,Post_Impressionism,unknown_genre,1382,1762,0.1642,ea0b8bee981097b6,test
+vincent-van-gogh_blossoming-almond-branch-in-a-glass-with-a-book-1888(1),van_gogh,vincent-van-gogh,blossoming almond branch in a glass with a book,1888,Post_Impressionism,still_life,1382,1753,0.1458,9d0087cef8b95794,train
+vincent-van-gogh_blossoming-chestnut-branches-1890(1),van_gogh,vincent-van-gogh,blossoming chestnut branches,1890,Post_Impressionism,landscape,1727,1382,0.2607,cb19f1f4a861cc4b,train
+vincent-van-gogh_boy-cutting-grass-with-a-sickle-1881(1),van_gogh,vincent-van-gogh,boy cutting grass with a sickle,1881,Post_Impressionism,genre_painting,1808,1382,0.1498,eccd93c89636a0a7,train
+vincent-van-gogh_bridges-across-the-seine-at-asnieres-1887(1),van_gogh,vincent-van-gogh,bridges across the seine at asnieres,1887,Post_Impressionism,cityscape,1701,1382,0.1935,e238952fa51ada47,train
+vincent-van-gogh_canal(1),van_gogh,vincent-van-gogh,canal,,Post_Impressionism,landscape,1404,1382,0.1671,dec0368f69b4d30c,train
+vincent-van-gogh_chestnut-tree-in-blossom-1887(1),van_gogh,vincent-van-gogh,chestnut tree in blossom,1887,Post_Impressionism,landscape,1382,1685,0.2184,e6b1d792c26a9994,test
+vincent-van-gogh_chestnut-tree-in-blossom-1890(1),van_gogh,vincent-van-gogh,chestnut tree in blossom,1890,Post_Impressionism,landscape,1382,1767,0.1857,8a26d65a295add27,test
+vincent-van-gogh_chestnut-trees-in-blossom-1890(1),van_gogh,vincent-van-gogh,chestnut trees in blossom,1890,Post_Impressionism,cityscape,1382,1657,0.2005,d4168178be6e20df,train
+vincent-van-gogh_child-with-orange-1890(1),van_gogh,vincent-van-gogh,child with orange,1890,Post_Impressionism,portrait,1382,1415,0.1849,81ad6615bc329bd9,train
+vincent-van-gogh_coal-barges-1888(1),van_gogh,vincent-van-gogh,coal barges,1888,Post_Impressionism,cityscape,1723,1382,0.1565,c7f41a71842fd18e,train
+vincent-van-gogh_coal-barges-1888-1(1),van_gogh,vincent-van-gogh,coal barges,1888,Post_Impressionism,cityscape,1625,1382,0.1322,ba8a1cf76b708383,train
+vincent-van-gogh_coleus-plant-in-a-flowerpot-1886(1),van_gogh,vincent-van-gogh,coleus plant in a flowerpot,1886,Post_Impressionism,unknown_genre,1382,2709,0.142,9fa1f85ae056619c,train
+vincent-van-gogh_cottages-and-cypresses-reminiscence-of-the-north-1890(1),van_gogh,vincent-van-gogh,cottages and cypresses reminiscence of the north,1890,Post_Impressionism,landscape,1727,1382,0.2058,cbe67e099ba43321,train
+vincent-van-gogh_crab-on-it-s-back-1889(1),van_gogh,vincent-van-gogh,crab on it s back,1889,Post_Impressionism,unknown_genre,1657,1382,0.1366,af80d9e7c3182e96,train
+vincent-van-gogh_cypresses-and-two-women-1890(1),van_gogh,vincent-van-gogh,cypresses and two women,1890,Post_Impressionism,landscape,1382,2250,0.18,e1f28753daca02e9,test
+vincent-van-gogh_daubigny-s-garden-1890(1),van_gogh,vincent-van-gogh,daubigny s garden,1890,Post_Impressionism,landscape,2485,1382,0.1576,8a1f97832f7451a9,train
+vincent-van-gogh_daubigny-s-garden-1890-1(1),van_gogh,vincent-van-gogh,daubigny s garden,1890,Post_Impressionism,landscape,1410,1382,0.2168,e90b2b8bb9a90bb1,train
+vincent-van-gogh_dr-paul-gachet-1890(1),van_gogh,vincent-van-gogh,dr paul gachet,1890,Post_Impressionism,portrait,1382,1706,0.2023,e088f71919ee26f1,test
+vincent-van-gogh_driveway(1),van_gogh,vincent-van-gogh,driveway,,Post_Impressionism,landscape,1697,1382,0.1969,cfaa4e308974a7e4,test
+vincent-van-gogh_ears-of-wheat-1890(1),van_gogh,vincent-van-gogh,ears of wheat,1890,Post_Impressionism,landscape,1382,1957,0.1882,c4e374c43b7398d2,train
+vincent-van-gogh_edge-of-a-wheatfield-with-poppies-1887(1),van_gogh,vincent-van-gogh,edge of a wheatfield with poppies,1887,Post_Impressionism,landscape,1382,1701,0.1567,912f94cc66396ccd,train
+vincent-van-gogh_enclosed-field-with-ploughman-1889-1(1),van_gogh,vincent-van-gogh,enclosed field with ploughman,1889,Post_Impressionism,landscape,1837,1382,0.171,cfcb9bdcc180133c,train
+vincent-van-gogh_entrance-gate-to-a-farm-with-haystacks-1888(1),van_gogh,vincent-van-gogh,entrance gate to a farm with haystacks,1888,Post_Impressionism,landscape,1808,1382,0.194,bb93a4cf88330f31,train
+vincent-van-gogh_entrance-to-a-quarry-1889(1),van_gogh,vincent-van-gogh,entrance to a quarry,1889,Post_Impressionism,landscape,1710,1382,0.1853,d8f64921369e17d8,train
+vincent-van-gogh_entrance-to-a-quarry-near-saint-remy-1889(1),van_gogh,vincent-van-gogh,entrance to a quarry near saint remy,1889,Post_Impressionism,landscape,1813,1382,0.1958,add22e25f0bc9784,train
+vincent-van-gogh_entrance-to-the-moulin-de-la-galette-1887,van_gogh,vincent-van-gogh,entrance to the moulin de la galette,1887,Post_Impressionism,cityscape,1382,1818,0.2221,a960d61a7b2e7871,train
+vincent-van-gogh_entrance-to-the-voyer-d-argenson-park-at-asnieres-1887(1),van_gogh,vincent-van-gogh,entrance to the voyer d argenson park at asnieres,1887,Post_Impressionism,cityscape,1681,1382,0.1967,9411f1b2a65319fd,test
+vincent-van-gogh_exterior-of-a-restaurant-at-asnieres-1887(1),van_gogh,vincent-van-gogh,exterior of a restaurant at asnieres,1887,Post_Impressionism,cityscape,2050,1382,0.1772,fca6f711c8398e60,train
+vincent-van-gogh_factories-seen-from-a-hillside-in-moonlight-1887(1),van_gogh,vincent-van-gogh,factories seen from a hillside in moonlight,1887,Post_Impressionism,landscape,3071,1382,0.0919,baf50707f807c03b,test
+vincent-van-gogh_farmhouse-in-a-wheat-field-1888-1(1),van_gogh,vincent-van-gogh,farmhouse in a wheat field,1888,Post_Impressionism,landscape,1542,1382,0.1978,cd4a36358d672a35,train
+vincent-van-gogh_farmhouse-in-provence-1888(1),van_gogh,vincent-van-gogh,farmhouse in provence,1888,Post_Impressionism,landscape,1847,1382,0.1659,b993f2afcc502d14,train
+vincent-van-gogh_farmhouse-with-two-figures-1890(1),van_gogh,vincent-van-gogh,farmhouse with two figures,1890,Post_Impressionism,landscape,1714,1382,0.1909,d3b237d8c86d89c4,train
+vincent-van-gogh_field-and-ploughman-and-mill-1889(1),van_gogh,vincent-van-gogh,field and ploughman and mill,1889,Post_Impressionism,landscape,1727,1382,0.1852,d0d1f1b3a52d32b1,train
+vincent-van-gogh_field-with-poppies-1889(1),van_gogh,vincent-van-gogh,field with poppies,1889,Post_Impressionism,landscape,1731,1382,0.1933,b9d01a3de0069f8f,test
+vincent-van-gogh_field-with-poppies-1890(1),van_gogh,vincent-van-gogh,field with poppies,1890,Post_Impressionism,landscape,1749,1382,0.1993,c9899fd4577a5141,train
+vincent-van-gogh_first-steps-after-millet-1890(1),van_gogh,vincent-van-gogh,first steps after millet,1890,Post_Impressionism,genre_painting,1727,1382,0.1958,df64f008a39fa534,train
+vincent-van-gogh_fishing-boats-at-sea-1888-1(1),van_gogh,vincent-van-gogh,fishing boats at sea,1888,Post_Impressionism,unknown_genre,1669,1382,0.191,81c7f1e2871f2e49,train
+vincent-van-gogh_fishing-boats-on-the-beach-at-les-saintes-maries-de-la-mer-1888(1),van_gogh,vincent-van-gogh,fishing boats on the beach at les saintes maries de la mer,1888,Post_Impressionism,unknown_genre,1771,1382,0.1429,bcc1443fc5d8a556,train
+vincent-van-gogh_flower-pot-with-asters-1886(1),van_gogh,vincent-van-gogh,flower pot with asters,1886,Post_Impressionism,unknown_genre,1382,1701,0.1192,e0074a6b8fbd256c,train
+vincent-van-gogh_fortifications-of-paris-with-houses-1887(1),van_gogh,vincent-van-gogh,fortifications of paris with houses,1887,Post_Impressionism,landscape,1877,1382,0.1301,c132963d3d4e4e5a,train
+vincent-van-gogh_fritillaries-in-a-copper-vase-1887(1),van_gogh,vincent-van-gogh,fritillaries in a copper vase,1887,Post_Impressionism,unknown_genre,1382,1685,0.1992,b0a66f7832374764,train
+vincent-van-gogh_garden-behind-a-house-1888(1),van_gogh,vincent-van-gogh,garden behind a house,1888,Post_Impressionism,landscape,1382,1701,0.1905,ae15c29de3635c51,train
+vincent-van-gogh_garden-with-flowers-1888-1(1),van_gogh,vincent-van-gogh,garden with flowers,1888,Post_Impressionism,landscape,1731,1382,0.1958,c0f093e791dcc7c8,train
+vincent-van-gogh_garden-with-weeping-willow-1888(1),van_gogh,vincent-van-gogh,garden with weeping willow,1888,Post_Impressionism,landscape,1641,1382,0.1676,8b1ad4d09acfcb45,train
+vincent-van-gogh_gardens-on-montmartre-and-the-blute-fin-windmill-1887(1),van_gogh,vincent-van-gogh,gardens on montmartre and the blute fin windmill,1887,Post_Impressionism,landscape,1862,1382,0.1492,d0fea3438723678c,train
+vincent-van-gogh_girl-with-ruffled-hair-the-mudlark-1888(1),van_gogh,vincent-van-gogh,girl with ruffled hair the mudlark,1888,Post_Impressionism,portrait,1382,2026,0.1429,9a66eb0e7ca18678,train
+vincent-van-gogh_green-wheat-field-with-cypress-1889-1(1),van_gogh,vincent-van-gogh,green wheat field with cypress,1889,Post_Impressionism,landscape,1723,1382,0.167,91f1b388cc7e6c16,test
+vincent-van-gogh_guinguette-1886(1),van_gogh,vincent-van-gogh,guinguette,1886,Post_Impressionism,genre_painting,1898,1382,0.1528,ea99b736c2cc2d11,train
+vincent-van-gogh_harvest-in-provence-1888(1),van_gogh,vincent-van-gogh,harvest in provence,1888,Post_Impressionism,landscape,1749,1382,0.1623,8771d08fa67e58a1,train
+vincent-van-gogh_head-of-an-angel-after-rembrandt-1889,van_gogh,vincent-van-gogh,head of an angel after rembrandt,1889,Post_Impressionism,religious_painting,1651,1382,0.2148,92d10acfc96df44a,train
+vincent-van-gogh_house-with-sunflowers-1887,van_gogh,vincent-van-gogh,house with sunflowers,1887,Post_Impressionism,landscape,1860,1382,0.1677,c4b4dbc1329c6e72,train
+vincent-van-gogh_interior-of-a-restaurant-1887-1,van_gogh,vincent-van-gogh,interior of a restaurant,1887,Post_Impressionism,unknown_genre,1662,1382,0.2684,853b5b744a7394c9,train
+vincent-van-gogh_interior-of-a-restaurant-1887,van_gogh,vincent-van-gogh,interior of a restaurant,1887,Post_Impressionism,unknown_genre,1665,1382,0.2545,fe0cd112c2378ff0,test
+vincent-van-gogh_interior-of-a-restaurant-in-arles-1888,van_gogh,vincent-van-gogh,interior of a restaurant in arles,1888,Post_Impressionism,unknown_genre,1676,1382,0.1644,d2acc733c2e41dd2,train
+vincent-van-gogh_irises-1889,van_gogh,vincent-van-gogh,irises,1889,Post_Impressionism,landscape,1777,1382,0.2759,a81857b7bd12bba0,test
+vincent-van-gogh_italian-woman-agostina-segatori-1887,van_gogh,vincent-van-gogh,italian woman agostina segatori,1887,Post_Impressionism,portrait,1382,1855,0.2488,f7d14a6c0e197163,train
+vincent-van-gogh_l-arlesienne-portrait-of-madame-ginoux-1890-1,van_gogh,vincent-van-gogh,l arlesienne portrait of madame ginoux,1890,Post_Impressionism,portrait,1382,1685,0.1685,e9f6430adec49899,train
+vincent-van-gogh_landscape-in-the-rain-1890,van_gogh,vincent-van-gogh,landscape in the rain,1890,Post_Impressionism,landscape,2786,1382,0.2388,809c9ef7603abe8c,test
+vincent-van-gogh_landscape-under-a-stormy-sky-1888,van_gogh,vincent-van-gogh,landscape under a stormy sky,1888,Post_Impressionism,landscape,1645,1382,0.2018,90e9e24747ccee2a,train
+vincent-van-gogh_landscape-with-alphonse-daudet-s-windmill-1888,van_gogh,vincent-van-gogh,landscape with alphonse daudet s windmill,1888,Post_Impressionism,landscape,1874,1382,0.1847,b3f1916cce800f7c,train
+vincent-van-gogh_landscape-with-bridge-across-the-oise-1890,van_gogh,vincent-van-gogh,landscape with bridge across the oise,1890,Post_Impressionism,landscape,1793,1382,0.2044,eea6a78399585919,test
+vincent-van-gogh_landscape-with-couple-walking-and-crescent-moon-1890(1),van_gogh,vincent-van-gogh,landscape with couple walking and crescent moon,1890,Post_Impressionism,genre_painting,1382,1563,0.1758,fe90b867394483bc,train
+vincent-van-gogh_landscape-with-path-and-pollard-trees-1888,van_gogh,vincent-van-gogh,landscape with path and pollard trees,1888,Post_Impressionism,landscape,1871,1382,0.2135,99e3963d245be894,train
+vincent-van-gogh_landscape-with-snow-1888,van_gogh,vincent-van-gogh,landscape with snow,1888,Post_Impressionism,landscape,1681,1382,0.2501,89b7c499f1c05cb6,train
+vincent-van-gogh_landscape-with-three-trees-and-a-house-1890,van_gogh,vincent-van-gogh,landscape with three trees and a house,1890,Post_Impressionism,landscape,1663,1382,0.2751,9cd0c7008ff8dce3,train
+vincent-van-gogh_landscape-with-trees-and-figures-1889,van_gogh,vincent-van-gogh,landscape with trees and figures,1889,Post_Impressionism,landscape,1795,1382,0.2532,f27afcf0c08fac80,train
+vincent-van-gogh_lane-in-voyer-d-argenson-park-at-asnieres-1887,van_gogh,vincent-van-gogh,lane in voyer d argenson park at asnieres,1887,Post_Impressionism,landscape,1889,1382,0.2097,d095472bbed809e6,train
+vincent-van-gogh_le-moulin-de-la-galette-1886-1,van_gogh,vincent-van-gogh,le moulin de la galette,1886,Post_Impressionism,cityscape,1704,1382,0.1993,f3f38c2e54d1bb00,train
+vincent-van-gogh_le-moulin-de-la-gallette-1887,van_gogh,vincent-van-gogh,le moulin de la gallette,1887,Post_Impressionism,cityscape,1382,1700,0.2118,ede4d21213746da5,test
+vincent-van-gogh_le-moulin-de-la-gallette-3-1886,van_gogh,vincent-van-gogh,le moulin de la gallette 3,1886,Post_Impressionism,cityscape,1382,1649,0.2322,a39f5c28afe10f09,train
+vincent-van-gogh_les-alpilles-mountain-landscape-near-south-reme-1889,van_gogh,vincent-van-gogh,les alpilles mountain landscape near south reme,1889,Post_Impressionism,landscape,1707,1382,0.2074,d3e3c2838e989bb8,test
+vincent-van-gogh_les-alyscamps-1888(2),van_gogh,vincent-van-gogh,les alyscamps,1888,Post_Impressionism,cityscape,1382,1776,0.17,85f4985c579f0c63,train
+vincent-van-gogh_lilacs-1887,van_gogh,vincent-van-gogh,lilacs,1887,Post_Impressionism,unknown_genre,1785,1382,0.158,9ba4253c34c3c75d,train
+vincent-van-gogh_madame-roulin-rocking-the-cradle-a-lullaby-1889-1,van_gogh,vincent-van-gogh,madame roulin rocking the cradle a lullaby,1889,Post_Impressionism,portrait,1382,1790,0.1428,adbd822f23a0ccd6,train
+vincent-van-gogh_madame-roulin-rocking-the-cradle-a-lullaby-1889,van_gogh,vincent-van-gogh,madame roulin rocking the cradle a lullaby,1889,Post_Impressionism,portrait,1382,1785,0.156,edb5c30f2b03c4d2,train
+vincent-van-gogh_marguerite-gachet-at-the-piano-1890-1,van_gogh,vincent-van-gogh,marguerite gachet at the piano,1890,Post_Impressionism,genre_painting,1382,2927,0.1251,d23f6bc025f0429f,train
+vincent-van-gogh_montmartre-the-quarry-and-windmills-1886-1,van_gogh,vincent-van-gogh,montmartre the quarry and windmills,1886,Post_Impressionism,cityscape,1765,1382,0.1834,e3c48b257ae6813d,test
+vincent-van-gogh_moored-boats-1887,van_gogh,vincent-van-gogh,moored boats,1887,Post_Impressionism,landscape,1778,1382,0.2308,86d8876957949bac,train
+vincent-van-gogh_mother-roulin-with-her-baby-1888-1,van_gogh,vincent-van-gogh,mother roulin with her baby,1888,Post_Impressionism,portrait,1382,1759,0.3175,c3a819e336d6bc98,train
+vincent-van-gogh_mulberry-tree-1889,van_gogh,vincent-van-gogh,mulberry tree,1889,Post_Impressionism,landscape,1629,1382,0.2014,f71887642f974c31,test
+vincent-van-gogh_newly-mowed-lawn-with-weeping-tree-1888,van_gogh,vincent-van-gogh,newly mowed lawn with weeping tree,1888,Post_Impressionism,landscape,1867,1382,0.2348,8f0fb4b0da9c80d7,train
+vincent-van-gogh_nude-woman-reclining-seen-from-the-back-1887,van_gogh,vincent-van-gogh,nude woman reclining seen from the back,1887,Post_Impressionism,nude_painting,2327,1382,0.2098,ab6ac639d0271ad5,train
+vincent-van-gogh_old-man-in-sorrow-on-the-threshold-of-eternity-1890,van_gogh,vincent-van-gogh,old man in sorrow on the threshold of eternity,1890,Post_Impressionism,portrait,1382,1742,0.2177,a9a9f2f4d1b50d05,train
+vincent-van-gogh_oleanders-and-books-1888,van_gogh,vincent-van-gogh,oleanders and books,1888,Post_Impressionism,still_life,1712,1382,0.2354,e17b96a425594ec3,train
+vincent-van-gogh_oleanders-the-hospital-garden-at-saint-remy-1889,van_gogh,vincent-van-gogh,oleanders the hospital garden at saint remy,1889,Post_Impressionism,landscape,1382,1842,0.1828,ec4a82231b9bc3be,train
+vincent-van-gogh_olive-grove-1889-1,van_gogh,vincent-van-gogh,olive grove,1889,Post_Impressionism,landscape,1717,1382,0.2931,aebed143012e2ef4,train
+vincent-van-gogh_olive-grove-1889,van_gogh,vincent-van-gogh,olive grove,1889,Post_Impressionism,landscape,1714,1382,0.3301,ed22a1fe3889cb61,test
+vincent-van-gogh_olive-grove-bright-blue-sky-1889-1,van_gogh,vincent-van-gogh,olive grove bright blue sky,1889,Post_Impressionism,landscape,1871,1382,0.2568,cde1b0977a99c047,train
+vincent-van-gogh_olive-grove-orange-sky-1889,van_gogh,vincent-van-gogh,olive grove orange sky,1889,Post_Impressionism,landscape,1718,1382,0.2572,dcc2a02e35dccad3,train
+vincent-van-gogh_olive-grove-pale-blue-sky-1889,van_gogh,vincent-van-gogh,olive grove pale blue sky,1889,Post_Impressionism,landscape,1761,1382,0.2573,9fa8c0413fbeac43,train
+vincent-van-gogh_olive-grove-with-picking-figures-1889,van_gogh,vincent-van-gogh,olive grove with picking figures,1889,Post_Impressionism,genre_painting,1795,1382,0.2671,dad2a02c2d7dc953,train
+vincent-van-gogh_olive-picking-1889-1,van_gogh,vincent-van-gogh,olive picking,1889,Post_Impressionism,genre_painting,1718,1382,0.2144,e8cc9313f4f44e0b,train
+vincent-van-gogh_olive-picking-1889-2,van_gogh,vincent-van-gogh,olive picking,1889,Post_Impressionism,genre_painting,1785,1382,0.2898,d6c08115757e4b6b,train
+vincent-van-gogh_olive-trees-1889,van_gogh,vincent-van-gogh,olive trees,1889,Post_Impressionism,landscape,1686,1382,0.1715,ff36b64804a2ab87,test
+vincent-van-gogh_olive-trees-against-a-slope-of-a-hill-1889,van_gogh,vincent-van-gogh,olive trees against a slope of a hill,1889,Post_Impressionism,landscape,1714,1382,0.2079,89e4f9d324cb36a1,train
+vincent-van-gogh_olive-trees-bright-blue-sky-1889,van_gogh,vincent-van-gogh,olive trees bright blue sky,1889,Post_Impressionism,landscape,1830,1382,0.1728,d56aa29cdec25c0d,train
+vincent-van-gogh_orchard-in-blossom-1888-1,van_gogh,vincent-van-gogh,orchard in blossom,1888,Post_Impressionism,landscape,1382,1723,0.1921,ead5b64e21be5d00,train
+vincent-van-gogh_orchard-in-blossom-1888-2,van_gogh,vincent-van-gogh,orchard in blossom,1888,Post_Impressionism,landscape,1765,1382,0.2412,99baf857d68444c3,train
+vincent-van-gogh_orchard-in-blossom-1888,van_gogh,vincent-van-gogh,orchard in blossom,1888,Post_Impressionism,landscape,1382,1874,0.1888,e9a4961ac3c3b23b,train
+vincent-van-gogh_orchard-in-blossom-bordered-by-cypresses-1888-1,van_gogh,vincent-van-gogh,orchard in blossom bordered by cypresses,1888,Post_Impressionism,landscape,1628,1382,0.2269,d2d6962ab139654b,train
+vincent-van-gogh_orchard-with-blossoming-plum-trees-1888,van_gogh,vincent-van-gogh,orchard with blossoming plum trees,1888,Post_Impressionism,landscape,1850,1382,0.2766,e6ea8215cda331f8,test
+vincent-van-gogh_orchard-with-peach-trees-in-blossom-1888,van_gogh,vincent-van-gogh,orchard with peach trees in blossom,1888,Post_Impressionism,landscape,1685,1382,0.2598,d5f995a320ccca59,train
+vincent-van-gogh_outskirts-of-paris-near-montmartre-1887-1,van_gogh,vincent-van-gogh,outskirts of paris near montmartre,1887,Post_Impressionism,cityscape,1882,1382,0.1363,ac11f51e48b7678c,test
+vincent-van-gogh_park-at-asnieres-in-spring-1887,van_gogh,vincent-van-gogh,park at asnieres in spring,1887,Post_Impressionism,landscape,1833,1382,0.2308,ae368cc2b56f0cf0,test
+vincent-van-gogh_pasture-in-bloom-1887,van_gogh,vincent-van-gogh,pasture in bloom,1887,Post_Impressionism,landscape,1844,1382,0.3428,cdb1c6907496cc9b,train
+vincent-van-gogh_path-in-the-park-at-arles-1888,van_gogh,vincent-van-gogh,path in the park at arles,1888,Post_Impressionism,landscape,1753,1382,0.238,967291254eb50f79,train
+vincent-van-gogh_path-through-a-field-with-willows-1888,van_gogh,vincent-van-gogh,path through a field with willows,1888,Post_Impressionism,landscape,1701,1382,0.2118,d9c392ce4c183b73,train
+vincent-van-gogh_paul-gauguin-s-armchair-1888,van_gogh,vincent-van-gogh,paul gauguin s armchair,1888,Post_Impressionism,still_life,1382,1734,0.2001,c2e63841e77839e3,train
+vincent-van-gogh_peach-tree-in-bloom-in-memory-of-mauve-1888,van_gogh,vincent-van-gogh,peach tree in bloom in memory of mauve,1888,Post_Impressionism,landscape,1382,1745,0.2491,abaf15c35ccc491c,train
+vincent-van-gogh_peach-trees-in-blossom-1889,van_gogh,vincent-van-gogh,peach trees in blossom,1889,Post_Impressionism,landscape,1666,1382,0.2499,cbd0a2d7096a96ea,train
+vincent-van-gogh_peasant-woman-binding-sheaves-after-millet-1889,van_gogh,vincent-van-gogh,peasant woman binding sheaves after millet,1889,Post_Impressionism,genre_painting,1382,1857,0.214,e4cf996697601c4d,train
+vincent-van-gogh_peasant-woman-with-a-rake-after-millet-1889,van_gogh,vincent-van-gogh,peasant woman with a rake after millet,1889,Post_Impressionism,genre_painting,1382,2278,0.1663,e68a19873bc4317b,train
+vincent-van-gogh_pine-trees-against-a-red-sky-with-setting-sun-1889,van_gogh,vincent-van-gogh,pine trees against a red sky with setting sun,1889,Post_Impressionism,landscape,1382,1714,0.2471,bbca4d27b3588385,train
+vincent-van-gogh_plaster-statuette-of-a-female-torso-1886-3,van_gogh,vincent-van-gogh,plaster statuette of a female torso,1886,Post_Impressionism,still_life,1382,2134,0.1076,9b61266e6d6c7194,test
+vincent-van-gogh_plaster-statuette-of-a-female-torso-1886-4,van_gogh,vincent-van-gogh,plaster statuette of a female torso,1886,Post_Impressionism,still_life,1382,1750,0.2101,9e21651e307376e6,train
+vincent-van-gogh_plaster-statuette-of-a-female-torso-1886,van_gogh,vincent-van-gogh,plaster statuette of a female torso,1886,Post_Impressionism,still_life,1382,1707,0.1214,c73e3931603327da,train
+vincent-van-gogh_plaster-statuette-of-a-female-torso-1887,van_gogh,vincent-van-gogh,plaster statuette of a female torso,1887,Post_Impressionism,still_life,1382,1873,0.1216,de29573e4a353065,train
+vincent-van-gogh_pollard-willows-and-setting-sun-1888,van_gogh,vincent-van-gogh,pollard willows and setting sun,1888,Post_Impressionism,landscape,1473,1382,0.2605,d2f3d4c4211b6e36,train
+vincent-van-gogh_poppies-and-butterflies-1890,van_gogh,vincent-van-gogh,poppies and butterflies,1890,Post_Impressionism,landscape,1382,1935,0.188,ff9da5d0c16d6012,train
+vincent-van-gogh_portrait-of-a-patient-in-saint-paul-hospital-1889,van_gogh,vincent-van-gogh,portrait of a patient in saint paul hospital,1889,Post_Impressionism,portrait,1382,1962,0.1609,cbc27cbc2e2c2d1c,train
+vincent-van-gogh_portrait-of-a-woman-1887,van_gogh,vincent-van-gogh,portrait of a woman,1887,Post_Impressionism,portrait,1382,1742,0.1632,9a92656dd89a3599,train
+vincent-van-gogh_portrait-of-a-woman-with-a-red-ribbon-1885,van_gogh,vincent-van-gogh,portrait of a woman with a red ribbon,1885,Post_Impressionism,portrait,1382,1697,0.196,9e68a7b552ce2433,train
+vincent-van-gogh_portrait-of-a-young-peasant-1889,van_gogh,vincent-van-gogh,portrait of a young peasant,1889,Post_Impressionism,portrait,1382,1689,0.2255,bc6a8396369c6963,train
+vincent-van-gogh_portrait-of-adeline-ravoux-1890-1,van_gogh,vincent-van-gogh,portrait of adeline ravoux,1890,Post_Impressionism,portrait,1382,1868,0.1558,cc6fb36236136ab0,train
+vincent-van-gogh_portrait-of-adeline-ravoux-1890-2,van_gogh,vincent-van-gogh,portrait of adeline ravoux,1890,Post_Impressionism,portrait,1426,1382,0.1373,c5013a365f9c31f9,test
+vincent-van-gogh_portrait-of-alexander-reid-1887,van_gogh,vincent-van-gogh,portrait of alexander reid,1887,Post_Impressionism,portrait,1382,1707,0.2386,c6a7383a30db499e,train
+vincent-van-gogh_portrait-of-armand-roulin-1888,van_gogh,vincent-van-gogh,portrait of armand roulin,1888,Post_Impressionism,portrait,1382,1678,0.1337,eca732c883d64e2d,train
+vincent-van-gogh_portrait-of-camille-roulin-1888,van_gogh,vincent-van-gogh,portrait of camille roulin,1888,Post_Impressionism,portrait,1382,1698,0.1652,adb8d0d08c4b4bb7,train
+vincent-van-gogh_portrait-of-doctor-gachet-1890,van_gogh,vincent-van-gogh,portrait of doctor gachet,1890,Post_Impressionism,portrait,1382,1625,0.2035,c7c6d433b3870c1e,train
+vincent-van-gogh_portrait-of-madame-augustine-roulin-1888,van_gogh,vincent-van-gogh,portrait of madame augustine roulin,1888,Post_Impressionism,portrait,1683,1382,0.2452,fa8c6dd3a49112b6,train
+vincent-van-gogh_portrait-of-madame-ginoux-l-arlesienne-1888-1,van_gogh,vincent-van-gogh,portrait of madame ginoux l arlesienne,1888,Post_Impressionism,portrait,1382,1780,0.2324,ecf4128ed989bd06,train
+vincent-van-gogh_portrait-of-madame-trabuc-1889,van_gogh,vincent-van-gogh,portrait of madame trabuc,1889,Post_Impressionism,portrait,1382,1891,0.262,e9a55eca9d989a21,train
+vincent-van-gogh_portrait-of-milliet-second-lieutnant-of-the-zouaves-1888,van_gogh,vincent-van-gogh,portrait of milliet second lieutnant of the zouaves,1888,Post_Impressionism,portrait,1382,1682,0.1977,bca372ed824fac30,train
+vincent-van-gogh_portrait-of-postman-roulin-1888,van_gogh,vincent-van-gogh,portrait of postman roulin,1888,Post_Impressionism,portrait,1382,1821,0.1145,b0f0460f9dca8bec,train
+vincent-van-gogh_portrait-of-the-art-dealer-alexander-reid-sitting-in-an-easy-chair,van_gogh,vincent-van-gogh,portrait of the art dealer alexander reid sitting in an easy chair,,Post_Impressionism,portrait,1382,1764,0.0983,f6a485eeca69c584,test
+vincent-van-gogh_portrait-of-the-artist-s-mother-1888,van_gogh,vincent-van-gogh,portrait of the artist s mother,1888,Post_Impressionism,portrait,1382,1764,0.1392,9fb770e0c6cb881c,train
+vincent-van-gogh_portrait-of-the-postman-joseph-roulin-1889-1,van_gogh,vincent-van-gogh,portrait of the postman joseph roulin,1889,Post_Impressionism,portrait,1382,1618,0.1309,acb913aa9bde8825,train
+vincent-van-gogh_portrait-of-the-postman-joseph-roulin-1889,van_gogh,vincent-van-gogh,portrait of the postman joseph roulin,1889,Post_Impressionism,portrait,1382,1642,0.1922,ad9073af8ddd6030,train
+vincent-van-gogh_railway-carriages-1888,van_gogh,vincent-van-gogh,railway carriages,1888,Post_Impressionism,landscape,1710,1382,0.1243,d17a9d848c2f3b68,test
+vincent-van-gogh_reaper-with-sickle-after-millet-1889,van_gogh,vincent-van-gogh,reaper with sickle after millet,1889,Post_Impressionism,genre_painting,1382,1824,0.2144,8c80d3edccc3b07b,test
+vincent-van-gogh_red-poppies-and-daisies-1890,van_gogh,vincent-van-gogh,red poppies and daisies,1890,Post_Impressionism,unknown_genre,1382,1845,0.1734,f20db2e0d73a83c3,train
+vincent-van-gogh_red-vineyards-at-arles-1888,van_gogh,vincent-van-gogh,red vineyards at arles,1888,Post_Impressionism,landscape,1772,1382,0.4211,8d90999ab2b995ea,train
+vincent-van-gogh_restaurant-de-la-sirene-at-asnieres-1887-1,van_gogh,vincent-van-gogh,restaurant de la sirene at asnieres,1887,Post_Impressionism,cityscape,1665,1382,0.2048,caa5ad12da3f9264,test
+vincent-van-gogh_roadway-with-underpass-the-viaduct-1887,van_gogh,vincent-van-gogh,roadway with underpass the viaduct,1887,Post_Impressionism,landscape,1724,1382,0.2025,c309863ab3c9ced6,train
+vincent-van-gogh_rosebush-in-blossom-1889,van_gogh,vincent-van-gogh,rosebush in blossom,1889,Post_Impressionism,landscape,1788,1382,0.1942,e390e78f61338cf0,train
+vincent-van-gogh_rowing-boats-on-the-banks-of-the-oise-1890,van_gogh,vincent-van-gogh,rowing boats on the banks of the oise,1890,Post_Impressionism,genre_painting,1689,1382,0.2327,cde430c3d69c5731,test
+vincent-van-gogh_seascape-at-saintes-maries-1888,van_gogh,vincent-van-gogh,seascape at saintes maries,1888,Post_Impressionism,unknown_genre,1762,1382,0.1567,ddb08ff12c4f2017,train
+vincent-van-gogh_self-portrait-1887-2,van_gogh,vincent-van-gogh,self portrait,1887,Post_Impressionism,unknown_genre,1382,1819,0.1398,cbd3246d3296bb88,train
+vincent-van-gogh_self-portrait-1887-3,van_gogh,vincent-van-gogh,self portrait,1887,Post_Impressionism,unknown_genre,1382,1844,0.1388,9d4bb03460b3d2cf,train
+vincent-van-gogh_self-portrait-1887-4,van_gogh,vincent-van-gogh,self portrait,1887,Post_Impressionism,unknown_genre,1382,1770,0.2059,8f59346963e471a6,test
+vincent-van-gogh_self-portrait-1887-5,van_gogh,vincent-van-gogh,self portrait,1887,Post_Impressionism,unknown_genre,1382,1997,0.1493,9e5e6b6165c78644,train
+vincent-van-gogh_self-portrait-1887-6,van_gogh,vincent-van-gogh,self portrait,1887,Post_Impressionism,unknown_genre,1382,1718,0.1691,aed338b4f085c78a,train
+vincent-van-gogh_self-portrait-1887-8,van_gogh,vincent-van-gogh,self portrait,1887,Post_Impressionism,unknown_genre,1382,1707,0.1747,cb1f3465327232d9,train
+vincent-van-gogh_self-portrait-1888,van_gogh,vincent-van-gogh,self portrait,1888,Post_Impressionism,unknown_genre,1382,1724,0.3738,b6dc5133c1c9c7c8,train
+vincent-van-gogh_self-portrait-1889-1,van_gogh,vincent-van-gogh,self portrait,1889,Post_Impressionism,unknown_genre,1382,1672,0.2284,e1c10ec6f25ed859,train
+vincent-van-gogh_self-portrait-1889-2,van_gogh,vincent-van-gogh,self portrait,1889,Post_Impressionism,unknown_genre,1382,1560,0.1361,c8ad12726e9997c9,test
+vincent-van-gogh_self-portrait-dedicated-to-paul-gauguin-1888,van_gogh,vincent-van-gogh,self portrait dedicated to paul gauguin,1888,Post_Impressionism,unknown_genre,1382,1729,0.2811,aed3289c732486f3,train
+vincent-van-gogh_self-portrait-with-a-grey-felt-hat-1887,van_gogh,vincent-van-gogh,self portrait with a grey felt hat,1887,Post_Impressionism,unknown_genre,1382,1699,0.2728,9c91664d1b9e1d35,test
+vincent-van-gogh_self-portrait-with-a-japanese-print-1887,van_gogh,vincent-van-gogh,self portrait with a japanese print,1887,Post_Impressionism,unknown_genre,1382,1743,0.1495,aeb75829b14bc5d0,test
+vincent-van-gogh_self-portrait-with-dark-felt-hat-1886,van_gogh,vincent-van-gogh,self portrait with dark felt hat,1886,Post_Impressionism,unknown_genre,1382,1794,0.1923,9d696630d38f0d3c,train
+vincent-van-gogh_self-portrait-with-dark-felt-hat-at-the-easel-1886(1),van_gogh,vincent-van-gogh,self portrait with dark felt hat at the easel,1886,Post_Impressionism,unknown_genre,1382,1673,0.1605,bab0c17b51cc9ec8,test
+vincent-van-gogh_self-portrait-with-felt-hat,van_gogh,vincent-van-gogh,self portrait with felt hat,,Post_Impressionism,unknown_genre,1382,1650,0.2066,dc37647a67a43360,train
+vincent-van-gogh_self-portrait-with-gray-felt-hat-1887,van_gogh,vincent-van-gogh,self portrait with gray felt hat,1887,Post_Impressionism,unknown_genre,1382,1905,0.127,a9c48ecf3126e473,test
+vincent-van-gogh_self-portrait-with-pallette-1889,van_gogh,vincent-van-gogh,self portrait with pallette,1889,Post_Impressionism,unknown_genre,1382,1798,0.3976,8c9865357067f473,train
+vincent-van-gogh_self-portrait-with-pipe-and-glass-1887,van_gogh,vincent-van-gogh,self portrait with pipe and glass,1887,Post_Impressionism,unknown_genre,1382,1713,0.1264,99f92666cd439c58,train
+vincent-van-gogh_self-portrait-with-straw-hat-1887-1,van_gogh,vincent-van-gogh,self portrait with straw hat,1887,Post_Impressionism,unknown_genre,1382,1965,0.1278,98cd27792d272687,train
+vincent-van-gogh_self-portrait-with-straw-hat-1887-2,van_gogh,vincent-van-gogh,self portrait with straw hat,1887,Post_Impressionism,unknown_genre,1382,1820,0.1861,c78f3a0e1778b0b2,train
+vincent-van-gogh_self-portrait-with-straw-hat,van_gogh,vincent-van-gogh,self portrait with straw hat,,Post_Impressionism,unknown_genre,1382,1759,0.1846,99ea6719730c6365,test
+vincent-van-gogh_sheaf-binder-the-after-millet-1889,van_gogh,vincent-van-gogh,sheaf binder the after millet,1889,Post_Impressionism,genre_painting,1382,1895,0.1866,ba96c55af620524f,train
+vincent-van-gogh_sheaves-of-wheat-1890-1,van_gogh,vincent-van-gogh,sheaves of wheat,1890,Post_Impressionism,landscape,2764,1382,0.24,b45320e0ff20ec7d,train
+vincent-van-gogh_sheep-shearers-the-after-millet-1889,van_gogh,vincent-van-gogh,sheep shearers the after millet,1889,Post_Impressionism,genre_painting,1382,2029,0.1904,c61d3872e1762f49,train
+vincent-van-gogh_sloping-path-in-montmartre-1886,van_gogh,vincent-van-gogh,sloping path in montmartre,1886,Post_Impressionism,genre_painting,1382,1911,0.1772,b6b1954a417ec2b9,train
+vincent-van-gogh_snowy-landscape-with-arles-in-the-background-1888-1,van_gogh,vincent-van-gogh,snowy landscape with arles in the background,1888,Post_Impressionism,landscape,1635,1382,0.1699,fa843b6b84d12b56,train
+vincent-van-gogh_sower-1888-1,van_gogh,vincent-van-gogh,sower,1888,Post_Impressionism,genre_painting,1706,1382,0.4163,a6627b59196ae6c2,train
+vincent-van-gogh_sower-1888,van_gogh,vincent-van-gogh,sower,1888,Post_Impressionism,genre_painting,1749,1382,0.2635,fea792192c86074f,train
+vincent-van-gogh_sower-with-setting-sun-1888-3,van_gogh,vincent-van-gogh,sower with setting sun,1888,Post_Impressionism,genre_painting,1712,1382,0.2062,f6e29a1d74e40d0d,test
+vincent-van-gogh_still-life-bowl-with-daisies-1888,van_gogh,vincent-van-gogh,still life bowl with daisies,1888,Post_Impressionism,unknown_genre,1762,1382,0.1515,b4c2c593352d7e38,train
+vincent-van-gogh_still-life-french-novels-and-rose,van_gogh,vincent-van-gogh,still life french novels and rose,,Post_Impressionism,still_life,1686,1382,0.2405,89b2eda7751b2419,test
+vincent-van-gogh_still-life-french-novels,van_gogh,vincent-van-gogh,still life french novels,,Post_Impressionism,still_life,1867,1382,0.1566,a852549f69b926da,train
+vincent-van-gogh_still-life-glass-with-carnations-1890,van_gogh,vincent-van-gogh,still life glass with carnations,1890,Post_Impressionism,unknown_genre,1382,1961,0.1611,ec92e5c2d31c6c2d,train
+vincent-van-gogh_still-life-glass-with-wild-flowers-1890,van_gogh,vincent-van-gogh,still life glass with wild flowers,1890,Post_Impressionism,unknown_genre,1382,1712,0.1639,a619fe46299975c2,train
+vincent-van-gogh_still-life-potatoes-in-a-yellow-dish-1888,van_gogh,vincent-van-gogh,still life potatoes in a yellow dish,1888,Post_Impressionism,still_life,1660,1382,0.1686,fc93c2c889db9235,test
+vincent-van-gogh_still-life-vase-with-cornflowers-and-poppies-1887,van_gogh,vincent-van-gogh,still life vase with cornflowers and poppies,1887,Post_Impressionism,unknown_genre,1382,1965,0.1476,99e2669d99e4849b,train
+vincent-van-gogh_still-life-vase-with-fifteen-sunflowers-1888-1,van_gogh,vincent-van-gogh,still life vase with fifteen sunflowers,1888,Post_Impressionism,unknown_genre,1382,1755,0.2558,a5a484e4f4ce47c7,train
+vincent-van-gogh_still-life-vase-with-fourteen-sunflowers-1889,van_gogh,vincent-van-gogh,still life vase with fourteen sunflowers,1889,Post_Impressionism,unknown_genre,1382,1775,0.2458,f5f404a4f0ce47c3,test
+vincent-van-gogh_still-life-vase-with-oleanders-1888,van_gogh,vincent-van-gogh,still life vase with oleanders,1888,Post_Impressionism,unknown_genre,1382,1938,0.1265,a00fc5314bb61ecf,train
+vincent-van-gogh_still-life-vase-with-roses-1890,van_gogh,vincent-van-gogh,still life vase with roses,1890,Post_Impressionism,unknown_genre,1733,1382,0.1785,e8a684b3dbb233c8,train
+vincent-van-gogh_still-life-vase-with-twelve-sunflowers-1,van_gogh,vincent-van-gogh,still life vase with twelve sunflowers 1,,Post_Impressionism,unknown_genre,1382,1779,0.1598,ae5ee0990f85da62,test
+vincent-van-gogh_still-life-vase-with-twelve-sunflowers,van_gogh,vincent-van-gogh,still life vase with twelve sunflowers,,Post_Impressionism,unknown_genre,1382,1854,0.2624,be6ec0e10d85da0f,test
+vincent-van-gogh_still-life-vase-with-zinnias-1888,van_gogh,vincent-van-gogh,still life vase with zinnias,1888,Post_Impressionism,unknown_genre,1382,1876,0.1538,d2722d63b49473c9,test
+vincent-van-gogh_still-life-with-a-basket-of-crocuses-1887,van_gogh,vincent-van-gogh,still life with a basket of crocuses,1887,Post_Impressionism,still_life,1796,1382,0.1235,bdc1c23e6d1930e5,train
+vincent-van-gogh_still-life-with-apples-1887,van_gogh,vincent-van-gogh,still life with apples,1887,Post_Impressionism,still_life,1935,1382,0.15,87e4b097c4e80fd5,test
+vincent-van-gogh_still-life-with-basket-and-six-oranges-1888,van_gogh,vincent-van-gogh,still life with basket and six oranges,1888,Post_Impressionism,still_life,1662,1382,0.1099,e543c36d5ee09946,train
+vincent-van-gogh_still-life-with-basket-of-apples-1887,van_gogh,vincent-van-gogh,still life with basket of apples,1887,Post_Impressionism,still_life,1629,1382,0.1997,af95d00d277678c1,train
+vincent-van-gogh_still-life-with-grapes-1887,van_gogh,vincent-van-gogh,still life with grapes,1887,Post_Impressionism,still_life,1978,1382,0.1373,ad4ddbe96802267a,train
+vincent-van-gogh_still-life-with-grapes-pears-and-lemons-1887-1,van_gogh,vincent-van-gogh,still life with grapes pears and lemons,1887,Post_Impressionism,still_life,1716,1382,0.2199,f3e4ce3839d3c182,train
+vincent-van-gogh_still-life-with-lemons-on-a-plate-1887,van_gogh,vincent-van-gogh,still life with lemons on a plate,1887,Post_Impressionism,still_life,1768,1382,0.2065,974168bee5d8c661,train
+vincent-van-gogh_still-life-with-mussels-and-shrimp-1886,van_gogh,vincent-van-gogh,still life with mussels and shrimp,1886,Post_Impressionism,still_life,1797,1382,0.1969,aa6e21629768df1c,train
+vincent-van-gogh_still-life-with-oranges-and-lemons-with-blue-gloves-1889,van_gogh,vincent-van-gogh,still life with oranges and lemons with blue gloves,1889,Post_Impressionism,still_life,1799,1382,0.2411,ba14a5dbd669d242,train
+vincent-van-gogh_still-life-with-pears,van_gogh,vincent-van-gogh,still life with pears,,Post_Impressionism,still_life,1728,1382,0.1905,c0ce2c11e73fe836,test
+vincent-van-gogh_still-life-with-red-cabbages-and-onions-1887,van_gogh,vincent-van-gogh,still life with red cabbages and onions,1887,Post_Impressionism,still_life,1775,1382,0.1638,ae9dc0940963e7ce,train
+vincent-van-gogh_still-life-with-three-books-1887,van_gogh,vincent-van-gogh,still life with three books,1887,Post_Impressionism,still_life,2309,1382,0.0842,bec5e09885cfc730,train
+vincent-van-gogh_still-life-with-two-sunflowers-1887,van_gogh,vincent-van-gogh,still life with two sunflowers,1887,Post_Impressionism,still_life,1646,1382,0.2878,bd44c4cd871a3f89,train
+vincent-van-gogh_summer-evening-wheatfield-with-setting-sun-1888,van_gogh,vincent-van-gogh,summer evening wheatfield with setting sun,1888,Post_Impressionism,landscape,1719,1382,0.2239,91951793c6da3a69,train
+vincent-van-gogh_tambourine-with-pansies-1886,van_gogh,vincent-van-gogh,tambourine with pansies,1886,Post_Impressionism,unknown_genre,1652,1382,0.1403,aea7d0d8d38d2172,train
+vincent-van-gogh_terrace-in-the-luxembourg-garden-1886,van_gogh,vincent-van-gogh,terrace in the luxembourg garden,1886,Post_Impressionism,landscape,2475,1382,0.143,f73fc0238f780a85,train
+vincent-van-gogh_terrace-of-a-cafe-on-montmartre-la-guinguette-1886,van_gogh,vincent-van-gogh,terrace of a cafe on montmartre la guinguette,1886,Post_Impressionism,cityscape,1780,1382,0.2649,c9c9cf5c1812593f,train
+vincent-van-gogh_thatched-cottages-in-chaponval-auvers-sur-oise-1890,van_gogh,vincent-van-gogh,thatched cottages in chaponval auvers sur oise,1890,Post_Impressionism,landscape,1722,1382,0.2504,a3929ec9e5c4daa2,train
+vincent-van-gogh_thatched-cottages-in-the-sunshine-reminiscence-of-the-north-1890,van_gogh,vincent-van-gogh,thatched cottages in the sunshine reminiscence of the north,1890,Post_Impressionism,landscape,1382,1795,0.2875,c0e5863f316eee12,test
+vincent-van-gogh_thatched-houses-against-a-hill-1890,van_gogh,vincent-van-gogh,thatched houses against a hill,1890,Post_Impressionism,landscape,2798,1382,0.2323,a7f6be04240e67ca,train
+vincent-van-gogh_the-allotments-at-montmartre-1887,van_gogh,vincent-van-gogh,the allotments at montmartre,1887,Post_Impressionism,cityscape,2603,1382,0.1787,e4848e7833a76c2f,train
+vincent-van-gogh_the-alpilles-with-olive-trees-in-the-foreground-1889,van_gogh,vincent-van-gogh,the alpilles with olive trees in the foreground,1889,Post_Impressionism,landscape,1720,1382,0.42,9fd8d0a7c1b70361,train
+vincent-van-gogh_the-baby-marcelle-roulin-1888-1,van_gogh,vincent-van-gogh,the baby marcelle roulin,1888,Post_Impressionism,portrait,1382,2107,0.1871,a1c71af52c7c9172,train
+vincent-van-gogh_the-baby-marcelle-roulin-1888,van_gogh,vincent-van-gogh,the baby marcelle roulin,1888,Post_Impressionism,portrait,1382,2098,0.2369,c7431ff4246b906e,train
+vincent-van-gogh_the-banks-of-the-seine-1887,van_gogh,vincent-van-gogh,the banks of the seine,1887,Post_Impressionism,landscape,2017,1382,0.264,f3d35a888c343e65,train
+vincent-van-gogh_the-banks-of-the-seine-with-boats-1887,van_gogh,vincent-van-gogh,the banks of the seine with boats,1887,Post_Impressionism,landscape,1639,1382,0.1708,ef8e46419cfcc862,train
+vincent-van-gogh_the-bois-de-boulogne-with-people-walking-1886,van_gogh,vincent-van-gogh,the bois de boulogne with people walking,1886,Post_Impressionism,landscape,1728,1382,0.1408,c6c3ae391944e2f6,train
+vincent-van-gogh_the-boulevard-de-clichy-1887,van_gogh,vincent-van-gogh,the boulevard de clichy,1887,Post_Impressionism,cityscape,1887,1382,0.2251,dba56438555229cf,train
+vincent-van-gogh_the-church-at-auvers-1890,van_gogh,vincent-van-gogh,the church at auvers,1890,Post_Impressionism,cityscape,1382,1739,0.2729,9b1a1a6ac57c7e84,train
+vincent-van-gogh_the-courtyard-of-the-hospital-in-arles-1889,van_gogh,vincent-van-gogh,the courtyard of the hospital in arles,1889,Post_Impressionism,cityscape,1810,1382,0.2899,8fd81ce15877e990,train
+vincent-van-gogh_the-drinkers-after-daumier-1890,van_gogh,vincent-van-gogh,the drinkers after daumier,1890,Post_Impressionism,genre_painting,1688,1382,0.1963,a6b8c1033bbe546e,train
+vincent-van-gogh_the-entrance-hall-of-saint-paul-hospital-1889,van_gogh,vincent-van-gogh,the entrance hall of saint paul hospital,1889,Post_Impressionism,unknown_genre,1382,1840,0.1561,c3b4c03b87dc23da,train
+vincent-van-gogh_the-factory-at-asnieres-1887,van_gogh,vincent-van-gogh,the factory at asnieres,1887,Post_Impressionism,cityscape,1709,1382,0.1968,9aa0c0a72e529f7b,train
+vincent-van-gogh_the-fields-1890,van_gogh,vincent-van-gogh,the fields,1890,Post_Impressionism,landscape,1804,1382,0.1989,887e5bc1e26c2f26,train
+vincent-van-gogh_the-fourteenth-of-july-celebration-in-paris-1886,van_gogh,vincent-van-gogh,the fourteenth of july celebration in paris,1886,Post_Impressionism,cityscape,1382,1640,0.1801,bea16c32ac2bf852,train
+vincent-van-gogh_the-garden-of-doctor-gachet-at-auvers-sur-oise-1890(1),van_gogh,vincent-van-gogh,the garden of doctor gachet at auvers sur oise,1890,Post_Impressionism,landscape,1382,2062,0.1877,f1730d469b0c53ad,train
+vincent-van-gogh_the-garden-of-saint-paul-hospital-1889-2,van_gogh,vincent-van-gogh,the garden of saint paul hospital,1889,Post_Impressionism,cityscape,1382,1750,0.2556,d4f08dab28c27397,test
+vincent-van-gogh_the-garden-of-saint-paul-hospital-1889,van_gogh,vincent-van-gogh,the garden of saint paul hospital,1889,Post_Impressionism,cityscape,1745,1382,0.1734,91123ff563804ebe,test
+vincent-van-gogh_the-garden-of-st-paul-s-hospital-at-st-remy-1889,van_gogh,vincent-van-gogh,the garden of st paul s hospital at st remy,1889,Post_Impressionism,cityscape,1711,1382,0.2529,a5b1330ade6c0cfc,train
+vincent-van-gogh_the-garden-with-sunflower-1887,van_gogh,vincent-van-gogh,the garden with sunflower,1887,Post_Impressionism,landscape,1382,1858,0.2995,b2b3a1481a77955d,train
+vincent-van-gogh_the-gleize-bridge-over-the-vigneyret-canal-1888,van_gogh,vincent-van-gogh,the gleize bridge over the vigneyret canal,1888,Post_Impressionism,landscape,1511,1382,0.1568,8df386bb1b46116c,test
+vincent-van-gogh_the-good-samaritan-after-delacroix-1890,van_gogh,vincent-van-gogh,the good samaritan after delacroix,1890,Post_Impressionism,religious_painting,1382,1733,0.2961,e8b612b95f463d88,train
+vincent-van-gogh_the-green-vinyard-1888,van_gogh,vincent-van-gogh,the green vinyard,1888,Post_Impressionism,landscape,1741,1382,0.2668,f488e47e7d120db1,test
+vincent-van-gogh_the-green-wheatfield-behind-the-asylum-1889,van_gogh,vincent-van-gogh,the green wheatfield behind the asylum,1889,Post_Impressionism,landscape,1750,1382,0.2675,d2cb5a9a19173276,test
+vincent-van-gogh_the-gully-peiroulets-1889-1,van_gogh,vincent-van-gogh,the gully peiroulets,1889,Post_Impressionism,landscape,1774,1382,0.2799,97498153d3bcd88b,train
+vincent-van-gogh_the-house-of-pere-pilon-1890,van_gogh,vincent-van-gogh,the house of pere pilon,1890,Post_Impressionism,landscape,1899,1382,0.2114,ef33174ca75b080b,train
+vincent-van-gogh_the-iris-1889,van_gogh,vincent-van-gogh,the iris,1889,Post_Impressionism,landscape,1382,1763,0.2591,fe148572cba9d321,train
+vincent-van-gogh_the-kingfisher-1886,van_gogh,vincent-van-gogh,the kingfisher,1886,Post_Impressionism,unknown_genre,1919,1382,0.2849,e0a69d19f343cc6c,test
+vincent-van-gogh_the-little-arlesienne-1890,van_gogh,vincent-van-gogh,the little arlesienne,1890,Post_Impressionism,portrait,1382,1424,0.2097,bf7870c0c387cccc,train
+vincent-van-gogh_the-little-stream-1890,van_gogh,vincent-van-gogh,the little stream,1890,Post_Impressionism,landscape,1866,1382,0.1572,e11c4eb79145a6ba,train
+vincent-van-gogh_the-man-is-at-sea-after-demont-breton-1889,van_gogh,vincent-van-gogh,the man is at sea after demont breton,1889,Post_Impressionism,genre_painting,1382,1787,0.2264,fb860e3107d2de4c,train
+vincent-van-gogh_the-mill-of-blute-end-1886,van_gogh,vincent-van-gogh,the mill of blute end,1886,Post_Impressionism,cityscape,1382,1699,0.2165,b393cc4cb2b14cce,train
+vincent-van-gogh_the-moulin-de-la-galette-1886,van_gogh,vincent-van-gogh,the moulin de la galette,1886,Post_Impressionism,cityscape,1722,1382,0.1752,f3f38d2c4c5bd210,train
+vincent-van-gogh_the-old-mill-1888,van_gogh,vincent-van-gogh,the old mill,1888,Post_Impressionism,landscape,1382,1707,0.23,82e6ec9917c328f6,train
+vincent-van-gogh_the-outskirts-of-paris-1886,van_gogh,vincent-van-gogh,the outskirts of paris,1886,Post_Impressionism,genre_painting,1703,1382,0.1449,83f40c6996d72d1e,train
+vincent-van-gogh_the-plain-at-auvers-1890,van_gogh,vincent-van-gogh,the plain at auvers,1890,Post_Impressionism,landscape,1730,1382,0.393,c6e2f3476360e8ac,train
+vincent-van-gogh_the-ploughed-field-1888,van_gogh,vincent-van-gogh,the ploughed field,1888,Post_Impressionism,landscape,1720,1382,0.2277,f5ca6ab8553a2ad0,train
+vincent-van-gogh_the-pont-du-carrousel-and-the-louvre-1886,van_gogh,vincent-van-gogh,the pont du carrousel and the louvre,1886,Post_Impressionism,cityscape,1978,1382,0.1422,f18fa0234f38cc37,train
+vincent-van-gogh_the-railway-bridge-over-avenue-montmajour-1888,van_gogh,vincent-van-gogh,the railway bridge over avenue montmajour,1888,Post_Impressionism,cityscape,1761,1382,0.2453,ea6ac89c95829a7d,train
+vincent-van-gogh_the-ravine-of-the-peyroulets-1889,van_gogh,vincent-van-gogh,the ravine of the peyroulets,1889,Post_Impressionism,landscape,1708,1382,0.2638,958f4153d188f89f,train
+vincent-van-gogh_the-reaper-1889,van_gogh,vincent-van-gogh,the reaper,1889,Post_Impressionism,landscape,1721,1382,0.273,ead155da9a1a2276,train
+vincent-van-gogh_the-reaper-after-millet-1889,van_gogh,vincent-van-gogh,the reaper after millet,1889,Post_Impressionism,genre_painting,1382,2486,0.1548,ae0d1562e279175e,train
+vincent-van-gogh_the-rispal-restaurant-at-asnieres-1887,van_gogh,vincent-van-gogh,the rispal restaurant at asnieres,1887,Post_Impressionism,cityscape,1382,1704,0.1866,c0b37e49b102e33f,train
+vincent-van-gogh_the-roubine-du-roi-canal-with-washerwomen-1888,van_gogh,vincent-van-gogh,the roubine du roi canal with washerwomen,1888,Post_Impressionism,landscape,1382,1649,0.181,98a0ba89989ff0db,train
+vincent-van-gogh_the-schoolboy-camille-roulin-1888,van_gogh,vincent-van-gogh,the schoolboy camille roulin,1888,Post_Impressionism,portrait,1382,1642,0.1476,9c627116b2cd8fd8,train
+vincent-van-gogh_the-seine-bridge-at-asnieres-1887,van_gogh,vincent-van-gogh,the seine bridge at asnieres,1887,Post_Impressionism,cityscape,1853,1382,0.1449,f5821e35aa9475aa,test
+vincent-van-gogh_the-spinner-after-millet-1889,van_gogh,vincent-van-gogh,the spinner after millet,1889,Post_Impressionism,genre_painting,1382,2266,0.1864,abd6542fc94996e0,train
+vincent-van-gogh_the-starry-night-1889(1),van_gogh,vincent-van-gogh,the starry night,1889,Post_Impressionism,unknown_genre,2214,1382,0.1789,8fa92987a7285d55,train
+vincent-van-gogh_the-thresher-after-millet-1889,van_gogh,vincent-van-gogh,the thresher after millet,1889,Post_Impressionism,genre_painting,1382,2296,0.2308,e6e45adb4ccb013c,train
+vincent-van-gogh_the-trinquetaille-bridge-1888,van_gogh,vincent-van-gogh,the trinquetaille bridge,1888,Post_Impressionism,cityscape,1714,1382,0.2325,b136ae99b2e33650,train
+vincent-van-gogh_the-voyer-d-argenson-park-in-asnieres-1887,van_gogh,vincent-van-gogh,the voyer d argenson park in asnieres,1887,Post_Impressionism,landscape,2042,1382,0.3027,a7d3b8284754b378,train
+vincent-van-gogh_the-walk-falling-leaves-1889,van_gogh,vincent-van-gogh,the walk falling leaves,1889,Post_Impressionism,landscape,1382,1719,0.2134,e4f8e3fac2c8b0a4,train
+vincent-van-gogh_the-woodcutter-after-millet-1890,van_gogh,vincent-van-gogh,the woodcutter after millet,1890,Post_Impressionism,genre_painting,1382,2460,0.1651,91f344cee5764b09,train
+vincent-van-gogh_tree-roots-1890,van_gogh,vincent-van-gogh,tree roots,1890,Post_Impressionism,landscape,2790,1382,0.2225,863957bc1897e4d2,train
+vincent-van-gogh_tree-trunks-in-the-grass-1890,van_gogh,vincent-van-gogh,tree trunks in the grass,1890,Post_Impressionism,landscape,1704,1382,0.309,be595672563e3098,train
+vincent-van-gogh_trees-and-shrubs-1889-1,van_gogh,vincent-van-gogh,trees and shrubs,1889,Post_Impressionism,landscape,1818,1382,0.2249,bb75069bd1703951,train
+vincent-van-gogh_trees-and-undergrowth-1887-1,van_gogh,vincent-van-gogh,trees and undergrowth,1887,Post_Impressionism,landscape,1382,1703,0.2232,8bc55caa72be892c,train
+vincent-van-gogh_trees-in-a-field-on-a-sunny-day-1887,van_gogh,vincent-van-gogh,trees in a field on a sunny day,1887,Post_Impressionism,landscape,1690,1382,0.2337,d6cc6d3d0c897865,train
+vincent-van-gogh_trees-in-the-asylum-garden-1889,van_gogh,vincent-van-gogh,trees in the asylum garden,1889,Post_Impressionism,landscape,1382,1695,0.3039,ae2bc1e5942df84c,train
+vincent-van-gogh_trees-in-the-garden-of-the-hospital-saint-paul-1888,van_gogh,vincent-van-gogh,trees in the garden of the hospital saint paul,1888,Post_Impressionism,landscape,1382,1721,0.2694,d30aced521ed3471,train
+vincent-van-gogh_trunks-of-trees-with-ivy-1889,van_gogh,vincent-van-gogh,trunks of trees with ivy,1889,Post_Impressionism,landscape,1712,1382,0.2598,b390d1b99c4b8d55,train
+vincent-van-gogh_two-cut-sunflowers-1887,van_gogh,vincent-van-gogh,two cut sunflowers,1887,Post_Impressionism,still_life,1787,1382,0.2081,87273e8bf9cdc090,test
+vincent-van-gogh_two-cypresses-1889,van_gogh,vincent-van-gogh,two cypresses,1889,Post_Impressionism,landscape,1382,1774,0.2918,b6b3c95189415f59,train
+vincent-van-gogh_two-diggers-among-trees-1889,van_gogh,vincent-van-gogh,two diggers among trees,1889,Post_Impressionism,genre_painting,1382,1645,0.2873,bda515189d731c1e,train
+vincent-van-gogh_two-peasant-women-digging-in-field-with-snow-1890,van_gogh,vincent-van-gogh,two peasant women digging in field with snow,1890,Post_Impressionism,genre_painting,1817,1382,0.3732,a1d98c361b4c65bd,train
+vincent-van-gogh_two-poplars-on-a-hill-1889,van_gogh,vincent-van-gogh,two poplars on a hill,1889,Post_Impressionism,landscape,1382,1823,0.2345,906795310f1f54bd,train
+vincent-van-gogh_two-self-portraits-and-several-details-1886,van_gogh,vincent-van-gogh,two self portraits and several details,1886,Post_Impressionism,unknown_genre,1382,1820,0.1375,f81887c3b072da5b,train
+vincent-van-gogh_two-thistles-1888,van_gogh,vincent-van-gogh,two thistles,1888,Post_Impressionism,landscape,1382,1734,0.1535,b2e6d7e1f8155811,train
+vincent-van-gogh_undergrowth-1887-1,van_gogh,vincent-van-gogh,undergrowth,1887,Post_Impressionism,landscape,1956,1382,0.2364,ecec9f0a238749a9,test
+vincent-van-gogh_undergrowth-1887,van_gogh,vincent-van-gogh,undergrowth,1887,Post_Impressionism,landscape,1382,1654,0.1872,bebe87d1d57080c8,train
+vincent-van-gogh_undergrowth-with-ivy-1889,van_gogh,vincent-van-gogh,undergrowth with ivy,1889,Post_Impressionism,landscape,1799,1382,0.2411,967ea68c959cf0e0,train
+vincent-van-gogh_van-gogh-s-chair-1889,van_gogh,vincent-van-gogh,van gogh s chair,1889,Post_Impressionism,still_life,1382,1803,0.2644,d3da5af4217b42c8,train
+vincent-van-gogh_vase-of-hollyhocks-1886,van_gogh,vincent-van-gogh,vase of hollyhocks,1886,Post_Impressionism,unknown_genre,1382,2572,0.2205,af67b358a4388539,train
+vincent-van-gogh_vase-with-flieder-margerites-und-anemones-1887,van_gogh,vincent-van-gogh,vase with flieder margerites und anemones,1887,Post_Impressionism,unknown_genre,1382,1675,0.2867,e8e3a30d3e1ec8c9,train
+vincent-van-gogh_vase-with-gladioli-1886,van_gogh,vincent-van-gogh,vase with gladioli,1886,Post_Impressionism,unknown_genre,1382,1721,0.1891,81ca5a36721966fb,test
+vincent-van-gogh_vase-with-red-gladioli-1886-1,van_gogh,vincent-van-gogh,vase with red gladioli,1886,Post_Impressionism,unknown_genre,1382,2709,0.1204,9cce6323f4390d63,train
+vincent-van-gogh_vase-with-red-gladioli-1886,van_gogh,vincent-van-gogh,vase with red gladioli,1886,Post_Impressionism,unknown_genre,1382,1832,0.1146,98f83a1cf74d0b23,test
+vincent-van-gogh_vase-with-red-poppies-1886,van_gogh,vincent-van-gogh,vase with red poppies,1886,Post_Impressionism,unknown_genre,1382,1696,0.1751,dc66ab9c2619346b,train
+vincent-van-gogh_vase-with-zinnias-1886,van_gogh,vincent-van-gogh,vase with zinnias,1886,Post_Impressionism,unknown_genre,1382,1875,0.1418,94166a4bf1ed4ca5,train
+vincent-van-gogh_vegetable-gardens-in-montmartre-1887-1,van_gogh,vincent-van-gogh,vegetable gardens in montmartre,1887,Post_Impressionism,landscape,2541,1382,0.1715,b48d5b6dac1630e3,train
+vincent-van-gogh_vegetable-gardens-in-montmartre-1887-2,van_gogh,vincent-van-gogh,vegetable gardens in montmartre,1887,Post_Impressionism,landscape,1814,1382,0.2675,92ec9c114c39e7bc,train
+vincent-van-gogh_vegetable-gardens-in-montmartre-1887,van_gogh,vincent-van-gogh,vegetable gardens in montmartre,1887,Post_Impressionism,landscape,1706,1382,0.2521,b483b57f0a30e65a,train
+vincent-van-gogh_view-from-the-apartment-in-the-rue-lepic-1887,van_gogh,vincent-van-gogh,view from the apartment in the rue lepic,1887,Post_Impressionism,cityscape,1874,1382,0.1962,dbcbf0701c1eca70,test
+vincent-van-gogh_view-from-vincent-s-room-in-the-rue-lepic-1887,van_gogh,vincent-van-gogh,view from vincent s room in the rue lepic,1887,Post_Impressionism,cityscape,1382,1713,0.2057,9495d27c521705fb,test
+vincent-van-gogh_view-of-montmartre-1886,van_gogh,vincent-van-gogh,view of montmartre,1886,Post_Impressionism,cityscape,2304,1382,0.1976,d7d4a4631de4c307,train
+vincent-van-gogh_view-of-paris-from-near-montmartre-1886,van_gogh,vincent-van-gogh,view of paris from near montmartre,1886,Post_Impressionism,unknown_genre,1382,1672,0.1231,a19e612bbce13e61,test
+vincent-van-gogh_view-of-paris-from-vincent-s-room-in-the-rue-lepic-1887,van_gogh,vincent-van-gogh,view of paris from vincent s room in the rue lepic,1887,Post_Impressionism,cityscape,1382,1658,0.2667,dad27f600d1fc0f0,train
+vincent-van-gogh_view-of-saintes-maries-1888,van_gogh,vincent-van-gogh,view of saintes maries,1888,Post_Impressionism,cityscape,1382,1649,0.2114,e2e39454303bd3dc,train
+vincent-van-gogh_view-of-the-church-of-saint-paul-de-mausole-1889,van_gogh,vincent-van-gogh,view of the church of saint paul de mausole,1889,Post_Impressionism,cityscape,1842,1382,0.2548,acedc29718085afb,test
+vincent-van-gogh_village-street-and-steps-in-auvers-with-two-figures-1890,van_gogh,vincent-van-gogh,village street and steps in auvers with two figures,1890,Post_Impressionism,cityscape,1709,1382,0.1968,d171526e3163ed25,train
+vincent-van-gogh_vincent-s-bedroom-in-arles-1888,van_gogh,vincent-van-gogh,vincent s bedroom in arles,1888,Post_Impressionism,unknown_genre,1725,1382,0.3936,94bd39d92849c9e9,train
+vincent-van-gogh_vincent-s-bedroom-in-arles-1889-1,van_gogh,vincent-van-gogh,vincent s bedroom in arles,1889,Post_Impressionism,unknown_genre,1715,1382,0.191,84b8b1623ecd49bd,train
+vincent-van-gogh_vincent-s-house-in-arles-the-yellow-house-1888,van_gogh,vincent-van-gogh,vincent s house in arles the yellow house,1888,Post_Impressionism,cityscape,1721,1382,0.2004,cb7fa4a4c3593c84,train
+vincent-van-gogh_vineyards-with-a-view-of-auvers-1890,van_gogh,vincent-van-gogh,vineyards with a view of auvers,1890,Post_Impressionism,landscape,1758,1382,0.2447,b5fb1dae05848785,train
+vincent-van-gogh_ward-in-the-hospital-at-arles-1889,van_gogh,vincent-van-gogh,ward in the hospital at arles,1889,Post_Impressionism,genre_painting,1744,1382,0.2249,fdd43c498ace9252,train
+vincent-van-gogh_wheat-field-1888-1,van_gogh,vincent-van-gogh,wheat field,1888,Post_Impressionism,landscape,1681,1382,0.1436,ee609d99856b2752,train
+vincent-van-gogh_wheat-field-behind-saint-paul-hospital-with-a-reaper-1889-1,van_gogh,vincent-van-gogh,wheat field behind saint paul hospital with a reaper,1889,Post_Impressionism,landscape,1902,1382,0.2811,c0c2c4242d6def7e,train
+vincent-van-gogh_wheat-field-in-rain-1889,van_gogh,vincent-van-gogh,wheat field in rain,1889,Post_Impressionism,landscape,1801,1382,0.2958,d5c3e0c6ccc61e8d,train
+vincent-van-gogh_wheat-field-with-a-lark-1887(1),van_gogh,vincent-van-gogh,wheat field with a lark,1887,Post_Impressionism,landscape,1673,1382,0.183,9be9681a39b39471,train
+vincent-van-gogh_wheat-fields-at-auvers-under-clouded-sky-1890,van_gogh,vincent-van-gogh,wheat fields at auvers under clouded sky,1890,Post_Impressionism,landscape,1769,1382,0.1803,91e04ff1c34e2997,train
+vincent-van-gogh_wheat-fields-with-auvers-in-the-background-1890,van_gogh,vincent-van-gogh,wheat fields with auvers in the background,1890,Post_Impressionism,landscape,1645,1382,0.1952,84af9c9297c0b3b5,train
+vincent-van-gogh_wheat-fields-with-stacks-1888,van_gogh,vincent-van-gogh,wheat fields with stacks,1888,Post_Impressionism,landscape,1707,1382,0.1619,d7f4e8089f932362,test
+vincent-van-gogh_wheatfield-with-cypress-tree-1889,van_gogh,vincent-van-gogh,wheatfield with cypress tree,1889,Post_Impressionism,landscape,1753,1382,0.2307,dad2a56d4a903774,test
+vincent-van-gogh_wheatfield-with-mountains-in-the-background-1889,van_gogh,vincent-van-gogh,wheatfield with mountains in the background,1889,Post_Impressionism,landscape,1726,1382,0.2342,d0c0ded40635adaf,train
+vincent-van-gogh_wheatfield-with-sheaves-1888,van_gogh,vincent-van-gogh,wheatfield with sheaves,1888,Post_Impressionism,landscape,1639,1382,0.2134,9ebaf3def8e10008,train
+vincent-van-gogh_wheatfields-1890,van_gogh,vincent-van-gogh,wheatfields,1890,Post_Impressionism,landscape,2828,1382,0.2283,d2c64e3887a5f0e9,test
+vincent-van-gogh_wild-roses-1890,van_gogh,vincent-van-gogh,wild roses,1890,Post_Impressionism,unknown_genre,1951,1382,0.1887,c5ccb52978c24a9f,test
+vincent-van-gogh_windmill-on-montmartre-1886,van_gogh,vincent-van-gogh,windmill on montmartre,1886,Post_Impressionism,cityscape,1382,1672,0.1873,cff930071e64a639,train
+vincent-van-gogh_woman-sitting-by-a-cradle-1887,van_gogh,vincent-van-gogh,woman sitting by a cradle,1887,Post_Impressionism,portrait,1382,1796,0.1916,bdb9493572c8a0ce,train
+vincent-van-gogh_young-man-with-a-hat-1888,van_gogh,vincent-van-gogh,young man with a hat,1888,Post_Impressionism,portrait,1382,1791,0.1359,fda452c28fc80f9c,train
+vincent-van-gogh_zouave-1888(1),van_gogh,vincent-van-gogh,zouave,1888,Post_Impressionism,portrait,1382,1629,0.1342,8cae71639bf01ae8,train
+vincent-van-gogh_zouave-1888-1(1),van_gogh,vincent-van-gogh,zouave,1888,Post_Impressionism,portrait,1382,1727,0.1266,e5e5869e9879094b,train
