@@ -39,3 +39,32 @@ REVIEW_INLIERS = 12            # a pair with this many inliers is checked by eye
 # composition: a re-scan, a crop, or a separately painted near-identical
 # version. Every flagged pair is checked by eye before anything is removed.
 DUPLICATE_INLIERS = 13
+
+# Example paintings shown in every report figure, one per class, all from the
+# train split.
+EXAMPLE_IMAGES = {
+    "van_gogh": "vincent-van-gogh_wheatfield-with-mountains-in-the-background-1889",
+    "monet": "claude-monet_poppy-field-argenteuil",
+    "rembrandt": "rembrandt_the-jewish-bride-1666",
+}
+
+# Painter names used as labels in figures.
+PAINTER_NAMES = {
+    "van_gogh": "Van Gogh",
+    "monet": "Monet",
+    "rembrandt": "Rembrandt",
+}
+
+# Preprocessing (brushprint/preprocessing.py).
+BORDER_FRACTION = 0.06    # part of the width and height removed on every side
+TARGET_SHORT_SIDE = 1024  # pixels; shorter side after resizing
+N_PATCHES = 12            # patches per painting for brushstroke analysis
+PATCH_SIZE = 256          # pixels; side of a square patch
+# A candidate patch is rejected when its mean gradient magnitude is below
+# MIN_PATCH_GRADIENT. The gradient is computed with cv2.Sobel (ksize 3, x and
+# y combined with cv2.magnitude) on the resized gray image. The value was
+# chosen on the train split only.
+MIN_PATCH_GRADIENT = 10
+# At most this many candidates are drawn per painting. If fewer than N_PATCHES
+# pass, the most textured rejected candidates fill the remaining places.
+MAX_PATCH_DRAWS = 200

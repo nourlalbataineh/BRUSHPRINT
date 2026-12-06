@@ -36,3 +36,14 @@ def test_class_names():
 
 def test_seed():
     assert config.SEED == 42
+
+
+def test_example_images_and_painter_names_cover_every_class():
+    assert list(config.EXAMPLE_IMAGES) == config.CLASS_NAMES
+    assert list(config.PAINTER_NAMES) == config.CLASS_NAMES
+
+
+def test_patches_fit_in_the_resized_image():
+    assert config.PATCH_SIZE <= config.TARGET_SHORT_SIDE
+    assert 0 < config.BORDER_FRACTION < 0.5
+    assert config.MAX_PATCH_DRAWS >= config.N_PATCHES
