@@ -10,6 +10,7 @@ from brushprint import preprocessing
 from brushprint.config import (
     BORDER_FRACTION,
     MAX_PATCH_DRAWS,
+    MAX_PATCH_OVERLAP,
     MIN_PATCH_GRADIENT,
     N_PATCHES,
     PATCH_SIZE,
@@ -192,6 +193,39 @@ def test_patch_positions_differ_for_a_different_id():
     first = preprocessing.patch_positions(gray, "painting-a")
     second = preprocessing.patch_positions(gray, "painting-b")
     assert first != second
+
+
+@pytest.mark.parametrize("position_b, expected", [
+    ((0, 0), 1.0),        # same position
+    ((0, 300), 0.0),      # side by side, not touching
+    ((300, 300), 0.0),    # diagonal, not touching
+    ((0, 256), 0.0),      # edges touching: no shared area
+    ((0, 128), 0.5),      # shifted by half a patch
+    ((128, 0), 0.5),
+    ((128, 128), 0.25),   # half along both axes
+    ((-128, -128), 0.25), # order of the two patches does not matter
+])
+def test_overlap_fraction(position_b, expected):
+    assert preprocessing.overlap_fraction((0, 0), position_b, 256) == pytest.approx(expected)
+
+
+def test_overlap_fraction_is_symmetric():
+    first = preprocessing.overlap_fraction((10, 40), (100, 7), 256)
+    second = preprocessing.overlap_fraction((100, 7), (10, 40), 256)
+    assert first == second
+
+
+@pytest.mark.parametrize("height, width", [(1024, 1024), (1024, 1500), (1024, 2500)])
+def test_patches_on_a_textured_image_overlap_by_at_most_half(height, width):
+    # 1024 x 1024 is the smallest preprocessed image, where spreading is hardest.
+    gray = noise_image(height, width)
+    for image_id in ["a", "b", "c", "d", "e", "f"]:
+        positions = preprocessing.patch_positions(gray, image_id)
+        assert len(positions) == N_PATCHES
+        for first in range(len(positions)):
+            for second in range(first + 1, len(positions)):
+                overlap = preprocessing.overlap_fraction(positions[first], positions[second], PATCH_SIZE)
+                assert overlap <= MAX_PATCH_OVERLAP, (image_id, positions[first], positions[second])
 
 
 def test_patch_positions_reject_patch_larger_than_image():
