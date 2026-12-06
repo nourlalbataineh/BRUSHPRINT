@@ -72,6 +72,22 @@ MAX_PATCH_DRAWS = 200
 # area with any patch already accepted, so the patches spread over the painting.
 MAX_PATCH_OVERLAP = 0.5
 
+# Filtering and histograms (brushprint/filtering.py).
+# Square kernel sizes are in pixels and must be odd, so the kernel has a centre.
+AVERAGE_KERNEL = 5   # mean of a 5x5 neighbourhood
+GAUSSIAN_KERNEL = 5  # 5x5 covers about +-2 sigma, where nearly all the weight is
+GAUSSIAN_SIGMA = 1.0
+MEDIAN_KERNEL = 5
+# Unsharp mask: the image plus SHARPEN_AMOUNT times its difference from a
+# Gaussian blur (GAUSSIAN_KERNEL, SHARPEN_SIGMA).
+SHARPEN_SIGMA = 1.0
+SHARPEN_AMOUNT = 1.0
+# CLAHE equalizes each of 8 x 8 tiles separately; histogram bins above
+# CLAHE_CLIP_LIMIT times the average bin are clipped, which limits contrast gain.
+CLAHE_CLIP_LIMIT = 2.0
+CLAHE_TILES = 8
+HISTOGRAM_BINS = 256  # one bin per gray level
+
 # Report figures (scripts/make_figures.py and the dataset sample grid).
 # Figures are drawn at the size they have in the report, so 1 pt in the file
 # is 1 pt on paper: 6.3 in is the 16 cm text width of A4 with 2.5 cm margins.

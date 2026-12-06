@@ -1,0 +1,4 @@
+class,n_images,mean_gray,std_gray,mean_saturation,std_saturation
+van_gogh,263,121.54,27.3,117.05,31.63
+monet,263,129.0,29.9,77.59,30.7
+rembrandt,263,76.3,28.09,94.15,39.72
