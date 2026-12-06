@@ -54,3 +54,22 @@ def test_every_figure_is_report_width(name, tmp_path, monkeypatch):
     with Image.open(pngs[0]) as image:
         assert abs(image.width - EXPECTED_WIDTH) <= 2
         assert round(image.info["dpi"][0]) == FIGURE_DPI
+
+
+def test_hog_overlay_draws_coloured_lines_over_the_faded_patch():
+    import numpy as np
+
+    flat = np.full((256, 256), 128, np.uint8)
+    overlay = make_figures.hog_overlay(flat)
+    assert overlay.shape == (256, 256, 3)
+    # No gradients: only the faded patch, grey and lighter than the patch.
+    assert np.allclose(overlay, overlay[0, 0, 0])
+    assert overlay[0, 0, 0] > 128 / 255
+
+    # Vertical stripes: lines in the line colour appear, values stay in 0-1.
+    stripes = np.tile(((np.arange(256) // 8) % 2 * 200 + 20).astype(np.uint8), (256, 1))
+    overlay = make_figures.hog_overlay(stripes)
+    assert 0 <= overlay.min() and overlay.max() <= 1
+    line_colour = np.array(make_figures.HOG_LINE_COLOUR)
+    is_line = np.all(np.isclose(overlay, line_colour, atol=1e-6), axis=2)
+    assert is_line.any()
