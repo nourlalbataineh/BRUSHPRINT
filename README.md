@@ -53,6 +53,12 @@ python scripts/find_duplicates.py          # images in the dataset
 python scripts/find_duplicates.py --pool   # also the cleaned images not selected for the dataset
 ```
 
+To compute the grayscale histogram, mean brightness and mean saturation of each class on the train split (written to `results/`), run:
+
+```bash
+python scripts/class_statistics.py
+```
+
 To draw the report figures into `figures/` (all of them, or one by name), run:
 
 ```bash
@@ -74,6 +80,7 @@ brushprint/   pipeline code
 scripts/      command-line entry points
 tests/        test suite
 figures/      report figures
+results/      result tables
 config/       dataset configuration
 output/       dataset metadata (images are not tracked)
 ```

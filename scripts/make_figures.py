@@ -19,6 +19,8 @@ import matplotlib
 matplotlib.use("Agg")
 
 import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
 from matplotlib.patches import Rectangle
 
 # The script is started as a file, so Python only searches scripts/ for
@@ -27,6 +29,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from brushprint.config import (  # noqa: E402
     BORDER_FRACTION,
+    CLASS_NAMES,
     DATASET_DIR,
     EXAMPLE_IMAGES,
     FIGURE_DPI,
@@ -36,8 +39,23 @@ from brushprint.config import (  # noqa: E402
     FIGURES_DIR,
     PAINTER_NAMES,
     PATCH_SIZE,
+    RESULTS_DIR,
 )
-from brushprint.preprocessing import load_rgb, preprocess  # noqa: E402
+from brushprint.filtering import (  # noqa: E402
+    average_filter,
+    equalize_clahe,
+    equalize_global,
+    gaussian_filter,
+    gray_histogram,
+    median_filter,
+    sharpen,
+)
+from brushprint.preprocessing import (  # noqa: E402
+    extract_patches,
+    gradient_magnitude,
+    load_rgb,
+    preprocess,
+)
 
 # Every figure is drawn at its size in the report, in the report's font, so
 # the text prints at exactly the size set here.
@@ -49,6 +67,17 @@ ROW_LABEL_WIDTH = 0.16  # left strip for the painter names
 TITLE_HEIGHT = 0.30     # top strip for column titles of up to two lines
 GAP = 0.03              # between pictures
 MARGIN = 0.02           # right and bottom edges
+# Histogram panels need room for their axis and tick labels.
+HISTOGRAM_GAP = 0.10     # between panels
+HISTOGRAM_RIGHT = 0.08   # right edge, for the last "255"
+HISTOGRAM_BOTTOM = 0.14  # bottom strip for the gray-level tick labels
+
+# One colour and one line style per painter in line charts. The colours are
+# told apart with every common colour-vision deficiency; the line styles keep
+# the classes apart in a black-and-white print.
+CLASS_COLOURS = {"van_gogh": "#257de0", "monet": "#f47230", "rembrandt": "#00b894"}
+CLASS_LINE_STYLES = {"van_gogh": "-", "monet": "--", "rembrandt": ":"}
+CLASS_HISTOGRAMS_CSV = RESULTS_DIR / "class_gray_histograms.csv"
 
 
 def example_path(class_name):
@@ -56,16 +85,18 @@ def example_path(class_name):
     return DATASET_DIR / class_name / f"{EXAMPLE_IMAGES[class_name]}.jpg"
 
 
-def picture_grid(n_columns, row_aspects):
+def picture_grid(n_columns, row_aspects, column_gap=GAP, right=MARGIN, bottom=MARGIN):
     """Create a figure FIGURE_WIDTH wide with a grid of equal-width picture panels.
 
     row_aspects gives height / width of the pictures in each row, so each row
-    is exactly as tall as its pictures and no space is wasted.
+    is exactly as tall as its pictures and no space is wasted. column_gap,
+    right and bottom are in inches; they are larger when panels have tick
+    labels (histograms).
     Returns the figure and a 2-D array of axes.
     """
-    panel_width = (FIGURE_WIDTH - ROW_LABEL_WIDTH - MARGIN - GAP * (n_columns - 1)) / n_columns
+    panel_width = (FIGURE_WIDTH - ROW_LABEL_WIDTH - right - column_gap * (n_columns - 1)) / n_columns
     row_heights = [panel_width * aspect for aspect in row_aspects]
-    height = TITLE_HEIGHT + sum(row_heights) + GAP * (len(row_heights) - 1) + MARGIN
+    height = TITLE_HEIGHT + sum(row_heights) + GAP * (len(row_heights) - 1) + bottom
 
     figure, axes = plt.subplots(
         len(row_heights), n_columns,
@@ -77,10 +108,10 @@ def picture_grid(n_columns, row_aspects):
     # fractions of the average panel width and height.
     figure.subplots_adjust(
         left=ROW_LABEL_WIDTH / FIGURE_WIDTH,
-        right=1 - MARGIN / FIGURE_WIDTH,
+        right=1 - right / FIGURE_WIDTH,
         top=1 - TITLE_HEIGHT / height,
-        bottom=MARGIN / height,
-        wspace=GAP / panel_width,
+        bottom=bottom / height,
+        wspace=column_gap / panel_width,
         hspace=GAP / (sum(row_heights) / len(row_heights)),
     )
     # Ticks are pixel numbers, which say nothing in a picture; the frame goes
@@ -171,9 +202,154 @@ def fig_3_1():
     save_figure(figure, "fig_3_1_preprocessing.png")
 
 
+def most_textured_patch(result):
+    """Return the (row, column) of the patch with the highest mean gradient.
+
+    This picks the patch with the most visible brushstrokes by a fixed rule,
+    not by hand.
+    """
+    gradient = gradient_magnitude(result["gray"])
+    best_position = None
+    best_texture = -1.0
+    for row, column in result["patch_positions"]:
+        texture = float(gradient[row:row + PATCH_SIZE, column:column + PATCH_SIZE].mean())
+        if texture > best_texture:
+            best_position = (row, column)
+            best_texture = texture
+    return best_position
+
+
+def fig_3_2_filters():
+    """Filters compared on the most textured patch of each example painting."""
+    columns = {
+        "Original": None,
+        "Average\n5 × 5": average_filter,
+        "Gaussian\n5 × 5, σ = 1": gaussian_filter,
+        "Median\n5 × 5": median_filter,
+        "Sharpened\n(unsharp mask)": sharpen,
+    }
+    figure, axes = picture_grid(len(columns), [1.0] * len(EXAMPLE_IMAGES))
+
+    for row, (class_name, image_id) in enumerate(EXAMPLE_IMAGES.items()):
+        result = preprocess(example_path(class_name), image_id)
+        position = most_textured_patch(result)
+        for column, (title, filter_function) in enumerate(columns.items()):
+            image = result["rgb"]
+            # The whole image is filtered and the patch cut afterwards, so
+            # the patch edges are filtered with their real neighbours.
+            if filter_function is not None:
+                image = filter_function(image)
+            patch = extract_patches(image, [position])[0]
+            axes[row, column].imshow(patch)
+            if row == 0:
+                axes[row, column].set_title(title, pad=2)
+        axes[row, 0].set_ylabel(PAINTER_NAMES[class_name], labelpad=2)
+
+    save_figure(figure, "fig_3_2_filters.png")
+
+
+def draw_histogram(axis, gray):
+    """Draw the normalised gray-level histogram and, scaled to fit, its cumulative sum."""
+    histogram = gray_histogram(gray)
+    axis.stairs(histogram, np.arange(len(histogram) + 1), fill=True, color="0.35")
+    # The cumulative histogram shows what equalization does: it becomes a
+    # straight line when every gray level is used equally often.
+    top = histogram.max() * 1.05
+    axis.plot(np.cumsum(histogram) * top, color="tab:red", linewidth=0.6, linestyle="--")
+    axis.set_xlim(0, 256)
+    axis.set_ylim(0, top)
+    axis.set_xticks([0, 128, 255])
+    axis.set_yticks([])
+    axis.tick_params(length=2, pad=1)
+    # A histogram needs its axis line; the other frame lines add nothing.
+    axis.spines["bottom"].set_visible(True)
+    axis.spines["left"].set_visible(True)
+
+
+def fig_3_2_histograms():
+    """Grayscale image and histogram before equalization, after global equalization and after CLAHE."""
+    columns = [
+        ("Grayscale", None),
+        ("Histogram", None),
+        ("Global\nequalization", equalize_global),
+        ("Histogram", None),
+        ("CLAHE", equalize_clahe),
+        ("Histogram", None),
+    ]
+    grays = {}
+    for class_name, image_id in EXAMPLE_IMAGES.items():
+        grays[class_name] = preprocess(example_path(class_name), image_id)["gray"]
+
+    row_aspects = []
+    for gray in grays.values():
+        height, width = gray.shape
+        row_aspects.append(height / width)
+    figure, axes = picture_grid(
+        len(columns), row_aspects,
+        column_gap=HISTOGRAM_GAP, right=HISTOGRAM_RIGHT, bottom=HISTOGRAM_BOTTOM,
+    )
+
+    for row, class_name in enumerate(EXAMPLE_IMAGES):
+        gray = grays[class_name]
+        # Columns come in pairs: the image, then its histogram.
+        for column in range(0, len(columns), 2):
+            equalizer = columns[column][1]
+            image = gray if equalizer is None else equalizer(gray)
+            show_gray(axes[row, column], image)
+            draw_histogram(axes[row, column + 1], image)
+            # Tick labels only under the bottom row, where they do not
+            # overlap the next row of pictures.
+            if row < len(EXAMPLE_IMAGES) - 1:
+                axes[row, column + 1].set_xticklabels([])
+        axes[row, 0].set_ylabel(PAINTER_NAMES[class_name], labelpad=2)
+
+    for column, (title, _) in enumerate(columns):
+        axes[0, column].set_title(title, pad=2)
+
+    save_figure(figure, "fig_3_2_histograms.png")
+
+
+def fig_3_2_class_histograms():
+    """Mean grayscale histogram of each class over the train split, as three lines."""
+    # Written by scripts/class_statistics.py, which reads train images only.
+    if not CLASS_HISTOGRAMS_CSV.exists():
+        raise FileNotFoundError(f"{CLASS_HISTOGRAMS_CSV} not found: run scripts/class_statistics.py first")
+    histograms = pd.read_csv(CLASS_HISTOGRAMS_CSV)
+
+    figure, axis = plt.subplots(figsize=(FIGURE_WIDTH, 2.2))
+    highest = 0.0
+    for class_name in CLASS_NAMES:
+        share = histograms[class_name] * 100  # percent of pixels
+        highest = max(highest, share.max())
+        axis.plot(
+            histograms["gray_level"], share,
+            color=CLASS_COLOURS[class_name], linestyle=CLASS_LINE_STYLES[class_name],
+            linewidth=1.0, label=PAINTER_NAMES[class_name],
+        )
+
+    axis.set_xlim(0, 255)
+    axis.set_ylim(0, highest * 1.05)
+    axis.set_xticks([0, 32, 64, 96, 128, 160, 192, 224, 255])
+    axis.set_xlabel("Gray level")
+    axis.set_ylabel("Pixels (%)")
+    axis.legend(frameon=False, loc="upper right")
+    # A light horizontal grid helps read values; the top and right frame
+    # lines carry no information.
+    axis.grid(axis="y", color="0.88", linewidth=0.5)
+    axis.set_axisbelow(True)
+    axis.spines["top"].set_visible(False)
+    axis.spines["right"].set_visible(False)
+    figure.subplots_adjust(left=0.07, right=0.975, top=0.97, bottom=0.17)
+
+    save_figure(figure, "fig_3_2_class_histograms.png")
+
+
 # Figure name on the command line -> function that draws it.
 FIGURES = {
     "fig_3_1": fig_3_1,
+    "fig_3_2_filters": fig_3_2_filters,
+    "fig_3_2_histograms": fig_3_2_histograms,
+    "fig_3_2_class_histograms": fig_3_2_class_histograms,
 }
 
 
