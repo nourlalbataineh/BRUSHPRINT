@@ -97,3 +97,34 @@ FIGURE_FONT_SIZE = 8     # points, for titles and labels; never below 7
 # Matplotlib uses the first font in this list that is installed, so the text
 # matches a Times New Roman report and still renders on a machine without it.
 FIGURE_FONTS = ["Times New Roman", "Times", "serif"]
+
+# Segmentation of brushstrokes (brushprint/segmentation.py).
+# Canny thresholds follow the median gray level of each patch, so one rule
+# works on dark (Rembrandt) and light (Monet) paintings alike.
+CANNY_LOW_FACTOR = 0.66   # low threshold = 0.66 x median
+CANNY_HIGH_FACTOR = 1.33  # high threshold = 1.33 x median
+# In a near-black patch CLAHE stretches canvas texture and noise while the
+# median stays low, so the median rule alone gives thresholds low enough to
+# turn that noise into edges. The high threshold is therefore at least
+# MIN_CANNY_HIGH and the low one at least half of it (keeping the 1:2 ratio).
+# The value was chosen on train patches: it changes the thresholds of about
+# 2% of Van Gogh and Monet patches, where it removes only dark-area noise.
+MIN_CANNY_HIGH = 80
+# A 3x3 closing (dilation, then erosion) joins edge pieces of the same stroke
+# that are one or two pixels apart.
+CLOSING_KERNEL = 3
+CLOSING_ITERATIONS = 1
+# cv2.fitEllipse needs at least 5 contour points.
+MIN_ELLIPSE_POINTS = 5
+# A stroke is a region enclosed by the closed edges. Regions with an area
+# outside these limits (in pixels, on a PATCH_SIZE patch) are not single
+# strokes: smaller ones are the tiny gaps left between edges, larger ones are
+# several strokes or a flat area merged into one region. The values were
+# chosen on the train split only.
+MIN_STROKE_AREA = 30
+MAX_STROKE_AREA = 2000
+# Adaptive Gaussian thresholding, shown in the report only as the alternative
+# that was considered: each pixel is compared with the Gaussian-weighted mean
+# of its 31 x 31 neighbourhood minus 5.
+ADAPTIVE_BLOCK = 31
+ADAPTIVE_C = 5
