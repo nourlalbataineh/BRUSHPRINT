@@ -22,9 +22,9 @@ Course project for *Computer Vision (606384)*, University of Petra, Fall 2026/20
 
 | Class | Images | Train | Test |
 |---|---|---|---|
-| Vincent van Gogh | 342 | 274 | 68 |
-| Claude Monet | 342 | 274 | 68 |
-| Rembrandt | 342 | 274 | 68 |
+| Vincent van Gogh | 329 | 263 | 66 |
+| Claude Monet | 329 | 263 | 66 |
+| Rembrandt | 329 | 263 | 66 |
 
 - **Source:** the [WikiArt dataset](https://huggingface.co/datasets/huggan/wikiart), downloaded from the [Internet Archive](https://archive.org/download/wikiart-dataset/wikiart.tar.gz) on 2 November 2026.
 - **Terms:** images from [WikiArt.org](https://www.wikiart.org) are for non-commercial research only. **No images are included in this repository.**
@@ -44,6 +44,13 @@ To rebuild the dataset, place the WikiArt archive in `Data/wikiart/` and run:
 
 ```bash
 python scripts/prepare_dataset.py
+```
+
+To check that no painting appears twice (as a re-scan, a crop or a near-identical version), run:
+
+```bash
+python scripts/find_duplicates.py          # images in the dataset
+python scripts/find_duplicates.py --pool   # also the cleaned images not selected for the dataset
 ```
 
 ## Tests
