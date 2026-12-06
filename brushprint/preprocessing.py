@@ -1,0 +1,163 @@
+"""Image preprocessing: one consistent input for every later stage.
+
+Each painting is loaded as RGB, its border is cropped, and it is resized so its
+shorter side is TARGET_SHORT_SIDE pixels. It is then converted to HSV (for
+colour features) and grayscale (for texture, edges and segmentation), and
+N_PATCHES square patches are placed on it for brushstroke analysis.
+
+Images are numpy arrays in RGB order (not OpenCV's BGR), uint8, 0-255.
+Patch positions are (row, column) of the top-left corner.
+"""
+
+import zlib
+
+import cv2
+import numpy as np
+from PIL import Image
+
+from brushprint.config import (
+    BORDER_FRACTION,
+    MAX_PATCH_DRAWS,
+    MIN_PATCH_GRADIENT,
+    N_PATCHES,
+    PATCH_SIZE,
+    SEED,
+    TARGET_SHORT_SIDE,
+)
+
+
+def load_rgb(path):
+    """Read an image file and return it as an RGB uint8 array (height x width x 3)."""
+    # Pillow reports the colour mode of the file (L, RGBA, CMYK, P, ...), and
+    # convert("RGB") turns every one of them into three 8-bit channels.
+    with Image.open(path) as image:
+        rgb = image.convert("RGB")
+        return np.array(rgb, dtype=np.uint8)
+
+
+def crop_border(image, fraction):
+    """Remove the given fraction of the height and width on every side."""
+    if not 0 <= fraction < 0.5:
+        raise ValueError(f"border fraction must be in [0, 0.5), got {fraction}")
+
+    height, width = image.shape[:2]
+    # Whole pixels only, rounded down.
+    rows = int(height * fraction)
+    columns = int(width * fraction)
+    return image[rows:height - rows, columns:width - columns]
+
+
+def resize_short_side(image, size):
+    """Resize so the shorter side is exactly size pixels, keeping the aspect ratio."""
+    height, width = image.shape[:2]
+    short_side = min(height, width)
+    # Enlarging would invent detail that is not in the painting, and texture
+    # measured on an enlarged image would not be comparable with the others.
+    if short_side < size:
+        raise ValueError(
+            f"image is too small: shorter side {short_side} px after cropping, "
+            f"at least {size} px needed"
+        )
+
+    scale = size / short_side
+    if height <= width:
+        new_height = size
+        new_width = round(width * scale)
+    else:
+        new_width = size
+        new_height = round(height * scale)
+
+    # INTER_AREA averages the pixels it merges, so shrinking does not alias
+    # fine brushwork into false patterns.
+    return cv2.resize(image, (new_width, new_height), interpolation=cv2.INTER_AREA)
+
+
+def to_hsv(image):
+    """Convert RGB to HSV. OpenCV ranges: H 0-179, S 0-255, V 0-255."""
+    return cv2.cvtColor(image, cv2.COLOR_RGB2HSV)
+
+
+def to_gray(image):
+    """Convert RGB to a single-channel grayscale image."""
+    return cv2.cvtColor(image, cv2.COLOR_RGB2GRAY)
+
+
+def gradient_magnitude(gray):
+    """Return the Sobel gradient magnitude of a grayscale image (float32)."""
+    # float32 keeps negative derivatives, which uint8 would cut off at 0.
+    gradient_x = cv2.Sobel(gray, cv2.CV_32F, 1, 0, ksize=3)
+    gradient_y = cv2.Sobel(gray, cv2.CV_32F, 0, 1, ksize=3)
+    return cv2.magnitude(gradient_x, gradient_y)
+
+
+def patch_positions(gray, image_id, n=N_PATCHES, size=PATCH_SIZE):
+    """Choose n square patches of the given size on a textured part of the image.
+
+    Positions are drawn at random, but the generator is seeded from the image
+    id, so the same painting always gets the same patches. A candidate whose
+    mean gradient is below MIN_PATCH_GRADIENT shows no brushwork and is
+    skipped. Returns a list of n (row, column) top-left corners.
+    """
+    height, width = gray.shape
+    if height < size or width < size:
+        raise ValueError(f"image {width}x{height} is smaller than a {size} px patch")
+
+    # crc32 turns the id into the same number in every run (Python's hash()
+    # changes between runs); XOR with SEED ties it to the project seed.
+    seed = zlib.crc32(image_id.encode("utf-8")) ^ SEED
+    generator = np.random.default_rng(seed)
+    gradient = gradient_magnitude(gray)
+
+    accepted = []
+    rejected = []
+    for _ in range(MAX_PATCH_DRAWS):
+        if len(accepted) == n:
+            break
+        # integers() excludes the upper bound, so + 1 allows a patch that
+        # touches the bottom or right edge.
+        row = int(generator.integers(0, height - size + 1))
+        column = int(generator.integers(0, width - size + 1))
+        texture = float(gradient[row:row + size, column:column + size].mean())
+        if texture >= MIN_PATCH_GRADIENT:
+            accepted.append((row, column))
+        else:
+            rejected.append((texture, row, column))
+
+    # A painting with almost no texture (or none, like a flat test image)
+    # still gets n patches: the least flat of the rejected candidates.
+    if len(accepted) < n:
+        rejected.sort(reverse=True)
+        for _, row, column in rejected[:n - len(accepted)]:
+            accepted.append((row, column))
+
+    return accepted
+
+
+def extract_patches(image, positions, size=PATCH_SIZE):
+    """Cut the square patches at the given (row, column) positions."""
+    patches = []
+    for row, column in positions:
+        patches.append(image[row:row + size, column:column + size])
+    return patches
+
+
+def preprocess(path, image_id):
+    """Run every preprocessing step on one painting.
+
+    Returns a dictionary with the cropped and resized image as "rgb", "hsv"
+    and "gray", and the "patch_positions" on it.
+    """
+    rgb = load_rgb(path)
+    rgb = crop_border(rgb, BORDER_FRACTION)
+    rgb = resize_short_side(rgb, TARGET_SHORT_SIDE)
+    hsv = to_hsv(rgb)
+    gray = to_gray(rgb)
+    positions = patch_positions(gray, image_id)
+
+    # Every later stage relies on these shapes, so a wrong one stops here.
+    if min(rgb.shape[:2]) != TARGET_SHORT_SIDE or rgb.shape[2] != 3:
+        raise ValueError(f"unexpected preprocessed shape {rgb.shape} for {image_id}")
+    if len(positions) != N_PATCHES:
+        raise ValueError(f"expected {N_PATCHES} patches for {image_id}, got {len(positions)}")
+
+    return {"rgb": rgb, "hsv": hsv, "gray": gray, "patch_positions": positions}
