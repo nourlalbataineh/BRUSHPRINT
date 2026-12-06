@@ -65,6 +65,12 @@ To segment the brushstrokes in every train patch and summarise their number, len
 python scripts/stroke_statistics.py
 ```
 
+To build the feature dataset (one row per painting: colour, texture, edge and stroke features, the label and the train/test split, written to `results/features.csv`), run:
+
+```bash
+python scripts/extract_features.py
+```
+
 To draw the report figures into `figures/` (all of them, or one by name), run:
 
 ```bash

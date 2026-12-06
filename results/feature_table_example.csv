@@ -1,0 +1,6 @@
+image_id,image_saturation_mean,image_dark_fraction,glcm_contrast_d1_mean,harris_corner_density_mean,stroke_count_mean,stroke_elongation_median,label
+vincent-van-gogh_flowering-garden-1888(1),153.36,0.178,7.03,28.91,179.25,1.618,van_gogh
+claude-monet_floating-ice-near-vetheuil,32.918,0.067,7.783,43.617,130.083,1.729,monet
+rembrandt_the-young-rembrandt-as-democritus-the-laughing-philosopher-1629,63.503,0.447,1.521,5.465,28.333,1.577,rembrandt
+vincent-van-gogh_corridor-in-the-asylum-1889(1),147.25,0.057,5.884,7.781,38.0,2.606,van_gogh
+claude-monet_vetheuil-2,64.773,0.326,10.082,53.207,230.083,1.604,monet
