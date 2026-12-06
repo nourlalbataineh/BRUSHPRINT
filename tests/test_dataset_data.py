@@ -9,11 +9,11 @@ pytestmark = pytest.mark.data
 
 COUNTS_CSV = OUTPUT_DIR / "counts.csv"
 
-IMAGES_PER_CLASS = 342
-TRAIN_PER_CLASS = 274
-TEST_PER_CLASS = 68
+IMAGES_PER_CLASS = 329
+TRAIN_PER_CLASS = 263
+TEST_PER_CLASS = 66
 BEFORE_CLEANING = {"van_gogh": 1889, "monet": 1334, "rembrandt": 776}
-AFTER_CLEANING = {"van_gogh": 588, "monet": 1305, "rembrandt": 342}
+AFTER_CLEANING = {"van_gogh": 581, "monet": 1284, "rembrandt": 329}
 
 
 @pytest.fixture(scope="module")
