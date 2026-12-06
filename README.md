@@ -53,6 +53,13 @@ python scripts/find_duplicates.py          # images in the dataset
 python scripts/find_duplicates.py --pool   # also the cleaned images not selected for the dataset
 ```
 
+To draw the report figures into `figures/` (all of them, or one by name), run:
+
+```bash
+python scripts/make_figures.py
+python scripts/make_figures.py fig_3_1
+```
+
 ## Tests
 
 ```bash
@@ -66,6 +73,7 @@ pytest -m "not data"   # tests that run without the dataset (as in CI)
 brushprint/   pipeline code
 scripts/      command-line entry points
 tests/        test suite
+figures/      report figures
 config/       dataset configuration
 output/       dataset metadata (images are not tracked)
 ```
