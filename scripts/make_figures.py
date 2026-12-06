@@ -22,7 +22,9 @@ import cv2
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-from matplotlib.patches import Rectangle
+from matplotlib.patches import FancyBboxPatch, Rectangle
+from skimage.feature import hog
+from sklearn.feature_selection import f_classif
 
 # The script is started as a file, so Python only searches scripts/ for
 # imports. Adding the project folder lets it import the brushprint package.
@@ -38,10 +40,21 @@ from brushprint.config import (  # noqa: E402
     FIGURE_FONTS,
     FIGURE_WIDTH,
     FIGURES_DIR,
+    GABOR_ANGLES,
+    GABOR_WAVELENGTHS,
+    HOG_CELL,
+    HOG_ORIENTATIONS,
+    ORIENTATION_BINS,
     PAINTER_NAMES,
     PATCH_SIZE,
     RESULTS_DIR,
     SEED,
+)
+from brushprint.features import (  # noqa: E402
+    LBP_BINS,
+    gabor_magnitude,
+    lbp_codes,
+    orientation_histogram,
 )
 from brushprint.filtering import (  # noqa: E402
     average_filter,
@@ -81,6 +94,17 @@ HISTOGRAM_BOTTOM = 0.14  # bottom strip for the gray-level tick labels
 CLASS_COLOURS = {"van_gogh": "#257de0", "monet": "#f47230", "rembrandt": "#00b894"}
 CLASS_LINE_STYLES = {"van_gogh": "-", "monet": "--", "rembrandt": ":"}
 CLASS_HISTOGRAMS_CSV = RESULTS_DIR / "class_gray_histograms.csv"
+FEATURES_CSV = RESULTS_DIR / "features.csv"
+
+# Feature groups for the separability chart (the same groups are compared in
+# the evaluation). Colours differ from the painter colours, as bars here are
+# features, not painters.
+FEATURE_GROUP_COLOURS = {
+    "Colour and intensity": "#f2a600",
+    "Texture (LBP, GLCM, Gabor)": "#ee7fac",
+    "Edges and strokes (HOG, Harris, strokes)": "#008a17",
+}
+N_TOP_FEATURES = 15
 
 
 def example_path(class_name):
@@ -394,6 +418,241 @@ def fig_3_3_segmentation():
     save_figure(figure, "fig_3_3_segmentation.png")
 
 
+def strongest_gabor_angle(patch, wavelength):
+    """The Gabor angle with the largest mean response on the patch: its main stripe direction."""
+    best_angle = GABOR_ANGLES[0]
+    best_response = -1.0
+    for angle in GABOR_ANGLES:
+        response = float(gabor_magnitude(patch, wavelength, angle).mean())
+        if response > best_response:
+            best_angle = angle
+            best_response = response
+    return best_angle
+
+
+def draw_orientation_histogram(axis, orientations):
+    """Bar chart of the stroke orientation histogram of one patch (bin centres 0, 22.5, ... degrees)."""
+    width = 180 / ORIENTATION_BINS
+    centres = np.arange(ORIENTATION_BINS) * width
+    histogram = orientation_histogram(orientations) * 100  # percent of strokes
+    axis.bar(centres, histogram, width=width * 0.85, color="0.35")
+    # Dashed line: the share every bin would have if strokes had no
+    # preferred direction.
+    axis.axhline(100 / ORIENTATION_BINS, color="tab:red", linewidth=0.6, linestyle="--")
+    axis.set_xlim(-width / 2, 180 - width / 2)
+    axis.set_ylim(0, 40)
+    axis.set_xticks([0, 45, 90, 135])
+    axis.set_yticks([0, 15, 30])
+    axis.tick_params(length=2, pad=1)
+    axis.spines["bottom"].set_visible(True)
+    axis.spines["left"].set_visible(True)
+
+
+def fig_3_4_features():
+    """Texture and stroke features on the most textured patch of each example painting."""
+    wavelength = GABOR_WAVELENGTHS[-1]
+    columns = [
+        "CLAHE patch",
+        "LBP codes\n(uniform, P = 8, R = 1)",
+        f"Gabor magnitude\n(λ = {wavelength} px)",
+        f"HOG\n({HOG_CELL} px cells)",
+        "Stroke orientations\n(% of strokes)",
+    ]
+    # Wider gaps than for pictures alone: the chart's percent labels sit
+    # between the HOG panel and the chart.
+    figure, axes = picture_grid(
+        len(columns), [1.0] * len(EXAMPLE_IMAGES),
+        column_gap=2 * HISTOGRAM_GAP, right=HISTOGRAM_RIGHT, bottom=HISTOGRAM_BOTTOM,
+    )
+
+    for row, (class_name, image_id) in enumerate(EXAMPLE_IMAGES.items()):
+        result = preprocess(example_path(class_name), image_id)
+        position = most_textured_patch(result)
+        segmented = segment_patches(result["gray"], [position])[0]
+        patch = segmented["patch"]
+
+        show_gray(axes[row, 0], patch)
+        # Codes 0-9 shown in a colour map, as they are labels, not brightness.
+        axes[row, 1].imshow(lbp_codes(patch), cmap="viridis", vmin=0, vmax=LBP_BINS - 1)
+
+        angle = strongest_gabor_angle(patch, wavelength)
+        magnitude = gabor_magnitude(patch, wavelength, angle)
+        # Scaled to its own 99th percentile so the stripe pattern is visible
+        # in every row; the colour shows where the response is strong.
+        axes[row, 2].imshow(magnitude, cmap="magma", vmin=0, vmax=np.percentile(magnitude, 99))
+        axes[row, 2].text(
+            6, 250, f"{angle}°", fontsize=7, va="bottom",
+            bbox={"facecolor": "white", "edgecolor": "none", "pad": 1},
+        )
+
+        _, hog_image = hog(
+            patch, orientations=HOG_ORIENTATIONS,
+            pixels_per_cell=(HOG_CELL, HOG_CELL), cells_per_block=(1, 1),
+            block_norm="L1", visualize=True,
+        )
+        # skimage draws each cell's histogram as lines along the edge
+        # direction, brighter for larger bins. The lines are thin and faint,
+        # so the display range ends at the 99th percentile of the drawn pixels.
+        drawn = hog_image[hog_image > 0]
+        axes[row, 3].imshow(hog_image, cmap="gray", vmin=0, vmax=np.percentile(drawn, 99))
+
+        draw_orientation_histogram(axes[row, 4], segmented["properties"]["orientation"])
+        axes[row, 4].text(
+            170, 38, f"{len(segmented['properties'])} strokes",
+            fontsize=7, ha="right", va="top",
+        )
+        if row < len(EXAMPLE_IMAGES) - 1:
+            axes[row, 4].set_xticklabels([])
+        axes[row, 0].set_ylabel(PAINTER_NAMES[class_name], labelpad=2)
+
+    for column, title in enumerate(columns):
+        axes[0, column].set_title(title, pad=2)
+
+    save_figure(figure, "fig_3_4_features.png")
+
+
+# Framework figure: two rows of four boxes; the second row runs right to
+# left, so every arrow is short. Sizes in inches.
+PIPELINE_BOX_HEIGHT = 0.86
+PIPELINE_ARROW_GAP = 0.26  # between boxes in a row
+PIPELINE_ROW_GAP = 0.30    # between the two rows
+PIPELINE_MARGIN = 0.03
+# Light fills, one per kind of step; the text stays black, so the figure
+# also reads in a black-and-white print.
+PIPELINE_COLOURS = {"data": "#fdeee4", "vision": "#e8f0fb", "learning": "#e5f6f1"}
+PIPELINE_STEPS = [
+    ("data", "Input painting", ["WikiArt JPEG", "Van Gogh, Monet, Rembrandt", "987 images (329 each)"]),
+    ("vision", "3.1 Preprocessing", ["crop 6% border", "short side 1,024 px", "RGB → HSV and gray",
+                                     "12 textured 256 px patches"]),
+    ("vision", "3.2 Filtering, histograms", ["Gaussian 5 × 5 smoothing", "CLAHE equalization",
+                                              "gray-level histograms"]),
+    ("vision", "3.3 Segmentation", ["Canny, median rule", "closing 3 × 3", "enclosed regions = strokes",
+                                    "ellipse fit per stroke"]),
+    ("vision", "3.4 Feature extraction", ["colour (whole image)", "LBP, GLCM, Gabor, HOG,",
+                                          "Harris corners", "stroke shape (pooled)"]),
+    ("data", "Feature dataset", ["one row per painting", "149 features + label", "train 789 / test 198"]),
+    ("learning", "3.5 Classification", ["LR, k-NN, SVM, RF", "standardised features", "5-fold CV on train"]),
+    ("learning", "3.6 Evaluation", ["test split, used once", "accuracy, macro F1", "confusion matrix"]),
+]
+
+
+def draw_pipeline_box(axis, left, bottom, width, kind, title, lines):
+    """One step of the framework: a rounded box with a bold title and short detail lines."""
+    axis.add_patch(FancyBboxPatch(
+        (left, bottom), width, PIPELINE_BOX_HEIGHT,
+        boxstyle="round,pad=0,rounding_size=0.06",
+        facecolor=PIPELINE_COLOURS[kind], edgecolor="0.3", linewidth=0.6,
+    ))
+    centre = left + width / 2
+    top = bottom + PIPELINE_BOX_HEIGHT
+    axis.text(centre, top - 0.07, title, ha="center", va="top", fontweight="bold")
+    axis.text(centre, top - 0.24, "\n".join(lines), ha="center", va="top", fontsize=7, linespacing=1.25)
+
+
+def draw_pipeline_arrow(axis, start, end):
+    """An arrow from start to end, both (x, y) in inches."""
+    axis.annotate(
+        "", xy=end, xytext=start,
+        arrowprops={"arrowstyle": "-|>", "color": "0.2", "linewidth": 0.8, "shrinkA": 0, "shrinkB": 0},
+    )
+
+
+def fig_pipeline():
+    """Overall system framework: the steps from the input painting to the evaluation."""
+    per_row = len(PIPELINE_STEPS) // 2
+    width = (FIGURE_WIDTH - 2 * PIPELINE_MARGIN - (per_row - 1) * PIPELINE_ARROW_GAP) / per_row
+    height = 2 * PIPELINE_BOX_HEIGHT + PIPELINE_ROW_GAP + 2 * PIPELINE_MARGIN
+
+    figure = plt.figure(figsize=(FIGURE_WIDTH, height))
+    # One axis over the whole figure, with inches as data units.
+    axis = figure.add_axes([0, 0, 1, 1])
+    axis.set_xlim(0, FIGURE_WIDTH)
+    axis.set_ylim(0, height)
+    axis.axis("off")
+
+    top_bottom = PIPELINE_MARGIN + PIPELINE_BOX_HEIGHT + PIPELINE_ROW_GAP
+    boxes = []  # (left, bottom) of each box, in pipeline order
+    for index, (kind, title, lines) in enumerate(PIPELINE_STEPS):
+        column = index if index < per_row else 2 * per_row - 1 - index
+        bottom = top_bottom if index < per_row else PIPELINE_MARGIN
+        left = PIPELINE_MARGIN + column * (width + PIPELINE_ARROW_GAP)
+        draw_pipeline_box(axis, left, bottom, width, kind, title, lines)
+        boxes.append((left, bottom))
+
+    middle = PIPELINE_BOX_HEIGHT / 2
+    for index in range(len(boxes) - 1):
+        (left, bottom), (next_left, next_bottom) = boxes[index], boxes[index + 1]
+        if next_bottom != bottom:  # down from the end of the first row
+            draw_pipeline_arrow(axis, (left + width / 2, bottom), (left + width / 2, next_bottom + PIPELINE_BOX_HEIGHT))
+        elif next_left > left:  # first row, left to right
+            draw_pipeline_arrow(axis, (left + width, bottom + middle), (next_left, bottom + middle))
+        else:  # second row, right to left
+            draw_pipeline_arrow(axis, (left, bottom + middle), (next_left + width, bottom + middle))
+
+    save_figure(figure, "fig_pipeline.png")
+
+
+def feature_group(name):
+    """The group a feature column belongs to, from its name."""
+    if name.startswith("image_"):
+        return "Colour and intensity"
+    if name.startswith(("lbp_", "glcm_", "gabor_")):
+        return "Texture (LBP, GLCM, Gabor)"
+    return "Edges and strokes (HOG, Harris, strokes)"
+
+
+def separability_ranking(features, n):
+    """The n features with the highest ANOVA F-score between the classes, on the train rows only.
+
+    F = variance between the class means / variance within the classes,
+    for each feature on its own. Nothing is trained. Returns a Series
+    {feature name: F}, highest first.
+    """
+    # The test split is never used for any choice.
+    train = features[features["split"] == "train"]
+    names = [name for name in train.columns if name not in ("image_id", "label", "split")]
+    scores, _ = f_classif(train[names], train["label"])
+    return pd.Series(scores, index=names).sort_values(ascending=False).head(n)
+
+
+def fig_3_4_feature_separability():
+    """The features whose values differ most between the painters (ANOVA F), train split only."""
+    # Written by scripts/extract_features.py.
+    if not FEATURES_CSV.exists():
+        raise FileNotFoundError(f"{FEATURES_CSV} not found: run scripts/extract_features.py first")
+    ranking = separability_ranking(pd.read_csv(FEATURES_CSV), N_TOP_FEATURES)
+
+    figure, axis = plt.subplots(figsize=(FIGURE_WIDTH, 2.9))
+    # Largest at the top: barh draws the first value at the bottom.
+    ordered = ranking.iloc[::-1]
+    colours = [FEATURE_GROUP_COLOURS[feature_group(name)] for name in ordered.index]
+    positions = np.arange(len(ordered))
+    axis.barh(positions, ordered.to_numpy(), height=0.7, color=colours)
+    for position, score in zip(positions, ordered.to_numpy()):
+        axis.text(score + 3, position, f"{score:.0f}", va="center", fontsize=7)
+
+    axis.set_yticks(positions)
+    axis.set_yticklabels(ordered.index, fontsize=7)
+    axis.set_xlim(0, ranking.max() * 1.1)
+    axis.set_xlabel("ANOVA F-score between the three painters (train split)")
+    axis.tick_params(length=2, pad=1)
+    axis.grid(axis="x", color="0.88", linewidth=0.5)
+    axis.set_axisbelow(True)
+    axis.spines["top"].set_visible(False)
+    axis.spines["right"].set_visible(False)
+
+    # Legend above the bars, for the groups that have a bar in the chart.
+    shown = []
+    for group in FEATURE_GROUP_COLOURS:
+        if any(feature_group(name) == group for name in ranking.index):
+            shown.append(group)
+    handles = [Rectangle((0, 0), 1, 1, color=FEATURE_GROUP_COLOURS[group]) for group in shown]
+    figure.legend(handles, shown, frameon=False, loc="upper center", ncol=len(shown))
+    figure.subplots_adjust(left=0.25, right=0.98, top=0.91, bottom=0.14)
+
+    save_figure(figure, "fig_3_4_feature_separability.png")
+
+
 # Figure name on the command line -> function that draws it.
 FIGURES = {
     "fig_3_1": fig_3_1,
@@ -401,6 +660,9 @@ FIGURES = {
     "fig_3_2_histograms": fig_3_2_histograms,
     "fig_3_2_class_histograms": fig_3_2_class_histograms,
     "fig_3_3_segmentation": fig_3_3_segmentation,
+    "fig_3_4_features": fig_3_4_features,
+    "fig_3_4_feature_separability": fig_3_4_feature_separability,
+    "fig_pipeline": fig_pipeline,
 }
 
 
