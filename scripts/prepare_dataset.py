@@ -26,6 +26,12 @@ import matplotlib.pyplot as plt
 import pandas as pd
 from PIL import Image, ImageStat
 
+# The script is started as a file, so Python only searches scripts/ for
+# imports. Adding the project folder lets it import the brushprint package.
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
+from brushprint.config import FIGURE_DPI, FIGURE_FONTS, FIGURE_WIDTH  # noqa: E402
+
 
 # =============================================================================
 # SETTINGS
@@ -121,16 +127,14 @@ DUPLICATE_PAIRS_PER_ROW = 2
 
 # Figures.
 SAMPLE_GRID_COLUMNS = 4
-SAMPLE_GRID_DPI = 300
-# Sizes in inches. 6.3 is the 16 cm text width of A4 with 2.5 cm margins, so
-# the figure prints at 100% and the label size stays as set.
-SAMPLE_GRID_FIGURE_WIDTH = 6.3
+SAMPLE_GRID_DPI = FIGURE_DPI
+# Sizes in inches. The width is the report's text width (brushprint/config.py),
+# so the figure prints at 100% and the label size stays as set.
+SAMPLE_GRID_FIGURE_WIDTH = FIGURE_WIDTH
 SAMPLE_GRID_GAP = 0.04
 SAMPLE_GRID_LABEL_WIDTH = 0.22
 SAMPLE_GRID_FONT_SIZE = 10
-# Matplotlib uses the first font in this list that is installed, so the labels
-# match a Times New Roman report and still render on a machine without it.
-SAMPLE_GRID_FONTS = ["Times New Roman", "Times", "serif"]
+SAMPLE_GRID_FONTS = FIGURE_FONTS
 DISPLAY_NAMES = {
     "van_gogh": "Vincent van Gogh",
     "monet": "Claude Monet",

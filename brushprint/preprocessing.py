@@ -18,6 +18,7 @@ from PIL import Image
 from brushprint.config import (
     BORDER_FRACTION,
     MAX_PATCH_DRAWS,
+    MAX_PATCH_OVERLAP,
     MIN_PATCH_GRADIENT,
     N_PATCHES,
     PATCH_SIZE,
@@ -90,13 +91,34 @@ def gradient_magnitude(gray):
     return cv2.magnitude(gradient_x, gradient_y)
 
 
+def overlap_fraction(position_a, position_b, size):
+    """Return the area two square patches share, as a fraction of one patch's area."""
+    row_a, column_a = position_a
+    row_b, column_b = position_b
+    # Along each axis the shared length is the patch size minus the offset,
+    # or 0 when the patches do not meet.
+    shared_rows = max(0, size - abs(row_a - row_b))
+    shared_columns = max(0, size - abs(column_a - column_b))
+    return (shared_rows * shared_columns) / (size * size)
+
+
+def overlaps_too_much(candidate, accepted, size):
+    """True if the candidate overlaps any accepted patch by more than MAX_PATCH_OVERLAP."""
+    for position in accepted:
+        if overlap_fraction(candidate, position, size) > MAX_PATCH_OVERLAP:
+            return True
+    return False
+
+
 def patch_positions(gray, image_id, n=N_PATCHES, size=PATCH_SIZE):
-    """Choose n square patches of the given size on a textured part of the image.
+    """Choose n square patches of the given size on textured, different parts of the image.
 
     Positions are drawn at random, but the generator is seeded from the image
-    id, so the same painting always gets the same patches. A candidate whose
-    mean gradient is below MIN_PATCH_GRADIENT shows no brushwork and is
-    skipped. Returns a list of n (row, column) top-left corners.
+    id, so the same painting always gets the same patches. A candidate is
+    skipped if its mean gradient is below MIN_PATCH_GRADIENT (it shows no
+    brushwork), or if it overlaps an accepted patch by more than
+    MAX_PATCH_OVERLAP of its area (it would describe the same spot again).
+    Returns a list of n (row, column) top-left corners.
     """
     height, width = gray.shape
     if height < size or width < size:
@@ -118,13 +140,14 @@ def patch_positions(gray, image_id, n=N_PATCHES, size=PATCH_SIZE):
         row = int(generator.integers(0, height - size + 1))
         column = int(generator.integers(0, width - size + 1))
         texture = float(gradient[row:row + size, column:column + size].mean())
-        if texture >= MIN_PATCH_GRADIENT:
-            accepted.append((row, column))
-        else:
+        if texture < MIN_PATCH_GRADIENT or overlaps_too_much((row, column), accepted, size):
             rejected.append((texture, row, column))
+        else:
+            accepted.append((row, column))
 
     # A painting with almost no texture (or none, like a flat test image)
-    # still gets n patches: the least flat of the rejected candidates.
+    # still gets n patches: the most textured of the rejected candidates,
+    # whatever the reason they were rejected.
     if len(accepted) < n:
         rejected.sort(reverse=True)
         for _, row, column in rejected[:n - len(accepted)]:
