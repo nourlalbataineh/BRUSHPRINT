@@ -23,6 +23,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 from matplotlib.patches import FancyBboxPatch, Rectangle
+from skimage.exposure import rescale_intensity
 from skimage.feature import hog
 from sklearn.feature_selection import f_classif
 
@@ -105,6 +106,18 @@ FEATURE_GROUP_COLOURS = {
     "Edges and strokes (HOG, Harris, strokes)": "#008a17",
 }
 N_TOP_FEATURES = 15
+
+# HOG panel: the patch is faded so the HOG lines in one bright colour stand
+# out on top of it, and the reader still sees which strokes they belong to.
+HOG_PATCH_OPACITY = 0.4        # patch blended with white
+HOG_LINE_COLOUR = (0.90, 0.0, 0.15)  # saturated red, RGB 0-1
+# Line brightness is rescaled between two percentiles of the drawn pixels:
+# at or below the lower one a line is hidden, at or above the upper one it
+# has full strength. The values were compared by eye on the example patches:
+# hiding the weakest 70% keeps the main directions without star-shaped cells,
+# and full strength from the 90th percentile keeps lines visible in print.
+HOG_LINE_LOWER_PERCENTILE = 70
+HOG_LINE_UPPER_PERCENTILE = 90
 
 
 def example_path(class_name):
@@ -448,6 +461,43 @@ def draw_orientation_histogram(axis, orientations):
     axis.spines["left"].set_visible(True)
 
 
+def hog_overlay(patch):
+    """The HOG visualisation of a patch as coloured lines over the faded patch (RGB, 0-1).
+
+    Uses the same settings as the HOG features (orientations, 32 px cells).
+    """
+    gray = patch.astype(float) / 255
+    faded = HOG_PATCH_OPACITY * gray + (1 - HOG_PATCH_OPACITY)  # blended with white
+    background = np.stack([faded] * 3, axis=2)
+
+    _, hog_image = hog(
+        patch, orientations=HOG_ORIENTATIONS,
+        pixels_per_cell=(HOG_CELL, HOG_CELL), cells_per_block=(1, 1),
+        block_norm="L1", visualize=True,
+    )
+    # skimage draws each cell's histogram as lines along the edge direction,
+    # brighter for larger bins, but most lines are faint, and every cell has
+    # a line in all 9 directions. Rescaling between two percentiles of the
+    # drawn pixels hides the weak bins and shows the main directions at full
+    # strength.
+    drawn = hog_image[hog_image > 0]
+    if drawn.size == 0:  # a flat patch has no gradients and no lines
+        return background
+    lower, upper = np.percentile(drawn, [HOG_LINE_LOWER_PERCENTILE, HOG_LINE_UPPER_PERCENTILE])
+    if upper <= lower:  # all lines equally bright: show them all, avoid dividing by 0
+        lower = 0.0
+    strength = rescale_intensity(hog_image, in_range=(lower, upper), out_range=(0.0, 1.0))
+    # One-pixel lines would almost vanish at the printed size, so each line
+    # is widened to 3 pixels (a 3 x 3 maximum filter).
+    strength = cv2.dilate(strength.astype(np.float32), np.ones((3, 3), np.uint8))
+
+    colour = np.array(HOG_LINE_COLOUR)
+    # Where a line is strong the pixel takes the line colour, elsewhere the
+    # faded patch shows through.
+    alpha = strength[:, :, np.newaxis]
+    return (1 - alpha) * background + alpha * colour
+
+
 def fig_3_4_features():
     """Texture and stroke features on the most textured patch of each example painting."""
     wavelength = GABOR_WAVELENGTHS[-1]
@@ -485,16 +535,7 @@ def fig_3_4_features():
             bbox={"facecolor": "white", "edgecolor": "none", "pad": 1},
         )
 
-        _, hog_image = hog(
-            patch, orientations=HOG_ORIENTATIONS,
-            pixels_per_cell=(HOG_CELL, HOG_CELL), cells_per_block=(1, 1),
-            block_norm="L1", visualize=True,
-        )
-        # skimage draws each cell's histogram as lines along the edge
-        # direction, brighter for larger bins. The lines are thin and faint,
-        # so the display range ends at the 99th percentile of the drawn pixels.
-        drawn = hog_image[hog_image > 0]
-        axes[row, 3].imshow(hog_image, cmap="gray", vmin=0, vmax=np.percentile(drawn, 99))
+        axes[row, 3].imshow(hog_overlay(patch))
 
         draw_orientation_histogram(axes[row, 4], segmented["properties"]["orientation"])
         axes[row, 4].text(
