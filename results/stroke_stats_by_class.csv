@@ -1,0 +1,4 @@
+class,n_images,n_patches,n_strokes,median_strokes_per_patch,patches_without_strokes_pct,median_length,median_elongation
+van_gogh,263,3156,432441,131.0,1.33,12.73,1.76
+monet,263,3156,410804,125.0,7.73,11.67,1.63
+rembrandt,263,3156,203652,43.0,7.54,11.77,1.64

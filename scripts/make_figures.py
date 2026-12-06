@@ -18,6 +18,7 @@ import matplotlib
 # The Agg backend draws straight to files, so no display is needed.
 matplotlib.use("Agg")
 
+import cv2
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
@@ -40,6 +41,7 @@ from brushprint.config import (  # noqa: E402
     PAINTER_NAMES,
     PATCH_SIZE,
     RESULTS_DIR,
+    SEED,
 )
 from brushprint.filtering import (  # noqa: E402
     average_filter,
@@ -56,6 +58,7 @@ from brushprint.preprocessing import (  # noqa: E402
     load_rgb,
     preprocess,
 )
+from brushprint.segmentation import adaptive_threshold, segment_patches  # noqa: E402
 
 # Every figure is drawn at its size in the report, in the report's font, so
 # the text prints at exactly the size set here.
@@ -344,12 +347,60 @@ def fig_3_2_class_histograms():
     save_figure(figure, "fig_3_2_class_histograms.png")
 
 
+def stroke_overlay(patch, contours):
+    """The grayscale patch in RGB with every stroke filled in its own colour, half transparent."""
+    rgb = cv2.cvtColor(patch, cv2.COLOR_GRAY2RGB)
+    filled = rgb.copy()
+    # Random but fixed colours, light enough to show on dark patches, so
+    # neighbouring strokes can be told apart.
+    generator = np.random.default_rng(SEED)
+    for contour in contours:
+        colour = generator.integers(60, 256, size=3).tolist()
+        cv2.drawContours(filled, [contour], -1, colour, thickness=cv2.FILLED)
+    return cv2.addWeighted(rgb, 0.4, filled, 0.6, 0)
+
+
+def fig_3_3_segmentation():
+    """Stroke segmentation on the most textured patch of each example painting."""
+    columns = [
+        "CLAHE patch",
+        "Canny edges",
+        "After closing\n3 × 3",
+        "Strokes\n(enclosed regions)",
+        "Adaptive threshold\n(comparison)",
+    ]
+    figure, axes = picture_grid(len(columns), [1.0] * len(EXAMPLE_IMAGES))
+
+    for row, (class_name, image_id) in enumerate(EXAMPLE_IMAGES.items()):
+        result = preprocess(example_path(class_name), image_id)
+        position = most_textured_patch(result)
+        segmented = segment_patches(result["gray"], [position])[0]
+        patch = segmented["patch"]
+
+        show_gray(axes[row, 0], patch)
+        show_gray(axes[row, 1], segmented["edges"])
+        show_gray(axes[row, 2], segmented["closed"])
+        axes[row, 3].imshow(stroke_overlay(patch, segmented["contours"]))
+        axes[row, 3].text(
+            6, 250, f"{len(segmented['contours'])} strokes",
+            fontsize=7, va="bottom", bbox={"facecolor": "white", "edgecolor": "none", "pad": 1},
+        )
+        show_gray(axes[row, 4], adaptive_threshold(patch))
+        axes[row, 0].set_ylabel(PAINTER_NAMES[class_name], labelpad=2)
+
+    for column, title in enumerate(columns):
+        axes[0, column].set_title(title, pad=2)
+
+    save_figure(figure, "fig_3_3_segmentation.png")
+
+
 # Figure name on the command line -> function that draws it.
 FIGURES = {
     "fig_3_1": fig_3_1,
     "fig_3_2_filters": fig_3_2_filters,
     "fig_3_2_histograms": fig_3_2_histograms,
     "fig_3_2_class_histograms": fig_3_2_class_histograms,
+    "fig_3_3_segmentation": fig_3_3_segmentation,
 }
 
 

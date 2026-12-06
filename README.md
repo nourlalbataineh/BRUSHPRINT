@@ -59,6 +59,12 @@ To compute the grayscale histogram, mean brightness and mean saturation of each 
 python scripts/class_statistics.py
 ```
 
+To segment the brushstrokes in every train patch and summarise their number, length and elongation per class (written to `results/`), run:
+
+```bash
+python scripts/stroke_statistics.py
+```
+
 To draw the report figures into `figures/` (all of them, or one by name), run:
 
 ```bash
