@@ -68,3 +68,16 @@ MIN_PATCH_GRADIENT = 10
 # At most this many candidates are drawn per painting. If fewer than N_PATCHES
 # pass, the most textured rejected candidates fill the remaining places.
 MAX_PATCH_DRAWS = 200
+# A candidate is also rejected when it shares more than this fraction of its
+# area with any patch already accepted, so the patches spread over the painting.
+MAX_PATCH_OVERLAP = 0.5
+
+# Report figures (scripts/make_figures.py and the dataset sample grid).
+# Figures are drawn at the size they have in the report, so 1 pt in the file
+# is 1 pt on paper: 6.3 in is the 16 cm text width of A4 with 2.5 cm margins.
+FIGURE_WIDTH = 6.3       # inches
+FIGURE_DPI = 300
+FIGURE_FONT_SIZE = 8     # points, for titles and labels; never below 7
+# Matplotlib uses the first font in this list that is installed, so the text
+# matches a Times New Roman report and still renders on a machine without it.
+FIGURE_FONTS = ["Times New Roman", "Times", "serif"]

@@ -4,8 +4,9 @@ Run from the project folder with:
     .venv/bin/python scripts/make_figures.py            # every figure
     .venv/bin/python scripts/make_figures.py fig_3_1    # one figure
 
-Each figure is drawn by one function and saved as a 300 dpi PNG with a white
-background. Figures use the three example paintings in EXAMPLE_IMAGES.
+Each figure is drawn by one function at its size in the report (FIGURE_WIDTH)
+and saved as a PNG at FIGURE_DPI with a white background. Figures use the
+three example paintings in EXAMPLE_IMAGES.
 """
 
 import argparse
@@ -28,13 +29,26 @@ from brushprint.config import (  # noqa: E402
     BORDER_FRACTION,
     DATASET_DIR,
     EXAMPLE_IMAGES,
+    FIGURE_DPI,
+    FIGURE_FONT_SIZE,
+    FIGURE_FONTS,
+    FIGURE_WIDTH,
     FIGURES_DIR,
     PAINTER_NAMES,
     PATCH_SIZE,
 )
 from brushprint.preprocessing import load_rgb, preprocess  # noqa: E402
 
-DPI = 300
+# Every figure is drawn at its size in the report, in the report's font, so
+# the text prints at exactly the size set here.
+plt.rcParams["font.family"] = FIGURE_FONTS
+plt.rcParams["font.size"] = FIGURE_FONT_SIZE
+
+# Space in a grid of pictures, in inches.
+ROW_LABEL_WIDTH = 0.16  # left strip for the painter names
+TITLE_HEIGHT = 0.30     # top strip for column titles of up to two lines
+GAP = 0.03              # between pictures
+MARGIN = 0.02           # right and bottom edges
 
 
 def example_path(class_name):
@@ -42,13 +56,52 @@ def example_path(class_name):
     return DATASET_DIR / class_name / f"{EXAMPLE_IMAGES[class_name]}.jpg"
 
 
+def picture_grid(n_columns, row_aspects):
+    """Create a figure FIGURE_WIDTH wide with a grid of equal-width picture panels.
+
+    row_aspects gives height / width of the pictures in each row, so each row
+    is exactly as tall as its pictures and no space is wasted.
+    Returns the figure and a 2-D array of axes.
+    """
+    panel_width = (FIGURE_WIDTH - ROW_LABEL_WIDTH - MARGIN - GAP * (n_columns - 1)) / n_columns
+    row_heights = [panel_width * aspect for aspect in row_aspects]
+    height = TITLE_HEIGHT + sum(row_heights) + GAP * (len(row_heights) - 1) + MARGIN
+
+    figure, axes = plt.subplots(
+        len(row_heights), n_columns,
+        figsize=(FIGURE_WIDTH, height),
+        gridspec_kw={"height_ratios": row_heights},
+        squeeze=False,
+    )
+    # subplots_adjust takes fractions of the figure; wspace and hspace are
+    # fractions of the average panel width and height.
+    figure.subplots_adjust(
+        left=ROW_LABEL_WIDTH / FIGURE_WIDTH,
+        right=1 - MARGIN / FIGURE_WIDTH,
+        top=1 - TITLE_HEIGHT / height,
+        bottom=MARGIN / height,
+        wspace=GAP / panel_width,
+        hspace=GAP / (sum(row_heights) / len(row_heights)),
+    )
+    # Ticks are pixel numbers, which say nothing in a picture; the frame goes
+    # with them. set_ylabel still shows a row label.
+    for axis in axes.flat:
+        axis.set_xticks([])
+        axis.set_yticks([])
+        for spine in axis.spines.values():
+            spine.set_visible(False)
+    return figure, axes
+
+
 def save_figure(figure, file_name):
-    """Save a figure as a 300 dpi PNG with a white background and close it."""
+    """Save a figure as a PNG at FIGURE_DPI with a white background and close it."""
     FIGURES_DIR.mkdir(exist_ok=True)
     path = FIGURES_DIR / file_name
-    figure.savefig(path, dpi=DPI, facecolor="white", bbox_inches="tight")
+    # No bbox_inches="tight": it would change the width set in figsize.
+    figure.savefig(path, dpi=FIGURE_DPI, facecolor="white")
     plt.close(figure)
     print(f"saved {path}")
+    return path
 
 
 def show_gray(axis, image, vmax=255, cmap="gray"):
@@ -60,19 +113,26 @@ def fig_3_1():
     """Preprocessing: one row per example painting, one column per step."""
     columns = [
         "Original",
-        "Cropped and resized",
+        "Cropped and\nresized",
         "Hue (H)",
         "Saturation (S)",
         "Value (V)",
         "Grayscale",
-        "Patch positions",
+        "Patch\npositions",
     ]
-    figure, axes = plt.subplots(len(EXAMPLE_IMAGES), len(columns), figsize=(14, 4.3))
+    results = {}
+    for class_name, image_id in EXAMPLE_IMAGES.items():
+        results[class_name] = preprocess(example_path(class_name), image_id)
+
+    row_aspects = []
+    for result in results.values():
+        height, width = result["gray"].shape
+        row_aspects.append(height / width)
+    figure, axes = picture_grid(len(columns), row_aspects)
 
     for row, class_name in enumerate(EXAMPLE_IMAGES):
-        path = example_path(class_name)
-        original = load_rgb(path)
-        result = preprocess(path, EXAMPLE_IMAGES[class_name])
+        original = load_rgb(example_path(class_name))
+        result = results[class_name]
         hsv = result["hsv"]
         row_axes = axes[row]
 
@@ -85,7 +145,7 @@ def fig_3_1():
             (crop_columns, crop_rows),
             width - 2 * crop_columns,
             height - 2 * crop_rows,
-            fill=False, edgecolor="yellow", linewidth=1.2, linestyle="--",
+            fill=False, edgecolor="yellow", linewidth=0.6, linestyle="--",
         ))
 
         row_axes[1].imshow(result["rgb"])
@@ -100,22 +160,14 @@ def fig_3_1():
         for patch_row, patch_column in result["patch_positions"]:
             row_axes[6].add_patch(Rectangle(
                 (patch_column, patch_row), PATCH_SIZE, PATCH_SIZE,
-                fill=False, edgecolor="yellow", linewidth=0.7,
+                fill=False, edgecolor="yellow", linewidth=0.4,
             ))
 
-        row_axes[0].set_ylabel(PAINTER_NAMES[class_name], fontsize=10)
+        row_axes[0].set_ylabel(PAINTER_NAMES[class_name], labelpad=2)
 
     for column, title in enumerate(columns):
-        axes[0, column].set_title(title, fontsize=9)
-    # Ticks are pixel numbers, which say nothing here; the frame is removed
-    # with them, but set_ylabel above still shows the row label.
-    for axis in axes.flat:
-        axis.set_xticks([])
-        axis.set_yticks([])
-        for spine in axis.spines.values():
-            spine.set_visible(False)
+        axes[0, column].set_title(title, pad=2)
 
-    figure.tight_layout()
     save_figure(figure, "fig_3_1_preprocessing.png")
 
 
