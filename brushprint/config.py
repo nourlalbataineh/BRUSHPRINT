@@ -128,3 +128,54 @@ MAX_STROKE_AREA = 2000
 # of its 31 x 31 neighbourhood minus 5.
 ADAPTIVE_BLOCK = 31
 ADAPTIVE_C = 5
+
+# Feature extraction (brushprint/features.py).
+# Colour features use the whole preprocessed image. HSV hue is meaningless on
+# grey and dark pixels, and saturation S = (max - min) / max becomes large on
+# dark pixels only because max is small, so both are measured only where
+# they are defined.
+MIN_HUE_SATURATION = 30  # hue only where S >= 30 ...
+MIN_COLOUR_VALUE = 40    # ... and V >= 40; saturation only where V >= 40
+HUE_BINS = 12            # 30 degrees each; bin 0 is centred on red (0 degrees)
+# 16 gray bins, not 256: single gray levels (a dark background, a flat fill)
+# make spikes that a classifier could learn instead of the painting.
+GRAY_BINS = 16
+DARK_LEVEL = 64      # a pixel darker than this counts as dark
+BRIGHT_LEVEL = 191   # a pixel brighter than this counts as bright
+# Uniform local binary patterns with 8 neighbours at radius 1: P + 2 = 10 codes.
+LBP_POINTS = 8
+LBP_RADIUS = 1
+# Gray-level co-occurrence matrix on the patch quantised to 32 levels, for
+# pixel pairs 1 and 3 pixels apart, averaged over four directions.
+GLCM_LEVELS = 32
+GLCM_DISTANCES = [1, 3]
+GLCM_ANGLES = [0, 45, 90, 135]  # degrees
+GLCM_PROPERTIES = ["contrast", "dissimilarity", "homogeneity", "energy", "correlation"]
+# Gabor filter bank: 2 wavelengths x 4 orientations.
+GABOR_WAVELENGTHS = [4, 8]       # pixels per stripe period
+GABOR_ANGLES = [0, 45, 90, 135]  # degrees; direction across the stripes
+# sigma = 0.56 x wavelength gives a bandwidth of one octave, the usual choice;
+# aspect 0.5 makes the filter twice as long along the stripes as across them.
+GABOR_SIGMA_FACTOR = 0.56
+GABOR_ASPECT = 0.5
+# Histogram of oriented gradients: 9 bins of 20 degrees, 32 x 32 pixel cells.
+HOG_ORIENTATIONS = 9
+HOG_CELL = 32
+# Harris corners, cv2.cornerHarris(image, blockSize, ksize, k). The input is
+# the CLAHE grayscale patch without smoothing, as float32 divided by 255
+# (values 0-1). The response grows with the fourth power of contrast and
+# also depends on every setting below, so the threshold is only valid for
+# exactly these settings and this input scale.
+HARRIS_BLOCK = 2    # blockSize: 2 x 2 neighbourhood summed for each pixel
+HARRIS_SOBEL = 3    # ksize: 3 x 3 Sobel derivatives
+HARRIS_K = 0.04     # k: the usual value (0.04-0.06)
+# A corner is a 3 x 3 local maximum of the response above HARRIS_THRESHOLD.
+# 2e-5 is the response of an ideal corner of 30 gray levels contrast: on
+# train patches it is the lowest contrast at which near-black patches (pure
+# canvas noise) stop producing corners and the counts stop saturating. The
+# choice used pixel values only, not class labels.
+HARRIS_THRESHOLD = 2e-5
+# Stroke shapes are pooled over the painting's patches. With fewer strokes
+# than this the medians are not reliable, so the shape features are 0.
+MIN_POOLED_STROKES = 20
+ORIENTATION_BINS = 8  # 22.5 degrees each; bin 0 is centred on 0 degrees
