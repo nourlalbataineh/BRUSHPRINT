@@ -1,0 +1,17 @@
+distortion,level,known_photos,recognition_rate,wrong_painting_rate,missed_rate,median_right_inliers,unknown_photos,false_accept_rate,highest_unknown_inliers
+keep_area,0.5,30,1,0,0,366,0,,
+keep_area,0.3,30,1,0,0,186.5,0,,
+keep_area,0.2,30,0.9667,0,0.03333,124.5,0,,
+keep_area,0.1,30,0.8333,0,0.1667,60,30,0,8
+long_side,320,30,1,0,0,235.5,0,,
+long_side,240,30,1,0,0,139.5,0,,
+long_side,160,30,0.9667,0,0.03333,66.5,30,0,7
+corner_shift,0.2,30,1,0,0,187.5,0,,
+corner_shift,0.3,30,0.7667,0,0.2333,72,0,,
+corner_shift,0.4,30,0.4,0,0.6,6.5,30,0,7
+blur_sigma,3,30,0.9667,0,0.03333,81.5,0,,
+blur_sigma,5,30,0.9,0,0.1,29,0,,
+blur_sigma,8,30,0.5667,0,0.4333,14.5,30,0,7
+jpeg_quality,20,30,1,0,0,499,0,,
+jpeg_quality,10,30,1,0,0,401,0,,
+jpeg_quality,5,30,1,0,0,230,30,0,8
