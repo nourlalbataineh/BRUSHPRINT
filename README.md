@@ -77,6 +77,18 @@ To tune and train the classifiers with cross-validation on the train split (scor
 python scripts/train_models.py
 ```
 
+To check on the train split that the best model really learns (shuffled labels, learning curve, feature groups; written to `results/learning_evidence.csv`), run:
+
+```bash
+python scripts/learning_evidence.py
+```
+
+To measure the trained models on the test split (scores, predictions and feature importance written to `results/`), run:
+
+```bash
+python scripts/evaluate_models.py
+```
+
 To draw the report figures into `figures/` (all of them, or one by name), run:
 
 ```bash

@@ -198,3 +198,10 @@ CV_FOLDS = 5
 # Macro F1 is the mean of the F1 scores of the three painters, so a model
 # cannot look good by ignoring one of them.
 CV_SCORING = "f1_macro"
+
+# Evaluation (brushprint/evaluation.py).
+# Each feature is shuffled this many times; the mean drop is its importance.
+PERMUTATION_REPEATS = 30
+# One shuffle of the labels can be lucky, so the test is repeated.
+LABEL_SHUFFLES = 10
+LEARNING_CURVE_FRACTIONS = [0.10, 0.25, 0.50, 0.75, 1.0]

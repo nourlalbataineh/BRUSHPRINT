@@ -1,0 +1,16 @@
+model,class,precision,recall,f1,paintings
+baseline,van_gogh,0.0000,0.0000,0.0000,66
+baseline,monet,0.3333,1.0000,0.5000,66
+baseline,rembrandt,0.0000,0.0000,0.0000,66
+logistic_regression,van_gogh,0.8438,0.8182,0.8308,66
+logistic_regression,monet,0.8333,0.9091,0.8696,66
+logistic_regression,rembrandt,0.9516,0.8939,0.9219,66
+knn,van_gogh,0.8361,0.7727,0.8031,66
+knn,monet,0.7973,0.8939,0.8429,66
+knn,rembrandt,0.9524,0.9091,0.9302,66
+svm_rbf,van_gogh,0.8750,0.8485,0.8615,66
+svm_rbf,monet,0.8696,0.9091,0.8889,66
+svm_rbf,rembrandt,0.9385,0.9242,0.9313,66
+random_forest,van_gogh,0.8451,0.9091,0.8759,66
+random_forest,monet,0.9219,0.8939,0.9077,66
+random_forest,rembrandt,0.9683,0.9242,0.9457,66
