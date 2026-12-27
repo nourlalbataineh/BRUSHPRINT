@@ -136,6 +136,16 @@ MATCH_LINE_COLOUR = (0, 220, 60)  # RGB 0-255
 MAX_MATCH_LINES = 40
 CORRECT_COLOUR = "#1f4e8c"
 FALSE_COLOUR = "#f2a600"
+MISSED_COLOUR = "#c2185b"
+
+# Stress test: panel title and tick label of each distortion.
+STRESS_PANELS = {
+    "keep_area": ("Area of the\npainting kept", "{:.0%}"),
+    "long_side": ("Long side of\nthe photo (px)", "{:.0f}"),
+    "corner_shift": ("Corner shift\n(part of the side)", "{:.2f}"),
+    "blur_sigma": ("Blur \u03c3 (px)", "{:.0f}"),
+    "jpeg_quality": ("JPEG quality", "{:.0f}"),
+}
 
 # HOG panel: the patch is faded so the HOG lines in one bright colour stand
 # out on top of it, and the reader still sees which strokes they belong to.
@@ -933,34 +943,83 @@ def fig_8_recognition():
     save_figure(figure, "fig_8_recognition.png")
 
 
+def inlier_groups(results):
+    """Best-match inliers of correct matches, missed known photos and false candidates."""
+    known = results["known"]
+    accepted = results["best_inliers"] >= MIN_RECOGNITION_INLIERS
+    correct = known & accepted & (results["best_id"] == results["source_id"])
+    missed = known & ~accepted
+    # A known photo accepted as another painting would be in none of the
+    # groups; the figure must not hide it.
+    if (known & ~correct & ~missed).any():
+        raise ValueError("a known photo was accepted as the wrong painting")
+    return {
+        "correct": results.loc[correct, "best_inliers"],
+        "missed": results.loc[missed, "best_inliers"],
+        "false": results.loc[~known, "best_inliers"],
+    }
+
+
 def fig_8_inliers():
-    """Inliers of the correct and the false best matches of the validation photos."""
-    results = read_result("recognition_validation.csv", "evaluate_recognition.py")
-    correct = results["known"] & (results["best_id"] == results["source_id"])
-    groups = [
-        (results.loc[~correct, "best_inliers"], FALSE_COLOUR, "False match"),
-        (results.loc[correct, "best_inliers"], CORRECT_COLOUR, "Correct match"),
-    ]
-    # Linear up to 10 inliers (one bar per count), logarithmic above, because
-    # correct matches have up to 100 times more inliers than false ones.
+    """Inliers of the best gallery painting of every validation photo."""
+    groups = inlier_groups(read_result("recognition_validation.csv", "evaluate_recognition.py"))
+    labels = {
+        "false": "False candidate: unknown photo, best gallery painting",
+        "missed": "Missed: known photo below the threshold",
+        "correct": "Correct match: known photo, right painting",
+    }
+    colours = {"false": FALSE_COLOUR, "missed": MISSED_COLOUR, "correct": CORRECT_COLOUR}
+    # One bar per count up to 9, then bars of equal width on the log axis.
     edges = np.concatenate([np.arange(-0.5, 10), np.geomspace(9.5, 600, 19)[1:]])
-    figure, axis = plt.subplots(figsize=(FIGURE_WIDTH, 2.5))
-    for inliers, colour, label in groups:
-        axis.hist(inliers, bins=edges, color=colour, edgecolor="white", linewidth=0.5, label=f"{label} ({len(inliers)})")
-    axis.axvline(MIN_RECOGNITION_INLIERS, color="0.2", linewidth=0.9, linestyle="--")
-    axis.text(MIN_RECOGNITION_INLIERS * 1.04, axis.get_ylim()[1] * 0.9,
+    figure, axis = plt.subplots(figsize=(FIGURE_WIDTH, 2.7))
+    # Stacked, so the missed photo is not hidden behind the false candidates.
+    axis.hist(
+        [groups[name] for name in labels], bins=edges, stacked=True,
+        color=[colours[name] for name in labels], edgecolor="white", linewidth=0.5,
+        label=[f"{label} ({len(groups[name])})" for name, label in labels.items()],
+    )
+    axis.set_ylim(0, axis.get_ylim()[1] * 1.25)  # room for the legend
+    # ymax keeps the line below the legend.
+    axis.axvline(MIN_RECOGNITION_INLIERS, ymax=0.72, color="0.2", linewidth=0.9, linestyle="--")
+    axis.text(MIN_RECOGNITION_INLIERS * 1.06, axis.get_ylim()[1] * 0.55,
               f"threshold = {MIN_RECOGNITION_INLIERS}", fontsize=7)
-    axis.set_xscale("symlog", linthresh=10, linscale=1)
-    ticks = [0, 2, 4, 6, 8, 10, 20, 50, 100, 200, 500]
+    # Logarithmic, with a linear part only below 1 so that 0 can be shown.
+    axis.set_xscale("symlog", linthresh=1, linscale=0.5)
+    ticks = [0, 1, 2, 5, 10, 20, 50, 100, 200, 500]
     axis.set_xticks(ticks, [str(tick) for tick in ticks])
     axis.set_xticks([], minor=True)
     axis.set_xlim(-0.6, 620)
-    axis.set_xlabel("RANSAC inliers of the best gallery painting (logarithmic above 10)")
+    axis.set_xlabel("RANSAC inliers of the best gallery painting (logarithmic scale)")
     axis.set_ylabel("Validation photos")
     style_chart(axis, "y")
-    axis.legend(frameon=False, loc="upper right")
-    figure.subplots_adjust(left=0.07, right=0.98, top=0.97, bottom=0.17)
+    axis.legend(frameon=False, loc="upper right", fontsize=7)
+    figure.subplots_adjust(left=0.07, right=0.98, top=0.97, bottom=0.16)
     save_figure(figure, "fig_8_inliers.png")
+
+
+def fig_8_stress():
+    """Recognition rate as each distortion gets stronger, one panel per distortion."""
+    table = read_result("recognition_stress.csv", "stress_recognition.py")
+    figure, axes = plt.subplots(1, len(STRESS_PANELS), figsize=(FIGURE_WIDTH, 1.9), sharey=True)
+    for axis, (distortion, (title, tick_format)) in zip(axes, STRESS_PANELS.items()):
+        rows = table[table["distortion"] == distortion]
+        rates = rows["recognition_rate"] * 100
+        # Evenly spaced levels, from the mildest (left) to the hardest.
+        positions = np.arange(len(rows))
+        axis.plot(positions, rates, color=CORRECT_COLOUR, linewidth=1.5, marker="o", markersize=4)
+        for position, rate in zip(positions, rates):
+            axis.annotate(f"{rate:.0f}", (position, rate), xytext=(0, 4), textcoords="offset points",
+                          ha="center", fontsize=7)
+        axis.set_xticks(positions, [tick_format.format(level) for level in rows["level"]])
+        axis.set_xlim(-0.4, len(rows) - 0.6)
+        axis.set_title(title)
+        style_chart(axis, "y")
+    axes[0].set_ylim(0, 112)
+    axes[0].set_yticks([0, 25, 50, 75, 100])
+    axes[0].set_ylabel("Recognised photos (%)")
+    figure.supxlabel("Level of the distortion, stronger to the right", fontsize=FIGURE_FONT_SIZE, y=0.02)
+    figure.subplots_adjust(left=0.075, right=0.99, top=0.82, bottom=0.21, wspace=0.12)
+    save_figure(figure, "fig_8_stress.png")
 
 
 # Figure name on the command line -> function that draws it.
@@ -982,6 +1041,7 @@ FIGURES = {
     "fig_5_misclassified": fig_5_misclassified,
     "fig_8_recognition": fig_8_recognition,
     "fig_8_inliers": fig_8_inliers,
+    "fig_8_stress": fig_8_stress,
 }
 
 

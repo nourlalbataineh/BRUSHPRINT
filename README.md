@@ -119,6 +119,12 @@ python scripts/evaluate_recognition.py test         # results/recognition_result
 python scripts/evaluate_recognition.py photos       # real photos in output/photos/known/ and unknown/
 ```
 
+To see how strong one distortion must be before recognition fails (written to `results/recognition_stress.csv`), run:
+
+```bash
+python scripts/stress_recognition.py
+```
+
 A real photo of a gallery painting is named after it, `<painting_id>.jpg` (ids are in `results/painting_info.csv`).
 
 ## Tests
