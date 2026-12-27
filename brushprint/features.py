@@ -22,9 +22,8 @@ import math
 import cv2
 import numpy as np
 import pandas as pd
-from skimage.feature import graycomatrix, graycoprops, hog
+from skimage.feature import graycomatrix, graycoprops, hog, local_binary_pattern
 
-from brushprint.arithmetic import uniform_lbp
 from brushprint.config import (
     BRIGHT_LEVEL,
     DARK_LEVEL,
@@ -145,9 +144,10 @@ def image_colour_features(hsv, gray):
 def lbp_codes(patch):
     """Uniform LBP code (0 to LBP_BINS - 1) of every pixel, without the outer ring."""
     check_gray(patch)
+    codes = local_binary_pattern(patch, LBP_POINTS, LBP_RADIUS, method="uniform")
     # Pixels on the outer ring have no full neighbourhood, so their codes
-    # would describe the image border, not the paint: they are left out.
-    return uniform_lbp(patch, LBP_POINTS, LBP_RADIUS)
+    # describe the image border, not the paint: they are left out.
+    return codes[LBP_RADIUS:-LBP_RADIUS, LBP_RADIUS:-LBP_RADIUS]
 
 
 def lbp_features(patch):

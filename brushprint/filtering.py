@@ -11,7 +11,6 @@ because equalizing each colour channel separately would change the colours.
 import cv2
 import numpy as np
 
-from brushprint.arithmetic import clahe
 from brushprint.config import (
     AVERAGE_KERNEL,
     CLAHE_CLIP_LIMIT,
@@ -86,7 +85,8 @@ def equalize_clahe(gray, clip_limit=CLAHE_CLIP_LIMIT, tiles=CLAHE_TILES):
     check_gray(gray)
     # Each tile gets its own mapping, so a dark corner and a bright sky are
     # both stretched; the clip limit stops flat areas being stretched into noise.
-    return clahe(gray, clip_limit, tiles)
+    clahe = cv2.createCLAHE(clipLimit=clip_limit, tileGridSize=(tiles, tiles))
+    return clahe.apply(gray)
 
 
 def gray_histogram(gray, bins=HISTOGRAM_BINS):
