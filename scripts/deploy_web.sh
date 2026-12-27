@@ -32,13 +32,18 @@ HOOKS=$(cd "$(git rev-parse --git-path hooks)" && pwd)
 # A separate folder that shares this repository's objects and identity.
 FOLDER=$(mktemp -d)
 trap 'git worktree remove --force "$FOLDER/site" 2>/dev/null || true; rm -rf "$FOLDER"' EXIT
-git worktree add --quiet --detach --no-checkout "$FOLDER/site"
+git worktree add --quiet --detach "$FOLDER/site"
+(
+    # A branch without history starts with the files of the current commit;
+    # they are removed, so that only the site is published.
+    cd "$FOLDER/site"
+    git checkout --quiet --orphan "deploy-$SOURCE-$$"
+    git rm -r --quiet --force .
+)
 cp -R "$SITE/." "$FOLDER/site/"
 
 (
     cd "$FOLDER/site"
-    git checkout --quiet --orphan "deploy-$SOURCE-$$"
-    git rm -r --quiet --cached . 2>/dev/null || true
     git add --all --force .
     git -c core.hooksPath="$HOOKS" commit --quiet -m "Web console built from $SOURCE"
     # Only this branch is ever force-pushed.
