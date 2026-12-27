@@ -15,6 +15,7 @@ import cv2
 import numpy as np
 from PIL import Image
 
+from brushprint.arithmetic import hsv_saturation, resize_area
 from brushprint.config import (
     BORDER_FRACTION,
     MAX_PATCH_DRAWS,
@@ -68,14 +69,17 @@ def resize_short_side(image, size):
         new_width = size
         new_height = round(height * scale)
 
-    # INTER_AREA averages the pixels it merges, so shrinking does not alias
+    # Each new pixel averages the pixels it covers, so shrinking does not alias
     # fine brushwork into false patterns.
-    return cv2.resize(image, (new_width, new_height), interpolation=cv2.INTER_AREA)
+    return resize_area(image, new_width, new_height)
 
 
 def to_hsv(image):
     """Convert RGB to HSV. OpenCV ranges: H 0-179, S 0-255, V 0-255."""
-    return cv2.cvtColor(image, cv2.COLOR_RGB2HSV)
+    hsv = cv2.cvtColor(image, cv2.COLOR_RGB2HSV)
+    # OpenCV's saturation can differ by one level between processors.
+    hsv[:, :, 1] = hsv_saturation(image)
+    return hsv
 
 
 def to_gray(image):
