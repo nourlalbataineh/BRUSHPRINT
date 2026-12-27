@@ -179,3 +179,22 @@ HARRIS_THRESHOLD = 2e-5
 # than this the medians are not reliable, so the shape features are 0.
 MIN_POOLED_STROKES = 20
 ORIENTATION_BINS = 8  # 22.5 degrees each; bin 0 is centred on 0 degrees
+
+# Classification (brushprint/models.py). The grids are small on purpose: with
+# 789 train paintings a fine grid would mostly fit the noise of the folds.
+# C is the inverse of the regularisation strength (small C = simpler model).
+LR_C = [0.01, 0.1, 1, 10]
+# The solver's default of 100 steps can stop before the solution is reached.
+LR_MAX_ITER = 5000
+KNN_NEIGHBOURS = [3, 5, 9, 15]
+KNN_WEIGHTS = ["uniform", "distance"]
+SVM_C = [0.1, 1, 10, 100]
+SVM_GAMMA = ["scale", 0.0001, 0.001, 0.01]
+# More trees only make the forest more stable, so their number is not tuned.
+RF_TREES = 300
+RF_MAX_DEPTH = [None, 10, 20]
+RF_MIN_SAMPLES_LEAF = [1, 3]
+CV_FOLDS = 5
+# Macro F1 is the mean of the F1 scores of the three painters, so a model
+# cannot look good by ignoring one of them.
+CV_SCORING = "f1_macro"

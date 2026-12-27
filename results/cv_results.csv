@@ -1,0 +1,6 @@
+model,best_parameters,cv_accuracy_mean,cv_accuracy_std,cv_macro_f1_mean,cv_macro_f1_std
+baseline,{},0.3295,0.0008,0.1652,0.0003
+logistic_regression,"{""C"": 0.1}",0.8999,0.0289,0.8996,0.0291
+knn,"{""n_neighbors"": 9, ""weights"": ""distance""}",0.8720,0.0128,0.8711,0.0124
+svm_rbf,"{""C"": 10, ""gamma"": 0.001}",0.9176,0.0179,0.9178,0.0177
+random_forest,"{""max_depth"": null, ""min_samples_leaf"": 1}",0.9011,0.0202,0.9009,0.0201

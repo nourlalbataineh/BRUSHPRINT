@@ -71,6 +71,12 @@ To build the feature dataset (one row per painting: colour, texture, edge and st
 python scripts/extract_features.py
 ```
 
+To tune and train the classifiers with cross-validation on the train split (scores written to `results/cv_results.csv`, trained models to `output/models/`), run:
+
+```bash
+python scripts/train_models.py
+```
+
 To draw the report figures into `figures/` (all of them, or one by name), run:
 
 ```bash
