@@ -10,6 +10,7 @@ columns painting_id, description, source.
 Writes results/painting_info.csv.
 """
 
+import re
 import sys
 from pathlib import Path
 
@@ -43,8 +44,36 @@ STYLE_NAMES = {
     "Early_Renaissance": "Early Renaissance",
     "High_Renaissance": "High Renaissance",
 }
+# Words that stay lower case in a title, unless they come first.
+SMALL_WORDS = [
+    "a", "an", "the", "and", "of", "in", "on", "at", "to", "by", "for", "with", "near", "from",
+    "de", "du", "la", "le", "les",
+]
+ROMAN_NUMERALS = ["ii", "iii", "iv", "v", "vi", "vii", "viii", "ix", "x"]
 UNKNOWN_VALUE = "unknown"
 TEMPLATE_SOURCE = "WikiArt metadata (file name, genre and style)"
+
+
+def title_case(title):
+    """Capitals and apostrophes for a title taken from a file name."""
+    # In file names an apostrophe became a space: "artist s house" is
+    # "artist's house" and "port d aval" is "port d'aval".
+    title = re.sub(r" s\b", "'s", title.lower())
+    title = re.sub(r"\b([dl]) (?=\w)", r"\1'", title)
+
+    words = []
+    for word in title.split():
+        if word in ROMAN_NUMERALS:
+            words.append(word.upper())
+        elif word in SMALL_WORDS:
+            words.append(word)
+        elif word.startswith(("d'", "l'")):
+            words.append(word[:2] + word[2:].capitalize())
+        else:
+            words.append(word.capitalize())
+    # The first word always starts with a capital, even a small one.
+    words[0] = words[0][0].upper() + words[0][1:]
+    return " ".join(words)
 
 
 def template_description(title, artist, year, style, genre):
@@ -56,8 +85,8 @@ def template_description(title, artist, year, style, genre):
 
 def info_row(painting_id, title, artist_slug, year, style, genre):
     """The row of one painting, with readable names and a template description."""
-    # File names have no capitals or accents, so titles are only approximate.
-    title = title[0].upper() + title[1:]
+    # File names have no accents or hyphens, so titles are only approximate.
+    title = title_case(title)
     artist = ARTIST_NAMES[artist_slug]
     year = str(year) if year != "" else UNKNOWN_VALUE
     style = STYLE_NAMES.get(style, style)
