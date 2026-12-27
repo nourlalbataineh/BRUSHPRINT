@@ -56,6 +56,21 @@ from brushprint.segmentation import segment_patches
 # Number of uniform LBP codes: P + 1 uniform patterns plus one for the rest.
 LBP_BINS = LBP_POINTS + 2
 
+# Feature groups compared in the ablation, by the start of the column name.
+FEATURE_GROUPS = {
+    "Colour and intensity": ("image_",),
+    "Texture (LBP, GLCM, Gabor)": ("lbp_", "glcm_", "gabor_"),
+    "Edges and strokes (HOG, Harris, strokes)": ("hog_", "harris_", "edge_", "stroke_"),
+}
+
+
+def feature_group(name):
+    """The group a feature column belongs to, from the start of its name."""
+    for group, prefixes in FEATURE_GROUPS.items():
+        if name.startswith(prefixes):
+            return group
+    raise ValueError(f"{name!r} does not belong to any feature group")
+
 
 def normalised_counts(counts):
     """Divide counts by their total so they sum to 1; all zeros if there is nothing to count."""

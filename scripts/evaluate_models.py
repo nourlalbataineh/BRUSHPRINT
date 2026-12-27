@@ -8,6 +8,7 @@ It writes to results/:
     test_results.csv         one row per model: accuracy and macro averages
     test_per_class.csv       precision, recall and F1 of every painter
     test_predictions.csv     the painter predicted by every model for every painting
+    test_probabilities.csv   the SVM's probability of each painter for every painting
     feature_importance.csv   permutation importance of the best model and
                              impurity importance of the Random Forest
 """
@@ -22,7 +23,7 @@ import pandas as pd
 # imports. Adding the project folder lets it import the brushprint package.
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from brushprint.config import OUTPUT_DIR, RESULTS_DIR  # noqa: E402
+from brushprint.config import CLASS_NAMES, OUTPUT_DIR, RESULTS_DIR  # noqa: E402
 from brushprint.evaluation import (  # noqa: E402
     best_model_name,
     overall_scores,
@@ -65,6 +66,21 @@ def importance_table(best_model, forest, X, y):
     return table.sort_values("permutation_mean", ascending=False, kind="stable")
 
 
+def probability_table(svm, test, X):
+    """One row per painting: the SVM's label and its probability for each painter.
+
+    The label comes from the votes of the decision function, the
+    probabilities from sigmoids fitted to it, so for a few paintings the most
+    probable painter is not the predicted one.
+    """
+    table = test[["image_id", "label"]].copy()
+    table["svm_prediction"] = svm.predict(X)
+    probabilities = pd.DataFrame(svm.predict_proba(X), columns=svm.classes_, index=test.index)
+    for name in CLASS_NAMES:
+        table[f"p_{name}"] = probabilities[name]
+    return table
+
+
 def main():
     test = load_features("test")
     X, y = features_and_labels(test)
@@ -88,6 +104,7 @@ def main():
     save_table(results, "test_results.csv")
     save_table(per_class, "test_per_class.csv")
     save_table(predictions, "test_predictions.csv")
+    save_table(probability_table(models["svm_rbf"], test, X), "test_probabilities.csv")
     save_table(importance_table(models[best], models["random_forest"], X, y), "feature_importance.csv")
 
     print(results.round(4).to_string(index=False))

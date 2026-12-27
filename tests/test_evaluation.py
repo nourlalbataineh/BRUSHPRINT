@@ -9,10 +9,8 @@ import pytest
 from brushprint import evaluation
 from brushprint.config import CLASS_NAMES, LABEL_SHUFFLES, PROJECT_DIR, RESULTS_DIR, SEED
 from brushprint.evaluation import (
-    FEATURE_GROUPS,
     ablation_test,
     best_model_name,
-    feature_group,
     group_columns,
     learning_curve_test,
     overall_scores,
@@ -21,6 +19,7 @@ from brushprint.evaluation import (
     permutation_scores,
     shuffled_label_test,
 )
+from brushprint.features import FEATURE_GROUPS, feature_group
 from brushprint.models import build_baseline, build_pipelines, features_and_labels, load_features
 
 MODEL_NAMES = ["baseline", *build_pipelines()]
@@ -175,7 +174,8 @@ def test_evaluation_script_predicts_the_test_rows_and_trains_nothing(monkeypatch
     script = load_script("evaluate_models")
     X, y = features_and_labels(load_features("train"))
     forest = build_pipelines()["random_forest"][0].set_params(model__n_estimators=5).fit(X, y)
-    models = {"baseline": build_baseline().fit(X, y), "random_forest": forest}
+    svm = build_pipelines()["svm_rbf"][0].fit(X, y)
+    models = {"baseline": build_baseline().fit(X, y), "random_forest": forest, "svm_rbf": svm}
     monkeypatch.setattr(script, "load_models", lambda: models)
     monkeypatch.setattr(script, "best_model_name", lambda: "random_forest")
     monkeypatch.setattr(script, "permutation_scores", lambda model, X, y: (np.zeros(X.shape[1]),) * 2)
@@ -188,6 +188,9 @@ def test_evaluation_script_predicts_the_test_rows_and_trains_nothing(monkeypatch
     assert predictions["image_id"].tolist() == test["image_id"].tolist()
     expected = forest.predict(features_and_labels(test)[0])
     assert predictions["random_forest"].tolist() == expected.tolist()
+    probabilities = pd.read_csv(tmp_path / "test_probabilities.csv")
+    assert probabilities["svm_prediction"].tolist() == predictions["svm_rbf"].tolist()
+    assert probabilities[[f"p_{name}" for name in CLASS_NAMES]].sum(axis=1).to_numpy() == pytest.approx(1, abs=2e-4)
     results = pd.read_csv(tmp_path / "test_results.csv").set_index("model")
     assert results.loc["baseline", "accuracy"] == pytest.approx(1 / 3, abs=1e-3)
 
