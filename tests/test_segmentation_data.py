@@ -14,10 +14,6 @@ SCRIPT_PATH = PROJECT_DIR / "scripts" / "stroke_statistics.py"
 N_IMAGES = 10
 # Over all 9,468 train patches the count ranged from 0 to 379 strokes.
 MAX_STROKES_PER_PATCH = 500
-# Another processor or operating system can round pixel values differently,
-# which adds or removes a few strokes, so a fresh run may differ slightly.
-STROKE_COUNT_TOLERANCE = 0.0005  # relative: about 200 of 400,000 strokes
-STROKE_STATS_TOLERANCE = 0.02    # the saved values have 2 decimals
 
 
 def load_script():
@@ -66,11 +62,4 @@ def test_saved_stroke_statistics_match_a_fresh_run(metadata):
 
     saved = pd.read_csv(stroke_statistics.STROKE_STATS_CSV)
     assert list(saved["class"]) == CLASS_NAMES
-    np.testing.assert_allclose(summary["n_strokes"], saved["n_strokes"], rtol=STROKE_COUNT_TOLERANCE)
-    pd.testing.assert_frame_equal(
-        saved.drop(columns="n_strokes"),
-        summary.round(2).drop(columns="n_strokes"),
-        check_dtype=False,
-        rtol=0,
-        atol=STROKE_STATS_TOLERANCE,
-    )
+    pd.testing.assert_frame_equal(saved, summary.round(2), check_dtype=False)
