@@ -28,7 +28,11 @@ def load_gray_for_matching(path, long_side):
     gray = cv2.imread(str(path), cv2.IMREAD_GRAYSCALE)
     if gray is None:
         raise ValueError(f"cannot read image: {path}")
+    return resize_for_matching(gray, long_side)
 
+
+def resize_for_matching(gray, long_side):
+    """Resize a grayscale image so its long side is long_side."""
     height, width = gray.shape
     scale = long_side / max(height, width)
     # round() and max(1, ...) keep the short side a valid size; the long side
