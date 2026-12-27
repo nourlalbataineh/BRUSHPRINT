@@ -17,6 +17,12 @@ N_PAINTINGS = 987
 N_PER_CLASS = 329
 N_FEATURES = 149
 N_RECHECKED = 6
+# Another processor or operating system can round pixel values differently, so
+# a fresh extraction may differ slightly from the saved one. Differences are
+# measured in standard deviations of each feature over the dataset, because
+# the features have very different scales.
+MAX_FEATURE_DIFFERENCE = 0.25  # any single feature of a painting
+MEAN_FEATURE_DIFFERENCE = 0.01  # average over the features of a painting
 
 
 def load_script():
@@ -71,13 +77,15 @@ def test_saved_rows_match_a_fresh_extraction(features, metadata):
     # A few paintings of every split, re-extracted from the images.
     sample = metadata.sample(N_RECHECKED, random_state=SEED)
     names = extract_features.feature_columns(features)
+    spread = features[names].std().to_numpy(float)
     for class_name, image_id in zip(sample["class"], sample["image_id"]):
         row, patch_table = extract_features.painting_rows(class_name, image_id)
         assert len(patch_table) == N_PATCHES
         saved = features.loc[features["image_id"] == image_id, names].iloc[0]
         fresh = pd.Series(row)[names]
-        # The CSV keeps 6 significant digits.
-        np.testing.assert_allclose(saved.to_numpy(float), fresh.to_numpy(float), rtol=1e-5, atol=1e-9)
+        difference = np.abs(saved.to_numpy(float) - fresh.to_numpy(float)) / spread
+        assert difference.max() <= MAX_FEATURE_DIFFERENCE, f"{image_id}: {names[difference.argmax()]}"
+        assert difference.mean() <= MEAN_FEATURE_DIFFERENCE, image_id
 
 
 def test_example_table_matches_the_dataset(features):
