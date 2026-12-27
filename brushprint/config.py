@@ -205,3 +205,54 @@ PERMUTATION_REPEATS = 30
 # One shuffle of the labels can be lucky, so the test is repeated.
 LABEL_SHUFFLES = 10
 LEARNING_CURVE_FRACTIONS = [0.10, 0.25, 0.50, 0.75, 1.0]
+
+# Recognition of known paintings (brushprint/recognition.py).
+# The gallery is a lookup table of known paintings: the whole dataset plus the
+# finished Leonardo da Vinci paintings below. Leonardo is never a class of the
+# painter classifier.
+GALLERY_DIR = OUTPUT_DIR / "gallery"
+QUERIES_DIR = OUTPUT_DIR / "queries"
+# Phone photos, if there are any, in the subfolders known/ and unknown/.
+PHOTOS_DIR = OUTPUT_DIR / "photos"
+WIKIART_DIR = DATA_DIR / "wikiart"
+LEONARDO_CLASS = "leonardo"
+# Files in Data/wikiart/, read only.
+LEONARDO_PAINTINGS = [
+    "Early_Renaissance/leonardo-da-vinci_annunciation-1.jpg",
+    "Early_Renaissance/leonardo-da-vinci_madonna-with-a-flower-madonna-benois.jpg",
+    "Early_Renaissance/leonardo-da-vinci_portrait-of-a-musician-1485.jpg",
+    "Early_Renaissance/leonardo-da-vinci_portrait-of-ginevra-benci.jpg",
+    "Early_Renaissance/leonardo-da-vinci_the-baptism-of-christ.jpg",
+    "Early_Renaissance/leonardo-da-vinci_the-madonna-of-the-carnation.jpg",
+    "Early_Renaissance/leonardo-da-vinci_virgin-of-the-rocks.jpg",
+    "High_Renaissance/leonardo-da-vinci_annunciation.jpg",
+    "High_Renaissance/leonardo-da-vinci_madonna-litta-madonna-and-the-child(1).jpg",
+    "High_Renaissance/leonardo-da-vinci_madonna-with-the-yarnwinder.jpg",
+    "High_Renaissance/leonardo-da-vinci_mona-lisa.jpg",
+    "High_Renaissance/leonardo-da-vinci_portrait-of-an-unknown-woman-la-belle-ferroniere.jpg",
+    "High_Renaissance/leonardo-da-vinci_salvator-mundi-1500.jpg",
+    "High_Renaissance/leonardo-da-vinci_st-john-the-baptist.jpg",
+    "High_Renaissance/leonardo-da-vinci_the-lady-with-the-ermine-cecilia-gallerani-1496.jpg",
+    "High_Renaissance/leonardo-da-vinci_the-last-supper-1495.jpg",
+    "High_Renaissance/leonardo-da-vinci_the-virgin-and-child-with-st-anne-1510.jpg",
+    "High_Renaissance/leonardo-da-vinci_the-virgin-of-the-rocks.jpg",
+]
+# The best gallery painting is accepted only with at least this many inliers.
+# It is the midpoint, rounded up, between the highest false match (8) and the
+# lowest correct match (19) of the validation queries.
+MIN_RECOGNITION_INLIERS = 14
+
+# Simulated photos of paintings (scripts/make_queries.py). Each value is drawn
+# at random between these limits, with a generator seeded from the query id.
+N_KNOWN_QUERIES = 200    # gallery paintings: all of Leonardo, the rest per class
+N_UNKNOWN_QUERIES = 200  # paintings that are not in the gallery
+QUERY_KEEP_AREA = (0.70, 1.00)     # part of the painting's area left after cropping
+QUERY_CORNER_SHIFT = 0.10          # each corner moves by up to this part of the side
+QUERY_ROTATION = 10.0              # degrees, in either direction
+QUERY_LONG_SIDE = (480, 960)       # pixels, of the whole photo
+QUERY_MARGIN = 0.05                # background on every side, part of the painting's long side
+QUERY_BRIGHTNESS = (0.80, 1.20)    # factor on every pixel
+QUERY_CONTRAST = (0.80, 1.20)      # factor on the difference from the mean
+QUERY_BLUR_SIGMA = (0.0, 1.5)      # pixels
+QUERY_NOISE_SIGMA = (0.0, 5.0)     # gray levels
+QUERY_JPEG_QUALITY = (50, 85)

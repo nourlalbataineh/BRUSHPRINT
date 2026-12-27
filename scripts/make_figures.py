@@ -44,12 +44,16 @@ from brushprint.config import (  # noqa: E402
     FIGURES_DIR,
     GABOR_ANGLES,
     GABOR_WAVELENGTHS,
+    GALLERY_DIR,
     HOG_CELL,
     HOG_ORIENTATIONS,
     METADATA_CSV,
+    MIN_RECOGNITION_INLIERS,
     ORIENTATION_BINS,
     PAINTER_NAMES,
     PATCH_SIZE,
+    PROJECT_DIR,
+    QUERIES_DIR,
     RESULTS_DIR,
     SEED,
 )
@@ -75,6 +79,7 @@ from brushprint.preprocessing import (  # noqa: E402
     load_rgb,
     preprocess,
 )
+from brushprint.recognition import GALLERY_CSV_NAME, match_picture  # noqa: E402
 from brushprint.segmentation import adaptive_threshold, segment_patches  # noqa: E402
 
 # Every figure is drawn at its size in the report, in the report's font, so
@@ -123,6 +128,14 @@ SCORE_COLOURS = {"accuracy": "#1f4e8c", "macro_f1": "#8fb8e8"}
 EVIDENCE_COLOUR = "#1f4e8c"
 N_IMPORTANT_FEATURES = 20
 N_MISCLASSIFIED = 8
+
+# Recognition figures. The examples are validation photos: three known
+# paintings and one that is not in the gallery.
+RECOGNITION_EXAMPLES = ["known_198", "known_026", "known_010", "unknown_108"]
+MATCH_LINE_COLOUR = (0, 220, 60)  # RGB 0-255
+MAX_MATCH_LINES = 40
+CORRECT_COLOUR = "#1f4e8c"
+FALSE_COLOUR = "#f2a600"
 
 # HOG panel: the patch is faded so the HOG lines in one bright colour stand
 # out on top of it, and the reader still sees which strokes they belong to.
@@ -895,6 +908,61 @@ def fig_5_misclassified():
     save_figure(figure, "fig_5_misclassified.png")
 
 
+def fig_8_recognition():
+    """Simulated photos beside their best gallery painting: three recognised, one unknown."""
+    results = read_result("recognition_validation.csv", "evaluate_recognition.py").set_index("query_id")
+    titles = read_result("painting_info.csv", "build_painting_info.py").set_index("painting_id")["title"]
+    files = pd.read_csv(GALLERY_DIR / GALLERY_CSV_NAME).set_index("painting_id")["file"]
+
+    # The first two examples are wide paintings, so their row is lower.
+    figure, axes = plt.subplots(2, 2, figsize=(FIGURE_WIDTH, 4.4), gridspec_kw={"height_ratios": [0.42, 0.73]})
+    for axis, query_id in zip(axes.flat, RECOGNITION_EXAMPLES):
+        best_id, inliers = results.loc[query_id, ["best_id", "best_inliers"]]
+        axis.imshow(match_picture(
+            QUERIES_DIR / f"{query_id}.jpg", PROJECT_DIR / files[best_id],
+            MATCH_LINE_COLOUR, line_width=2, max_lines=MAX_MATCH_LINES,
+        ))
+        title = textwrap.shorten(titles[best_id], width=45, placeholder=" …")
+        if inliers >= MIN_RECOGNITION_INLIERS:
+            axis.set_title(f"Recognised: {title}\n{inliers} inliers")
+        else:
+            axis.set_title(f"Unknown. Rejected candidate: {title}\n{inliers} inliers")
+        axis.axis("off")
+        axis.set_anchor("N")  # panels of a row start at the same height
+    figure.subplots_adjust(left=0.01, right=0.99, top=0.92, bottom=0.01, wspace=0.04, hspace=0.21)
+    save_figure(figure, "fig_8_recognition.png")
+
+
+def fig_8_inliers():
+    """Inliers of the correct and the false best matches of the validation photos."""
+    results = read_result("recognition_validation.csv", "evaluate_recognition.py")
+    correct = results["known"] & (results["best_id"] == results["source_id"])
+    groups = [
+        (results.loc[~correct, "best_inliers"], FALSE_COLOUR, "False match"),
+        (results.loc[correct, "best_inliers"], CORRECT_COLOUR, "Correct match"),
+    ]
+    # Linear up to 10 inliers (one bar per count), logarithmic above, because
+    # correct matches have up to 100 times more inliers than false ones.
+    edges = np.concatenate([np.arange(-0.5, 10), np.geomspace(9.5, 600, 19)[1:]])
+    figure, axis = plt.subplots(figsize=(FIGURE_WIDTH, 2.5))
+    for inliers, colour, label in groups:
+        axis.hist(inliers, bins=edges, color=colour, edgecolor="white", linewidth=0.5, label=f"{label} ({len(inliers)})")
+    axis.axvline(MIN_RECOGNITION_INLIERS, color="0.2", linewidth=0.9, linestyle="--")
+    axis.text(MIN_RECOGNITION_INLIERS * 1.04, axis.get_ylim()[1] * 0.9,
+              f"threshold = {MIN_RECOGNITION_INLIERS}", fontsize=7)
+    axis.set_xscale("symlog", linthresh=10, linscale=1)
+    ticks = [0, 2, 4, 6, 8, 10, 20, 50, 100, 200, 500]
+    axis.set_xticks(ticks, [str(tick) for tick in ticks])
+    axis.set_xticks([], minor=True)
+    axis.set_xlim(-0.6, 620)
+    axis.set_xlabel("RANSAC inliers of the best gallery painting (logarithmic above 10)")
+    axis.set_ylabel("Validation photos")
+    style_chart(axis, "y")
+    axis.legend(frameon=False, loc="upper right")
+    figure.subplots_adjust(left=0.07, right=0.98, top=0.97, bottom=0.17)
+    save_figure(figure, "fig_8_inliers.png")
+
+
 # Figure name on the command line -> function that draws it.
 FIGURES = {
     "fig_3_1": fig_3_1,
@@ -912,6 +980,8 @@ FIGURES = {
     "fig_5_learning_curve": fig_5_learning_curve,
     "fig_5_ablation": fig_5_ablation,
     "fig_5_misclassified": fig_5_misclassified,
+    "fig_8_recognition": fig_8_recognition,
+    "fig_8_inliers": fig_8_inliers,
 }
 
 

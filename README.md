@@ -18,6 +18,8 @@ Course project for *Computer Vision (606384)*, University of Petra, Fall 2026/20
 6. **Classification** with several classical classifiers
 7. **Evaluation**: model comparison, confusion matrices and feature importance
 
+An extension also [recognises known paintings](#recognising-known-paintings) in a photo.
+
 ## Dataset
 
 | Class | Images | Train | Test |
@@ -95,6 +97,29 @@ To draw the report figures into `figures/` (all of them, or one by name), run:
 python scripts/make_figures.py
 python scripts/make_figures.py fig_3_1
 ```
+
+## Recognising known paintings
+
+Besides naming the painter, BrushPrint can recognise *which* painting a photo shows. The photo is matched with SIFT features and a RANSAC homography against a gallery of 1,005 known paintings: the whole dataset and 18 paintings by Leonardo da Vinci. If no painting has enough matching points, the photo is "unknown" and the painter classifier (trained with `train_models.py`) is used instead. Nothing here changes the classifier or its results.
+
+Build the gallery and the descriptions once, then identify a photo:
+
+```bash
+python scripts/build_gallery.py         # features of every known painting, in output/gallery/
+python scripts/build_painting_info.py   # results/painting_info.csv
+python scripts/identify.py photo.jpg
+```
+
+To repeat the evaluation on simulated photos (cropped, rotated, in perspective, blurred, noisy and compressed), run:
+
+```bash
+python scripts/make_queries.py
+python scripts/evaluate_recognition.py validation   # proposes the threshold
+python scripts/evaluate_recognition.py test         # results/recognition_results.csv
+python scripts/evaluate_recognition.py photos       # real photos in output/photos/known/ and unknown/
+```
+
+A real photo of a gallery painting is named after it, `<painting_id>.jpg` (ids are in `results/painting_info.csv`).
 
 ## Tests
 
