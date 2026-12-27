@@ -25,9 +25,10 @@ from joblib import Parallel, delayed
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from brushprint.config import GALLERY_DIR, MATCH_LONG_SIDE, PROJECT_DIR, RESULTS_DIR  # noqa: E402
+from brushprint.gallery_search import pack_features  # noqa: E402
 from brushprint.preprocessing import load_rgb  # noqa: E402
 from brushprint.recognition import GALLERY_CSV_NAME  # noqa: E402
-from brushprint.web import encode_jpeg, pack_features, shrink_to  # noqa: E402
+from brushprint.web import encode_jpeg, shrink_to  # noqa: E402
 
 PAINTING_INFO_CSV = RESULTS_DIR / "painting_info.csv"
 INFO_COLUMNS = ["title", "artist", "year", "style", "description", "source", "generated_by"]

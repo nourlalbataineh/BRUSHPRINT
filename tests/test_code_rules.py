@@ -6,6 +6,7 @@ while an aliased import such as "import cv2 as cv" is still caught.
 """
 
 import ast
+import re
 
 from brushprint.config import PROJECT_DIR
 
@@ -77,6 +78,30 @@ def test_no_opencv_window_functions_in_the_code():
     assert problems == [], "OpenCV window functions are not allowed; use matplotlib:\n" + "\n".join(problems)
 
 
+def find_window_names_in_text(text, file_label):
+    """Return one message per line of a web file that uses an OpenCV window function."""
+    # The web files hold Python inside JavaScript strings, so they are searched
+    # as text; the name must follow "cv2." or "cv.".
+    pattern = re.compile(r"\bcv2?\.(" + "|".join(sorted(WINDOW_FUNCTIONS)) + r")\b")
+    problems = []
+    for line_number, line in enumerate(text.splitlines(), start=1):
+        for match in pattern.finditer(line):
+            problems.append(f"{file_label}:{line_number}: {match.group(0)}")
+    return problems
+
+
+def test_no_opencv_window_functions_in_the_web_console():
+    files = [path for path in sorted((PROJECT_DIR / "web").rglob("*")) if path.suffix in {".js", ".html", ".css"}]
+    files.append(PROJECT_DIR / "scripts" / "check_web.mjs")
+    assert len(files) > 1
+
+    problems = []
+    for path in files:
+        label = str(path.relative_to(PROJECT_DIR))
+        problems.extend(find_window_names_in_text(path.read_text(encoding="utf-8"), label))
+    assert problems == []
+
+
 # =============================================================================
 # SELF-CHECKS: the scanner must catch every form and allow matplotlib
 # =============================================================================
@@ -124,3 +149,8 @@ def test_scanner_allows_matplotlib_imshow():
 def test_scanner_ignores_comments_and_strings():
     source = "# never call cv2.imshow\nnote = 'cv2.imshow is not allowed'\n"
     assert find_window_function_uses(source, "example.py") == []
+
+
+def test_text_scanner_finds_python_inside_javascript():
+    text = "const code = `\nimport cv2\ncv2.imshow('window', image)\n`;\nplt.imshow(image);\n"
+    assert find_window_names_in_text(text, "example.js") == ["example.js:3: cv2.imshow"]

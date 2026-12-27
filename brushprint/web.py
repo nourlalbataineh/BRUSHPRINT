@@ -33,10 +33,15 @@ from PIL import Image
 
 from brushprint.config import (
     BORDER_FRACTION,
-    MATCH_LONG_SIDE,
+    CLAHE_CLIP_LIMIT,
+    CLAHE_TILES,
+    CLOSING_ITERATIONS,
+    CLOSING_KERNEL,
     MAX_PATCH_OVERLAP,
+    MAX_STROKE_AREA,
     MIN_PATCH_GRADIENT,
     MIN_RECOGNITION_INLIERS,
+    MIN_STROKE_AREA,
     PATCH_SIZE,
     TARGET_SHORT_SIDE,
 )
@@ -47,15 +52,15 @@ from brushprint.features import (
     painting_features,
 )
 from brushprint.filtering import equalize_clahe, gaussian_filter, gray_histogram
-from brushprint.matching import resize_for_matching, sift_features
-from brushprint.preprocessing import crop_border, load_rgb, patch_candidates, preprocess_rgb
-from brushprint.recognition import (
-    UNKNOWN,
-    best_matches,
-    decide,
-    rank_scores,
-    symmetric_inlier_points,
+from brushprint.gallery_search import (
+    TOP_CANDIDATES,
+    decode_for_matching,
+    finish_search,
+    match_batches,
+    photo_features,
 )
+from brushprint.preprocessing import crop_border, load_rgb, patch_candidates, preprocess_rgb
+from brushprint.recognition import UNKNOWN, decide, rank_scores
 from brushprint.segmentation import canny_thresholds, segment_patches
 
 STEP_NAMES = [
@@ -65,9 +70,6 @@ STEP_NAMES = [
 DISPLAY_SIDE = 720      # pixels; long side of the largest image shown
 JPEG_QUALITY = 88
 HISTOGRAM_BARS = 64     # 4 gray levels per bar
-MAX_MATCH_LINES = 40    # more lines would hide the paintings
-TOP_CANDIDATES = 5
-GALLERY_BATCH = 15      # paintings compared between two progress messages
 
 # Grayscale images are shown from dark brown to cream instead of black to white.
 AMBER = LinearSegmentedColormap.from_list("amber", ["#0F0B08", "#6E4F26", "#C79A55", "#F3E3C0"])
@@ -224,80 +226,8 @@ def svm_predict(model, features):
 
 
 # =============================================================================
-# GALLERY: the SIFT features of the known paintings in one block of bytes
-# =============================================================================
-
-
-def pack_features(points, descriptors):
-    """The features of one painting as bytes: all points (float32), then all descriptors (uint8)."""
-    return points.astype("<f4").tobytes() + descriptors.astype(np.uint8).tobytes()
-
-
-def unpack_features(data, offset, n_points):
-    """Read back (points, descriptors) written by pack_features at an offset."""
-    points = np.frombuffer(data, dtype="<f4", count=2 * n_points, offset=offset)
-    descriptors = np.frombuffer(data, dtype=np.uint8, count=128 * n_points, offset=offset + 8 * n_points)
-    return points.reshape(n_points, 2).copy(), descriptors.reshape(n_points, 128).copy()
-
-
-# =============================================================================
 # STEP 6: RECOGNITION
 # =============================================================================
-
-
-def decode_for_matching(data):
-    """The photo as SIFT needs it, grayscale, and in colour at the same size.
-
-    Reads the file as matching.load_gray_for_matching does, but from memory.
-    """
-    buffer = np.frombuffer(data, dtype=np.uint8)
-    gray = cv2.imdecode(buffer, cv2.IMREAD_GRAYSCALE)
-    if gray is None:
-        raise ValueError("this file cannot be read as an image")
-    gray = resize_for_matching(gray, MATCH_LONG_SIDE)
-    bgr = cv2.imdecode(buffer, cv2.IMREAD_COLOR)
-    bgr = cv2.resize(bgr, (gray.shape[1], gray.shape[0]), interpolation=cv2.INTER_AREA)
-    return gray, cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB)
-
-
-def photo_features(data):
-    """SIFT features of the photo, from the bytes of its file."""
-    gray, _ = decode_for_matching(data)
-    return sift_features(gray)
-
-
-def match_batches(query, gallery):
-    """Compare the photo with the gallery, GALLERY_BATCH paintings at a time.
-
-    query is photo_features, gallery {painting_id: (points, descriptors)} with
-    uint8 descriptors. Yields one list of (painting_id, inliers) per batch, so
-    the screen can show the search while it runs.
-    """
-    ids = list(gallery)
-    for start in range(0, len(ids), GALLERY_BATCH):
-        batch = {}
-        for painting_id in ids[start:start + GALLERY_BATCH]:
-            points, descriptors = gallery[painting_id]
-            # The matcher needs float32, four times the memory of uint8, so
-            # only one batch is converted at a time.
-            batch[painting_id] = (points, descriptors.astype(np.float32))
-        yield best_matches(query, batch, top=len(batch))
-
-
-def finish_search(query, gallery, scores):
-    """The best candidates of a searched gallery, with the matching points of the first one.
-
-    The gallery can be split between several workers; each one returns this for
-    its own part, and recognition_step puts the parts together.
-    """
-    candidates = rank_scores(scores, TOP_CANDIDATES)
-    points, descriptors = gallery[candidates[0][0]]
-    in_photo, in_painting = symmetric_inlier_points(query, (points, descriptors.astype(np.float32)))
-    if len(in_photo) > MAX_MATCH_LINES:
-        shown = np.linspace(0, len(in_photo) - 1, MAX_MATCH_LINES).astype(int)
-        in_photo, in_painting = in_photo[shown], in_painting[shown]
-    pairs = np.hstack([in_photo, in_painting]).tolist()
-    return {"candidates": [list(score) for score in candidates], "pairs": pairs}
 
 
 def recognition_step(data, parts, start):
@@ -380,6 +310,7 @@ def clahe_step(gray):
     return make_step(3, {"gray": encode_jpeg(gray), "clahe": encode_jpeg(equalized)}, {
         "before": gray_histogram(gray, HISTOGRAM_BARS).tolist(),
         "after": gray_histogram(equalized, HISTOGRAM_BARS).tolist(),
+        "clip_limit": CLAHE_CLIP_LIMIT, "tiles": CLAHE_TILES,
         "std_before": float(gray.std()), "std_after": float(equalized.std()),
     }, start)
 
@@ -420,20 +351,33 @@ def segmentation_step(gray, positions):
             "strokes": len(strokes),
             "length_median": median_or_none(strokes["length"]),
             "elongation_median": median_or_none(strokes["elongation"]),
+            "directions": orientation_histogram(strokes["orientation"]).tolist(),
             "ellipses": stroke_ellipses(result["contours"]),
         })
     return make_step(4, images, {
         "patches": patches,
         "directions": orientation_histogram(orientations).tolist(),
+        "closing_kernel": CLOSING_KERNEL, "closing_iterations": CLOSING_ITERATIONS,
+        "min_area": MIN_STROKE_AREA, "max_area": MAX_STROKE_AREA,
     }, start)
 
 
-def features_step(row, start):
-    """Step 5: all the features of the painting, with the group each belongs to."""
+def features_step(row, model, start):
+    """Step 5: all the features of the painting, with the group each belongs to.
+
+    "standard" is the value as the classifier sees it: how many standard
+    deviations it is above or below the mean of the train paintings.
+    """
     groups = list(FEATURE_GROUPS)
+    names = [str(name) for name in model["feature_names"]]
     values = []
     for name, value in row.items():
-        values.append({"name": name, "value": value, "group": groups.index(feature_group(name))})
+        column = names.index(name)
+        standard = (value - model["mean"][column]) / model["scale"][column]
+        values.append({
+            "name": name, "value": value, "standard": float(standard),
+            "group": groups.index(feature_group(name)),
+        })
     return make_step(5, {}, {"groups": groups, "features": values}, start)
 
 
@@ -443,8 +387,11 @@ def classification_step(model, row, card):
     prediction = svm_predict(model, row)
     probabilities = prediction["probabilities"]
     label = prediction["label"]
+    classes = [str(name) for name in model["classes"]]
     return make_step(7, {}, {
         **prediction,
+        # The pair of painters each decision value compares: positive for the first.
+        "pairs": [[a, b] for number, a in enumerate(classes) for b in classes[number + 1:]],
         # The label comes from the votes, not from the probabilities. When the
         # two disagree the painting is close to a boundary.
         "low_confidence": max(probabilities, key=probabilities.get) != label,
@@ -482,7 +429,7 @@ def painter_steps(data, file_name, model, card, rgb=None):
     yield segmentation_step(result["gray"], result["patch_positions"])
     start = time.time()
     row, _ = painting_features(result["hsv"], result["gray"], result["patch_positions"])
-    yield features_step(row, start)
+    yield features_step(row, model, start)
     yield classification_step(model, row, card)
 
 

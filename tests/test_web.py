@@ -9,7 +9,7 @@ import pandas as pd
 import pytest
 from PIL import Image
 
-from brushprint import web
+from brushprint import gallery_search, web
 from brushprint.config import (
     CLASS_NAMES,
     MATCH_LONG_SIDE,
@@ -115,10 +115,10 @@ def test_packed_features_are_read_back_exactly():
     offsets = []
     for points, descriptors in paintings:
         offsets.append(len(data))
-        data += web.pack_features(points, descriptors)
+        data += gallery_search.pack_features(points, descriptors)
 
     for (points, descriptors), offset in zip(paintings, offsets):
-        read_points, read_descriptors = web.unpack_features(data, offset, len(points))
+        read_points, read_descriptors = gallery_search.unpack_features(data, offset, len(points))
         np.testing.assert_array_equal(read_points, points)
         np.testing.assert_array_equal(read_descriptors, descriptors)
         assert read_points.dtype == np.float32 and read_descriptors.dtype == np.uint8
@@ -128,7 +128,7 @@ def small_gallery(count=20):
     gallery = {}
     for number in range(count):
         data = file_bytes(painted_image(300, 400, seed=number))
-        points, descriptors = web.photo_features(data)
+        points, descriptors = gallery_search.photo_features(data)
         gallery[f"painting-{number:02d}"] = (points, descriptors.astype(np.uint8))
     return gallery
 
@@ -143,15 +143,15 @@ def test_photo_is_read_from_memory_as_from_a_file(tmp_path, file_format):
     data = file_bytes(painted_image(500, 700), file_format)
     path = tmp_path / "photo"
     path.write_bytes(data)
-    gray, colour = web.decode_for_matching(data)
+    gray, colour = gallery_search.decode_for_matching(data)
     np.testing.assert_array_equal(gray, load_gray_for_matching(path, MATCH_LONG_SIDE))
     assert colour.shape == (*gray.shape, 3)
-    np.testing.assert_array_equal(web.photo_features(data)[1], image_features(path)[1])
+    np.testing.assert_array_equal(gallery_search.photo_features(data)[1], image_features(path)[1])
 
 
 def test_split_gallery_gives_the_same_recognition_as_the_whole(gallery):
     data = file_bytes(painted_image(300, 400, seed=3))
-    query = web.photo_features(data)
+    query = gallery_search.photo_features(data)
     floats = {name: (points, descriptors.astype(np.float32)) for name, (points, descriptors) in gallery.items()}
     expected = best_matches(query, floats, top=5)
 
@@ -160,13 +160,13 @@ def test_split_gallery_gives_the_same_recognition_as_the_whole(gallery):
         parts = []
         for number in range(n_parts):
             part = {name: gallery[name] for name in names[number::n_parts]}
-            scores = [score for batch in web.match_batches(query, part) for score in batch]
+            scores = [score for batch in gallery_search.match_batches(query, part) for score in batch]
             assert len(scores) == len(part)
-            parts.append(web.finish_search(query, part, scores))
+            parts.append(gallery_search.finish_search(query, part, scores))
         found = web.recognition_step(data, parts, 0)["data"]
         assert [(c["painting_id"], c["inliers"]) for c in found["candidates"]] == expected
         assert found["recognised"]
-        assert 0 < len(found["pairs"]) <= web.MAX_MATCH_LINES
+        assert 0 < len(found["pairs"]) <= gallery_search.MAX_MATCH_LINES
 
 
 # =============================================================================
@@ -277,6 +277,7 @@ def test_low_confidence_when_the_most_probable_painter_is_another(monkeypatch):
         "probabilities": {"monet": 0.3, "rembrandt": 0.3, "van_gogh": 0.4},
     }
     monkeypatch.setattr(web, "svm_predict", lambda model, features: prediction)
-    assert web.classification_step({}, {}, CARD)["data"]["low_confidence"] is True
+    model = {"classes": sorted(CLASS_NAMES)}
+    assert web.classification_step(model, {}, CARD)["data"]["low_confidence"] is True
     prediction["label"] = "van_gogh"
-    assert web.classification_step({}, {}, CARD)["data"]["low_confidence"] is False
+    assert web.classification_step(model, {}, CARD)["data"]["low_confidence"] is False

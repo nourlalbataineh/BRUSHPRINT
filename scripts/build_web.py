@@ -14,6 +14,7 @@ To look at it on this computer:
     .venv/bin/python -m http.server --directory output/site 8000
 """
 
+import hashlib
 import json
 import shutil
 import sys
@@ -31,18 +32,37 @@ sys.path.insert(0, str(SCRIPTS_DIR.parent))
 from export_web_gallery import export_gallery  # noqa: E402
 from export_web_model import export_model  # noqa: E402
 
-from brushprint.config import OUTPUT_DIR, PROJECT_DIR, RESULTS_DIR  # noqa: E402
+from brushprint.config import (  # noqa: E402
+    BORDER_FRACTION,
+    OUTPUT_DIR,
+    PROJECT_DIR,
+    RESULTS_DIR,
+    TARGET_SHORT_SIDE,
+)
+from brushprint.evaluation import overall_scores, per_class_scores  # noqa: E402
 
 WEB_DIR = PROJECT_DIR / "web"
 SITE_DIR = OUTPUT_DIR / "site"
 MODEL_NAME = "svm_rbf"
 
 
+def smallest_short_side():
+    """The shortest side, in pixels, of a photo the painter analysis accepts."""
+    side = TARGET_SHORT_SIDE
+    # The same whole-pixel rounding as preprocessing.crop_border.
+    while side - 2 * int(side * BORDER_FRACTION) < TARGET_SHORT_SIDE:
+        side += 1
+    return side
+
+
 def model_card():
-    """The numbers of the model that the screen shows, all read from results/."""
-    scores = pd.read_csv(RESULTS_DIR / "test_results.csv").set_index("model").loc[MODEL_NAME]
-    per_class = pd.read_csv(RESULTS_DIR / "test_per_class.csv")
-    per_class = per_class[per_class["model"] == MODEL_NAME].set_index("class")
+    """The numbers of the model that the screen shows, all from the tables in results/."""
+    # The score tables are rounded to 4 decimals. Rounding them again to one
+    # decimal of a percentage can be wrong (84.848% is saved as 0.8485 and
+    # would show as 84.9%), so the scores are taken from the predictions.
+    predictions = pd.read_csv(RESULTS_DIR / "test_predictions.csv")
+    per_class = per_class_scores(predictions["label"], predictions[MODEL_NAME])
+    accuracy = overall_scores(predictions["label"], predictions[MODEL_NAME])["accuracy"]
     recognition = pd.read_csv(RESULTS_DIR / "recognition_results.csv")
     known = recognition[recognition["known"]]
     unknown = recognition[~recognition["known"]]
@@ -51,17 +71,19 @@ def model_card():
     info = pd.read_csv(RESULTS_DIR / "painting_info.csv")
     return {
         "model": MODEL_NAME,
-        "test_paintings": int(per_class["paintings"].sum()),
-        "accuracy": float(scores["accuracy"]),
+        "test_paintings": len(predictions),
+        "accuracy": float(accuracy),
         "per_class": {
-            name: {"precision": float(row["precision"]), "recall": float(row["recall"])}
-            for name, row in per_class.iterrows()
+            name: {"precision": float(precision), "recall": float(recall)}
+            for name, precision, recall
+            in zip(per_class["class"], per_class["precision"], per_class["recall"])
         },
         "known_photos": len(known),
         "known_recognised": int((known["outcome"] == "recognised").sum()),
         "unknown_photos": len(unknown),
         "false_accepts": int((unknown["outcome"] != "rejected").sum()),
         "gallery_paintings": len(info),
+        "smallest_short_side": smallest_short_side(),
         "ablation": [
             {"setting": setting, "features": int(features), "accuracy": float(accuracy)}
             for setting, features, accuracy
@@ -74,7 +96,24 @@ def zip_package(out_path):
     """Pack the Python files of brushprint/ into a zip the browser unpacks."""
     with zipfile.ZipFile(out_path, "w", zipfile.ZIP_DEFLATED) as archive:
         for path in sorted((PROJECT_DIR / "brushprint").glob("*.py")):
-            archive.write(path, f"brushprint/{path.name}")
+            # A fixed date, so the same code always gives the same zip.
+            archive.writestr(
+                zipfile.ZipInfo(f"brushprint/{path.name}"), path.read_bytes(), zipfile.ZIP_DEFLATED
+            )
+
+
+def stamp_service_worker():
+    """Give the service worker a number that changes whenever a file of the site changes."""
+    digest = hashlib.sha256()
+    for path in sorted(SITE_DIR.rglob("*")):
+        if path.is_file():
+            digest.update(str(path.relative_to(SITE_DIR)).encode("utf-8"))
+            digest.update(path.read_bytes())
+    path = SITE_DIR / "sw.js"
+    text = path.read_text(encoding="utf-8")
+    if 'const BUILD = "dev";' not in text:
+        raise ValueError("web/sw.js has no BUILD line to replace")
+    path.write_text(text.replace('const BUILD = "dev";', f'const BUILD = "{digest.hexdigest()[:12]}";'), encoding="utf-8")
 
 
 def folder_size(path):
@@ -94,6 +133,7 @@ def main():
     export_model(SITE_DIR / "data" / "model.npz")
     (SITE_DIR / "data" / "model_card.json").write_text(json.dumps(model_card(), indent=2), encoding="utf-8")
     export_gallery(SITE_DIR)
+    stamp_service_worker()
     # GitHub Pages would otherwise run the files through its Jekyll site builder.
     (SITE_DIR / ".nojekyll").touch()
 
