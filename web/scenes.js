@@ -983,7 +983,7 @@ export function stillSteps({ steps, gallery, card }) {
   return Object.values(steps).map((step) => {
     const pictures = Object.entries(step.urls).map(([name, src]) => {
       const small = step.step === 4;
-      return el("figure", small ? { class: "small" } : {}, el("img", { src, alt: name, loading: "lazy" }), el("figcaption", {}, name.replace("_", " ")));
+      return el("figure", small ? { class: "small" } : {}, el("img", { src, alt: name, loading: "lazy" }), el("figcaption", {}, name.replace(/_(\d+)$/, (_, k) => ` ${two(Number(k) + 1)}`)));
     });
     if (step.step === 6) {
       const best = gallery.get(step.data.candidates[0].painting_id);

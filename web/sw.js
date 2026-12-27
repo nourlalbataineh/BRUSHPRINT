@@ -10,7 +10,42 @@ const SITE_CACHE = `brushprint-${BUILD}`;
 const PYODIDE_CACHE = "pyodide";
 const PYODIDE_HOST = "cdn.jsdelivr.net";
 
-self.addEventListener("install", () => self.skipWaiting());
+// The page's own files. On the first visit the browser loads them before this
+// worker runs, so they are saved here. The data is saved when it is first used.
+const PAGE_FILES = [
+  "./",
+  "app.js",
+  "assets/bg_analysis.jpg",
+  "assets/bg_rest.jpg",
+  "assets/bg_result.jpg",
+  "assets/linen.jpg",
+  "assets/paper.jpg",
+  "config.js",
+  "fonts/courier-prime-latin-400-italic.woff2",
+  "fonts/courier-prime-latin-400-normal.woff2",
+  "fonts/courier-prime-latin-700-normal.woff2",
+  "fonts/ibm-plex-mono-latin-300-italic.woff2",
+  "fonts/ibm-plex-mono-latin-300-normal.woff2",
+  "fonts/ibm-plex-mono-latin-400-italic.woff2",
+  "fonts/ibm-plex-mono-latin-400-normal.woff2",
+  "fonts/ibm-plex-mono-latin-500-normal.woff2",
+  "scenes.js",
+  "style.css",
+  "vendor/jsquash-jpeg/codec/dec/mozjpeg_dec.js",
+  "vendor/jsquash-jpeg/codec/dec/mozjpeg_dec.wasm",
+  "vendor/jsquash-jpeg/decode.js",
+  "vendor/jsquash-jpeg/meta.js",
+  "vendor/jsquash-jpeg/utils.js",
+  "worker.js",
+];
+
+self.addEventListener("install", (event) => {
+  event.waitUntil((async () => {
+    const cache = await caches.open(SITE_CACHE);
+    await cache.addAll(PAGE_FILES);
+    await self.skipWaiting();
+  })());
+});
 
 self.addEventListener("activate", (event) => {
   event.waitUntil((async () => {

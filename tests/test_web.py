@@ -281,3 +281,19 @@ def test_low_confidence_when_the_most_probable_painter_is_another(monkeypatch):
     assert web.classification_step(model, {}, CARD)["data"]["low_confidence"] is True
     prediction["label"] = "van_gogh"
     assert web.classification_step(model, {}, CARD)["data"]["low_confidence"] is False
+
+
+# =============================================================================
+# SERVICE WORKER
+# =============================================================================
+
+
+def test_service_worker_saves_every_file_of_the_page():
+    folder = PROJECT_DIR / "web"
+    suffixes = {".css", ".js", ".woff2", ".jpg", ".wasm"}
+    files = {str(path.relative_to(folder)) for path in folder.rglob("*") if path.suffix in suffixes}
+    text = (folder / "sw.js").read_text(encoding="utf-8")
+    listed = text.split("const PAGE_FILES = [")[1].split("];")[0]
+    saved = {line.strip().strip('",') for line in listed.splitlines() if line.strip()}
+    # The browser itself keeps sw.js; "./" is index.html.
+    assert saved == files - {"sw.js"} | {"./"}
