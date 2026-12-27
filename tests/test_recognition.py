@@ -38,6 +38,8 @@ def load_script(name):
 make_queries = load_script("make_queries")
 evaluate_recognition = load_script("evaluate_recognition")
 build_painting_info = load_script("build_painting_info")
+stress_recognition = load_script("stress_recognition")
+make_figures = load_script("make_figures")
 
 
 def make_texture(seed, height=480, width=640):
@@ -264,10 +266,34 @@ def test_decide_uses_the_first_match():
     assert decide([("a", 12), ("b", 3)], 13) == UNKNOWN
 
 
+@pytest.mark.parametrize("file_name, title", [
+    ("vincent-van-gogh_the-starry-night-1889(1).jpg", "The Starry Night"),
+    ("vincent-van-gogh_an-old-woman-of-arles.jpg", "An Old Woman of Arles"),
+    # Words are separated by hyphens, so a hyphenated word cannot be restored.
+    ("rembrandt_self-portrait-ii.jpg", "Self Portrait II"),
+    ("rembrandt_jacob-iii-de-gheyn.jpg", "Jacob III de Gheyn"),
+    ("claude-monet_the-artist-s-house-at-giverny.jpg", "The Artist's House at Giverny"),
+    ("claude-monet_port-d-aval.jpg", "Port d'Aval"),
+    ("vincent-van-gogh_l-arlesienne.jpg", "L'Arlesienne"),
+    ("vincent-van-gogh_le-moulin-de-la-galette-4.jpg", "Le Moulin de la Galette 4"),
+])
+def test_title_case(file_name, title):
+    parsed, _ = build_painting_info.parse_title_and_year(file_name)
+    assert build_painting_info.title_case(parsed) == title
+
+
+def test_title_case_only_changes_capitals_and_apostrophes():
+    info = pd.read_csv(RESULTS_DIR / "painting_info.csv")
+    metadata = pd.read_csv(config.METADATA_CSV).set_index("image_id")
+    dataset = info[info["painting_id"].isin(metadata.index)]
+    titles = dataset["title"].str.lower().str.replace("'", " ")
+    assert list(titles) == list(metadata.loc[dataset["painting_id"], "title"])
+
+
 def test_description_leaves_out_missing_values():
     row = build_painting_info.info_row("id", "water lilies", "claude-monet", "", "Impressionism", "unknown_genre")
     assert row["year"] == row["genre"] == "unknown"
-    assert row["description"] == "'Water lilies' is a painting by Claude Monet (Impressionism)."
+    assert row["description"] == "'Water Lilies' is a painting by Claude Monet (Impressionism)."
 
 
 def test_team_description_replaces_the_template():
@@ -287,3 +313,91 @@ def test_painting_info_is_complete():
     assert (info != "").all().all()
     assert set(info["generated_by"]) <= {"template", "team"}
     assert info["painting_id"].is_unique
+
+
+# =============================================================================
+# INLIER FIGURE
+# =============================================================================
+
+def test_inlier_figure_shows_every_validation_photo():
+    results = pd.read_csv(RESULTS_DIR / "recognition_validation.csv")
+    groups = make_figures.inlier_groups(results)
+    assert sum(len(inliers) for inliers in groups.values()) == len(results)
+    assert len(groups["false"]) == (~results["known"]).sum()
+    assert (groups["missed"] < config.MIN_RECOGNITION_INLIERS).all()
+
+
+def test_inlier_figure_refuses_to_hide_a_wrong_painting():
+    # Painting b is taken for c with 14 inliers, enough to be accepted.
+    with pytest.raises(ValueError, match="wrong painting"):
+        make_figures.inlier_groups(results_table())
+
+
+# =============================================================================
+# STRESS TEST
+# =============================================================================
+
+STRESS_CASES = [
+    (distortion, level) for distortion, levels in stress_recognition.STRESS_LEVELS.items() for level in levels
+]
+
+
+@pytest.mark.parametrize("distortion, level", STRESS_CASES)
+def test_stress_changes_one_distortion_only(distortion, level):
+    parameters = stress_recognition.stress_parameters("known_001", distortion, level)
+    for name, mildest in stress_recognition.MILDEST.items():
+        assert parameters[name] == (level if name == distortion else mildest), name
+    for corner in range(4):
+        for axis in ["x", "y"]:
+            shift = abs(parameters[f"corner{corner}_{axis}"])
+            assert shift == pytest.approx(level if distortion == "corner_shift" else 0)
+
+
+def test_stress_levels_of_one_painting_share_crop_and_background():
+    names = ["crop_x", "crop_y", "background_red", "background_green", "background_blue"]
+    drawn = [stress_recognition.stress_parameters("known_001", *case) for case in STRESS_CASES]
+    for parameters in drawn:
+        assert [parameters[name] for name in names] == [drawn[0][name] for name in names]
+
+
+def test_mildest_values_are_the_mild_end_of_the_simulated_photos():
+    mildest = stress_recognition.MILDEST
+    assert mildest["keep_area"] == config.QUERY_KEEP_AREA[1]
+    assert mildest["long_side"] == config.QUERY_LONG_SIDE[1]
+    assert mildest["blur_sigma"] == config.QUERY_BLUR_SIGMA[0]
+    assert mildest["noise_sigma"] == config.QUERY_NOISE_SIGMA[0]
+    assert mildest["jpeg_quality"] == config.QUERY_JPEG_QUALITY[1]
+
+
+def test_shifted_corners_never_fold_the_painting():
+    square = np.array([[0, 0], [1, 0], [1, 1], [0, 1]])
+    for index in range(100):
+        directions = stress_recognition.corner_directions(np.random.default_rng(index))
+        for shift in stress_recognition.STRESS_LEVELS["corner_shift"]:
+            assert cv2.isContourConvex((square + shift * directions).astype(np.float32))
+
+
+def test_stress_photo_has_the_stated_size():
+    image = cv2.cvtColor(make_texture(1), cv2.COLOR_GRAY2RGB)
+    for level in stress_recognition.STRESS_LEVELS["long_side"]:
+        parameters = stress_recognition.stress_parameters("known_001", "long_side", level)
+        photo = make_queries.simulate_photo(image, parameters, np.random.default_rng(0))
+        assert max(photo.shape[:2]) == level
+
+
+def test_saved_stress_results_have_every_level():
+    summary = pd.read_csv(RESULTS_DIR / "recognition_stress.csv")
+    assert list(zip(summary["distortion"], summary["level"])) == STRESS_CASES
+    assert (summary["known_photos"] == 30).all()
+    # Unknown paintings are tried at the hardest level of each distortion.
+    hardest = [level == stress_recognition.STRESS_LEVELS[name][-1] for name, level in STRESS_CASES]
+    assert list(summary["unknown_photos"] == 30) == hardest
+    rates = summary[["recognition_rate", "wrong_painting_rate", "missed_rate"]]
+    assert np.allclose(rates.sum(axis=1), 1, atol=1e-3)
+
+
+def test_saved_stress_summary_follows_from_the_photos():
+    photos = pd.read_csv(RESULTS_DIR / "recognition_stress_photos.csv")
+    saved = pd.read_csv(RESULTS_DIR / "recognition_stress.csv")
+    fresh = stress_recognition.summarise(photos)
+    pd.testing.assert_frame_equal(fresh, saved, check_dtype=False, rtol=1e-3)

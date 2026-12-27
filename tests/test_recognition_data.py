@@ -92,3 +92,19 @@ def test_saved_results_match_a_fresh_evaluation():
     assert list(fresh.loc[recognised, "best_id"]) == list(sample.loc[recognised, "best_id"])
     difference = (fresh["best_inliers"] - sample["best_inliers"]).abs()
     assert (difference <= 3 + 0.05 * sample["best_inliers"]).all()
+
+
+def test_saved_stress_results_match_a_fresh_run(tmp_path, monkeypatch):
+    stress_recognition = load_script("stress_recognition")
+    monkeypatch.setattr(stress_recognition, "STRESS_DIR", tmp_path)
+    saved = pd.read_csv(RESULTS_DIR / "recognition_stress_photos.csv")
+    files = pd.read_csv(RESULTS_DIR / "recognition_queries.csv").set_index("query_id")["file"]
+    sample = saved.sample(3, random_state=SEED).reset_index(drop=True)
+    photos = sample[["distortion", "level", "query_id", "source_id", "class", "known"]].copy()
+    photos["file"] = list(files[photos["query_id"]])
+    # One process: the photo folder set above is not passed on to others.
+    fresh = stress_recognition.run_photos(photos, n_jobs=1)
+    assert list(fresh["outcome"]) == list(sample["outcome"])
+    # The same allowance for another OpenCV build as above.
+    difference = (fresh["best_inliers"] - sample["best_inliers"]).abs()
+    assert (difference <= 3 + 0.05 * sample["best_inliers"]).all()
