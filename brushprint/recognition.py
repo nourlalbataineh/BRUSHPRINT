@@ -144,15 +144,31 @@ def load_matching_rgb(path):
     return cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB)
 
 
-def match_picture(path_a, path_b, line_colour, line_width=1):
-    """Two images side by side (RGB), with a line for every inlier match."""
+def pad_to_height(image, height):
+    """Add white rows at the bottom, so two images side by side end at the same height."""
+    missing = height - image.shape[0]
+    return cv2.copyMakeBorder(image, 0, missing, 0, 0, cv2.BORDER_CONSTANT, value=(255, 255, 255))
+
+
+def match_picture(path_a, path_b, line_colour, line_width=1, max_lines=None):
+    """Two images side by side (RGB), with a line for every inlier match.
+
+    With max_lines, only that many matches are drawn, evenly taken from all of
+    them: hundreds of lines would hide the paintings.
+    """
     points_a, points_b = symmetric_inlier_points(image_features(path_a), image_features(path_b))
+    if max_lines is not None and len(points_a) > max_lines:
+        drawn = np.linspace(0, len(points_a) - 1, max_lines).astype(int)
+        points_a, points_b = points_a[drawn], points_b[drawn]
     keypoints_a = [cv2.KeyPoint(float(x), float(y), 1) for x, y in points_a]
     keypoints_b = [cv2.KeyPoint(float(x), float(y), 1) for x, y in points_b]
     matches = [cv2.DMatch(index, index, 0) for index in range(len(points_a))]
+    image_a = load_matching_rgb(path_a)
+    image_b = load_matching_rgb(path_b)
+    height = max(image_a.shape[0], image_b.shape[0])
     # drawMatches only returns an array; it is shown or saved with matplotlib.
     return cv2.drawMatches(
-        load_matching_rgb(path_a), keypoints_a, load_matching_rgb(path_b), keypoints_b,
+        pad_to_height(image_a, height), keypoints_a, pad_to_height(image_b, height), keypoints_b,
         matches, None, matchColor=line_colour, matchesThickness=line_width,
         flags=cv2.DrawMatchesFlags_NOT_DRAW_SINGLE_POINTS,
     )
