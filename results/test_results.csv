@@ -1,0 +1,6 @@
+model,accuracy,macro_precision,macro_recall,macro_f1
+baseline,0.3333,0.1111,0.3333,0.1667
+logistic_regression,0.8737,0.8762,0.8737,0.8741
+knn,0.8586,0.8619,0.8586,0.8587
+svm_rbf,0.8939,0.8943,0.8939,0.8939
+random_forest,0.9091,0.9117,0.9091,0.9098

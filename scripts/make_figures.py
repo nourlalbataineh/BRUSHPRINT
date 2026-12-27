@@ -11,6 +11,7 @@ three example paintings in EXAMPLE_IMAGES.
 
 import argparse
 import sys
+import textwrap
 from pathlib import Path
 
 import matplotlib
@@ -45,12 +46,14 @@ from brushprint.config import (  # noqa: E402
     GABOR_WAVELENGTHS,
     HOG_CELL,
     HOG_ORIENTATIONS,
+    METADATA_CSV,
     ORIENTATION_BINS,
     PAINTER_NAMES,
     PATCH_SIZE,
     RESULTS_DIR,
     SEED,
 )
+from brushprint.evaluation import best_model_name, feature_group, painter_confusion  # noqa: E402
 from brushprint.features import (  # noqa: E402
     LBP_BINS,
     gabor_magnitude,
@@ -106,6 +109,20 @@ FEATURE_GROUP_COLOURS = {
     "Edges and strokes (HOG, Harris, strokes)": "#008a17",
 }
 N_TOP_FEATURES = 15
+
+# Evaluation figures. The models in the order of the charts, with their labels.
+MODEL_LABELS = {
+    "baseline": "Baseline",
+    "logistic_regression": "Logistic Regression",
+    "knn": "k-NN",
+    "svm_rbf": "SVM (RBF)",
+    "random_forest": "Random Forest",
+}
+# A dark and a light blue also differ in a black-and-white print.
+SCORE_COLOURS = {"accuracy": "#1f4e8c", "macro_f1": "#8fb8e8"}
+EVIDENCE_COLOUR = "#1f4e8c"
+N_IMPORTANT_FEATURES = 20
+N_MISCLASSIFIED = 8
 
 # HOG panel: the patch is faded so the HOG lines in one bright colour stand
 # out on top of it, and the reader still sees which strokes they belong to.
@@ -633,15 +650,6 @@ def fig_pipeline():
     save_figure(figure, "fig_pipeline.png")
 
 
-def feature_group(name):
-    """The group a feature column belongs to, from its name."""
-    if name.startswith("image_"):
-        return "Colour and intensity"
-    if name.startswith(("lbp_", "glcm_", "gabor_")):
-        return "Texture (LBP, GLCM, Gabor)"
-    return "Edges and strokes (HOG, Harris, strokes)"
-
-
 def separability_ranking(features, n):
     """The n features with the highest ANOVA F-score between the classes, on the train rows only.
 
@@ -694,6 +702,199 @@ def fig_3_4_feature_separability():
     save_figure(figure, "fig_3_4_feature_separability.png")
 
 
+def style_chart(axis, grid_axis):
+    """The look shared by the evaluation charts: light grid behind, no top or right frame."""
+    axis.tick_params(length=2, pad=2)
+    axis.grid(axis=grid_axis, color="0.88", linewidth=0.5)
+    axis.set_axisbelow(True)
+    axis.spines["top"].set_visible(False)
+    axis.spines["right"].set_visible(False)
+
+
+def read_result(file_name, script):
+    """Read a table of results/, or say which script writes it."""
+    path = RESULTS_DIR / file_name
+    if not path.exists():
+        raise FileNotFoundError(f"{path} not found: run scripts/{script} first")
+    return pd.read_csv(path)
+
+
+def draw_confusion(axis, matrix):
+    """Confusion matrix heatmap with the number of paintings in every cell."""
+    axis.imshow(matrix, cmap="Blues", vmin=0, vmax=matrix.sum(axis=1).max())
+    names = [PAINTER_NAMES[class_name] for class_name in CLASS_NAMES]
+    axis.set_xticks(range(len(names)), names)
+    axis.set_yticks(range(len(names)), names, rotation=90, va="center")
+    axis.tick_params(length=0, pad=2)
+    for spine in axis.spines.values():
+        spine.set_visible(False)
+    for row in range(len(names)):
+        for column in range(len(names)):
+            count = matrix[row, column]
+            # White text on dark cells, black on light ones.
+            colour = "white" if count > matrix.sum(axis=1).max() / 2 else "black"
+            axis.text(column, row, str(count), ha="center", va="center", color=colour)
+
+
+def fig_5_confusion_best():
+    """Confusion matrix of the best model on the test split."""
+    predictions = read_result("test_predictions.csv", "evaluate_models.py")
+    best = best_model_name()
+    figure, axis = plt.subplots(figsize=(FIGURE_WIDTH, 2.8))
+    draw_confusion(axis, painter_confusion(predictions["label"], predictions[best]))
+    axis.set_xlabel("Predicted painter")
+    axis.set_ylabel("True painter")
+    figure.subplots_adjust(left=0.1, right=0.98, top=0.98, bottom=0.15)
+    save_figure(figure, f"fig_5_confusion_{best}.png")
+
+
+def fig_5_confusion_all():
+    """Confusion matrices of the four classifiers on the test split."""
+    predictions = read_result("test_predictions.csv", "evaluate_models.py")
+    figure, axes = plt.subplots(2, 2, figsize=(FIGURE_WIDTH, 5.4))
+    models = [name for name in MODEL_LABELS if name != "baseline"]
+    for axis, name in zip(axes.flat, models):
+        draw_confusion(axis, painter_confusion(predictions["label"], predictions[name]))
+        axis.set_title(MODEL_LABELS[name], fontsize=FIGURE_FONT_SIZE)
+    for axis in axes[1]:
+        axis.set_xlabel("Predicted painter")
+    for axis in axes[:, 0]:
+        axis.set_ylabel("True painter")
+    figure.subplots_adjust(left=0.08, right=0.98, top=0.95, bottom=0.08, wspace=0.12, hspace=0.22)
+    save_figure(figure, "fig_5_confusion_all.png")
+
+
+def fig_5_model_comparison():
+    """Test accuracy and macro F1 of every model and of the baseline."""
+    results = read_result("test_results.csv", "evaluate_models.py").set_index("model").loc[list(MODEL_LABELS)]
+    figure, axis = plt.subplots(figsize=(FIGURE_WIDTH, 2.6))
+    positions = np.arange(len(results))
+    width = 0.36
+    bars = [("accuracy", "Accuracy", -1), ("macro_f1", "Macro F1", 1)]
+    for column, label, side in bars:
+        centres = positions + side * (width / 2 + 0.01)
+        axis.bar(centres, results[column], width, color=SCORE_COLOURS[column], label=label)
+        for centre, score in zip(centres, results[column]):
+            axis.text(centre, score + 0.015, f"{score:.3f}", ha="center", fontsize=7)
+    axis.set_xticks(positions, [MODEL_LABELS[name] for name in results.index])
+    axis.set_ylim(0, 1.05)
+    axis.set_ylabel("Score on the test split")
+    style_chart(axis, "y")
+    figure.legend(frameon=False, loc="upper center", ncol=len(bars))
+    figure.subplots_adjust(left=0.08, right=0.99, top=0.90, bottom=0.10)
+    save_figure(figure, "fig_5_model_comparison.png")
+
+
+def fig_5_feature_importance():
+    """The top features by permutation importance (best model) and by impurity (Random Forest)."""
+    table = read_result("feature_importance.csv", "evaluate_models.py").set_index("feature")
+    best = MODEL_LABELS[best_model_name()]
+    panels = [
+        ("permutation_mean", f"Permutation importance\n({best}, drop in test accuracy)"),
+        ("forest_impurity", "Impurity importance\n(Random Forest, train split)"),
+    ]
+    figure, axes = plt.subplots(1, 2, figsize=(FIGURE_WIDTH, 3.9))
+    for axis, (column, title) in zip(axes, panels):
+        # Largest at the top: barh draws the first value at the bottom.
+        top = table[column].sort_values(ascending=False, kind="stable").head(N_IMPORTANT_FEATURES).iloc[::-1]
+        colours = [FEATURE_GROUP_COLOURS[feature_group(name)] for name in top.index]
+        axis.barh(range(len(top)), top.to_numpy(), height=0.7, color=colours)
+        if column == "permutation_mean":
+            # The spread over the shuffles shows which drops differ from zero.
+            axis.errorbar(top.to_numpy(), range(len(top)), xerr=table.loc[top.index, "permutation_std"],
+                          fmt="none", ecolor="0.3", elinewidth=0.7, capsize=1.5)
+        axis.set_yticks(range(len(top)), top.index, fontsize=7)
+        axis.set_ylim(-0.6, len(top) - 0.4)
+        axis.set_xlabel(title)
+        style_chart(axis, "x")
+    handles = [Rectangle((0, 0), 1, 1, color=colour) for colour in FEATURE_GROUP_COLOURS.values()]
+    figure.legend(handles, list(FEATURE_GROUP_COLOURS), frameon=False, loc="upper center", ncol=3)
+    figure.subplots_adjust(left=0.215, right=0.98, top=0.93, bottom=0.13, wspace=0.72)
+    save_figure(figure, "fig_5_feature_importance.png")
+
+
+def evidence(experiment):
+    """The rows of one experiment of results/learning_evidence.csv."""
+    table = read_result("learning_evidence.csv", "learning_evidence.py")
+    return table[table["experiment"] == experiment]
+
+
+def fig_5_learning_curve():
+    """Cross-validated accuracy of the best model against the number of training paintings."""
+    curve = evidence("learning_curve")
+    sizes, means, stds = curve["paintings"], curve["cv_accuracy_mean"], curve["cv_accuracy_std"]
+    figure, axis = plt.subplots(figsize=(FIGURE_WIDTH, 2.6))
+    axis.fill_between(sizes, means - stds, means + stds, color=EVIDENCE_COLOUR, alpha=0.18, linewidth=0)
+    axis.plot(sizes, means, color=EVIDENCE_COLOUR, linewidth=1.5, marker="o", markersize=4)
+    for size, mean, std in zip(sizes, means, stds):
+        axis.text(size, mean + std + 0.015, f"{mean:.3f}", ha="center", fontsize=7)
+    axis.axhline(1 / 3, color="0.4", linewidth=0.8, linestyle="--")
+    axis.text(sizes.max(), 1 / 3 + 0.015, "chance level (1/3)", ha="right", fontsize=7)
+    axis.set_xticks(sizes, [f"{size}\n({setting})" for size, setting in zip(sizes, curve["setting"])])
+    axis.set_ylim(0.25, 1.02)
+    axis.set_xlabel("Paintings trained on in each fold")
+    axis.set_ylabel("Cross-validated accuracy")
+    style_chart(axis, "y")
+    figure.subplots_adjust(left=0.08, right=0.98, top=0.98, bottom=0.21)
+    save_figure(figure, "fig_5_learning_curve.png")
+
+
+def fig_5_ablation():
+    """Cross-validated accuracy with each feature group alone and with all the features."""
+    table = evidence("ablation").iloc[::-1]
+    means, stds = table["cv_accuracy_mean"], table["cv_accuracy_std"]
+    # Grey for all the features together: they are not one of the groups.
+    colours = [FEATURE_GROUP_COLOURS.get(setting, "0.45") for setting in table["setting"]]
+    figure, axis = plt.subplots(figsize=(FIGURE_WIDTH, 1.9))
+    positions = range(len(table))
+    axis.barh(positions, means, xerr=stds, height=0.62, color=colours,
+              error_kw={"elinewidth": 0.8, "capsize": 2, "ecolor": "0.2"})
+    for position, mean, std in zip(positions, means, stds):
+        axis.text(mean + std + 0.012, position, f"{mean:.3f}", va="center", fontsize=7)
+    axis.axvline(1 / 3, color="0.2", linewidth=0.8, linestyle="--")
+    axis.text(1 / 3 + 0.008, len(table) - 0.52, "chance level (1/3)", va="bottom", fontsize=7)
+    axis.set_yticks(positions, [f"{setting}\n{count} features"
+                                for setting, count in zip(table["setting"], table["features"])])
+    axis.set_ylim(-0.5, len(table) - 0.2)
+    axis.set_xlim(0, 1.05)
+    axis.set_xlabel("Cross-validated accuracy (mean and standard deviation over the folds)")
+    style_chart(axis, "x")
+    figure.subplots_adjust(left=0.36, right=0.98, top=0.98, bottom=0.2)
+    save_figure(figure, "fig_5_ablation.png")
+
+
+def misclassified_examples(predictions, model, n):
+    """Up to n wrongly classified paintings of a model, drawn at random with a fixed seed."""
+    wrong = predictions[predictions["label"] != predictions[model]]
+    if len(wrong) > n:
+        # A random draw, so the examples are not picked to suit an argument.
+        wrong = wrong.sample(n, random_state=SEED)
+    return wrong.sort_values(["label", model, "image_id"])
+
+
+def fig_5_misclassified():
+    """Test paintings that the best model assigns to the wrong painter."""
+    predictions = read_result("test_predictions.csv", "evaluate_models.py")
+    best = best_model_name()
+    examples = misclassified_examples(predictions, best, N_MISCLASSIFIED)
+    titles = pd.read_csv(METADATA_CSV).set_index("image_id")["title"]
+
+    figure, axes = plt.subplots(2, N_MISCLASSIFIED // 2, figsize=(FIGURE_WIDTH, 4.4))
+    for axis in axes.flat:
+        axis.axis("off")
+        axis.set_anchor("N")  # wide and tall paintings start at the same height
+    for axis, (_, row) in zip(axes.flat, examples.iterrows()):
+        axis.imshow(load_rgb(DATASET_DIR / row["label"] / f"{row['image_id']}.jpg"))
+        title = textwrap.shorten(str(titles[row["image_id"]]), width=30, placeholder=" …")
+        title = title[0].upper() + title[1:]
+        axis.set_title(
+            f"{title}\nTrue: {PAINTER_NAMES[row['label']]}\nPredicted: {PAINTER_NAMES[row[best]]}",
+            fontsize=7, pad=3,
+        )
+    figure.subplots_adjust(left=0.01, right=0.99, top=0.91, bottom=0.01, wspace=0.06, hspace=0.28)
+    save_figure(figure, "fig_5_misclassified.png")
+
+
 # Figure name on the command line -> function that draws it.
 FIGURES = {
     "fig_3_1": fig_3_1,
@@ -704,6 +905,13 @@ FIGURES = {
     "fig_3_4_features": fig_3_4_features,
     "fig_3_4_feature_separability": fig_3_4_feature_separability,
     "fig_pipeline": fig_pipeline,
+    "fig_5_confusion_best": fig_5_confusion_best,
+    "fig_5_confusion_all": fig_5_confusion_all,
+    "fig_5_model_comparison": fig_5_model_comparison,
+    "fig_5_feature_importance": fig_5_feature_importance,
+    "fig_5_learning_curve": fig_5_learning_curve,
+    "fig_5_ablation": fig_5_ablation,
+    "fig_5_misclassified": fig_5_misclassified,
 }
 
 
