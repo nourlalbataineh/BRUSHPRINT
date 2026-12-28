@@ -238,3 +238,9 @@ output/       dataset metadata (images are not tracked)
 ## Acknowledgements
 
 Images courtesy of [WikiArt.org](https://www.wikiart.org), via the WikiArt dataset. The web console uses the JPEG decoder of [jSquash](https://github.com/jamsinclair/jSquash) (Apache-2.0) and the fonts IBM Plex Mono and Courier Prime (SIL Open Font License). Their licences are in `web/`.
+
+## Copyright
+
+© 2026 The BrushPrint contributors. All rights reserved.
+
+This project is public to be read and assessed. It is not open source: copying, reusing or submitting any part of it needs written permission, and outside contributions are not accepted. See [`LICENSE`](LICENSE).
