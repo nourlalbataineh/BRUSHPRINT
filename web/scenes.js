@@ -992,7 +992,7 @@ export function resultScene({ steps, gallery, card, onAgain, onReplay, onEverySt
   const explanation = steps[7]?.data.explanation;
   const brushwork = explanation ? brushworkTable(result.painter, explanation, card) : [];
   const entry = recognition.recognised ? galleryEntry(best, recognition, count, brushwork) : unknownEntry(best, recognition, count, result.painter, brushwork);
-  const why = explanation ? whyPainter(result.painter, explanation, card, result.outside_note !== null) : el("section");
+  const why = explanation ? whyPainter(result.painter, explanation, card, Boolean(result.outside_note)) : el("section");
   const button = (text, kind, action) => {
     const node = el("button", { type: "button", class: kind }, text);
     node.addEventListener("click", action);
