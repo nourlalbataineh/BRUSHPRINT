@@ -146,6 +146,8 @@ node scripts/check_web.mjs ../pyodide painter
 node scripts/check_web.mjs ../pyodide recognition   # about half an hour
 ```
 
+`python scripts/make_web_textures.py` draws the paper, linen and background textures in `web/assets/`.
+
 `sh scripts/deploy_web.sh` publishes the site on GitHub Pages.
 
 ## Tests

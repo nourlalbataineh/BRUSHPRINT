@@ -28,6 +28,10 @@ SOURCE=$(git rev-parse --short HEAD)
 HOOKS=$(cd "$(git rev-parse --git-path hooks)" && pwd)
 
 "$PYTHON" scripts/build_web.py
+# An optional command that looks at the built site; if it fails, nothing is published.
+if [ -n "${CHECK_SITE:-}" ]; then
+    sh -c "$CHECK_SITE"
+fi
 
 # A separate folder that shares this repository's objects and identity.
 FOLDER=$(mktemp -d)
