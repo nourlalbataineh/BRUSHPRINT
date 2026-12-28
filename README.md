@@ -127,6 +127,17 @@ python scripts/stress_recognition.py
 
 A real photo of a gallery painting is named after it, `<painting_id>.jpg` (ids are in `results/painting_info.csv`).
 
+## Demonstration
+
+`make_demo.py` collects example images in `output/demo/` (test paintings, paintings by other painters, sketches, simulated photos, changed copies), with the expected answer for each one in `expected.csv` and a guide in `DEMO.md`. It needs the dataset, the trained models, the gallery and the simulated photos.
+
+```bash
+python scripts/make_demo.py
+python scripts/demo.py classify <image or folder>    # the painter, with the three probabilities
+python scripts/demo.py recognise <image or folder>   # which known painting it is
+python scripts/demo.py pick                          # a random example from every folder
+```
+
 ## Web console
 
 **https://nourlalbataineh.github.io/BRUSHPRINT/** shows every step of the analysis for any JPEG or PNG image. It runs this same Python package in the browser (with [Pyodide](https://pyodide.org)), so the image never leaves the computer.
