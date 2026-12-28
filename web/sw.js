@@ -42,7 +42,9 @@ const PAGE_FILES = [
 self.addEventListener("install", (event) => {
   event.waitUntil((async () => {
     const cache = await caches.open(SITE_CACHE);
-    await cache.addAll(PAGE_FILES);
+    // "no-cache" asks the server whether a file has changed. Without it the
+    // browser may hand over its own copy from just before a new build.
+    await cache.addAll(PAGE_FILES.map((file) => new Request(file, { cache: "no-cache" })));
     await self.skipWaiting();
   })());
 });
@@ -66,7 +68,7 @@ async function savedFirst(request, cacheName) {
   if (saved) {
     return saved;
   }
-  const response = await fetch(request);
+  const response = await fetch(request, { cache: "no-cache" });
   if (response.ok) {
     await cache.put(request, response.clone());
   }
