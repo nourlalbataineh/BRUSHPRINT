@@ -116,6 +116,7 @@ def summarise(results):
 
 
 def queries_of_split(split):
+    """The simulated photos of one split: their table and their file paths."""
     queries = pd.read_csv(QUERIES_CSV)
     queries = queries.loc[queries["split"] == split, QUERY_COLUMNS]
     return queries, [QUERIES_DIR / f"{query_id}.jpg" for query_id in queries["query_id"]]
@@ -140,6 +141,7 @@ def photo_table():
 
 
 def run_validation():
+    """Match the validation photos, print the inlier ranges and propose the threshold."""
     queries, paths = queries_of_split("validation")
     results = match_all(queries, paths)
     results.to_csv(VALIDATION_CSV, index=False)
@@ -174,6 +176,7 @@ def report(results, results_csv, summary_csv=None):
 
 
 def main():
+    """Read the command line and evaluate the chosen photos."""
     parser = argparse.ArgumentParser(description="Evaluate the recognition of known paintings.")
     parser.add_argument("queries", choices=["validation", "test", "photos"])
     arguments = parser.parse_args()

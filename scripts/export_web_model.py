@@ -49,6 +49,7 @@ def export_model(out_path):
 
 
 def main():
+    """Export the model to the file given on the command line."""
     if len(sys.argv) != 2:
         sys.exit("usage: export_web_model.py <output file>.npz")
     export_model(Path(sys.argv[1]))

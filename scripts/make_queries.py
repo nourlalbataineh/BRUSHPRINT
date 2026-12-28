@@ -256,6 +256,7 @@ def make_query(query_id, file):
 
 
 def main():
+    """Make all simulated photos and write their table."""
     start = time.time()
     queries = query_table()
     QUERIES_DIR.mkdir(parents=True, exist_ok=True)

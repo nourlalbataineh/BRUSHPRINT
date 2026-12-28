@@ -175,6 +175,7 @@ def folder_size(path):
 
 
 def main():
+    """Build the whole site in output/site/."""
     # Built from scratch each time, so no file of an older build stays behind.
     if SITE_DIR.exists():
         shutil.rmtree(SITE_DIR)

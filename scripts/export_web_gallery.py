@@ -103,6 +103,7 @@ def export_gallery(out_dir):
 
 
 def main():
+    """Export the gallery to the folder given on the command line."""
     if len(sys.argv) != 2:
         sys.exit("usage: export_web_gallery.py <output folder>")
     count = export_gallery(Path(sys.argv[1]))

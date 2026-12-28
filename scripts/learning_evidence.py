@@ -41,6 +41,7 @@ MODELS_DIR = OUTPUT_DIR / "models"
 
 
 def main():
+    """Run the three experiments and write their table."""
     X, y = features_and_labels(train_split_only(load_features("train")))
     name = best_model_name()
     # clone keeps the tuned parameters and forgets everything that was learnt.

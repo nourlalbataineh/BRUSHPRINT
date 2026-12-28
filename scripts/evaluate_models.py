@@ -82,6 +82,7 @@ def probability_table(svm, test, X):
 
 
 def main():
+    """Predict the test split with every saved model and write the score tables."""
     test = load_features("test")
     X, y = features_and_labels(test)
     models = load_models()

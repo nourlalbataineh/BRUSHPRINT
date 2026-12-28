@@ -159,12 +159,14 @@ METADATA_COLUMNS = [
 # =============================================================================
 
 def stop_with_error(message):
+    """End the run with an error message."""
     # sys.exit with a text prints it and ends the run with a failure status,
     # so a problem can never be mistaken for a successful run.
     sys.exit(f"\nERROR: {message}")
 
 
 def count_per_class(records):
+    """Number of images of each class."""
     counts = {}
     for class_name in CLASS_NAMES:
         counts[class_name] = 0
@@ -174,6 +176,7 @@ def count_per_class(records):
 
 
 def records_of_class(records, class_name):
+    """The records of one class, in their original order."""
     selected = []
     for record in records:
         if record["class"] == class_name:
@@ -182,6 +185,7 @@ def records_of_class(records, class_name):
 
 
 def stop_if_class_too_small(counts, step_title):
+    """End the run if a class has fewer than MIN_PER_CLASS images."""
     # The brief's minimum applies at every step, but a 30-image test sample
     # is below it by design, so the check is skipped only in test mode.
     if TEST_MODE:
@@ -195,6 +199,7 @@ def stop_if_class_too_small(counts, step_title):
 
 
 def report_counts(step_title, records):
+    """Print, check and return the number of images of each class after a step."""
     counts = count_per_class(records)
     print(f"\n{step_title}")
     for class_name in CLASS_NAMES:
@@ -204,6 +209,7 @@ def report_counts(step_title, records):
 
 
 def append_to_removal_log(record, reason):
+    """Add one removed image and its reason to removal_log.csv."""
     # Each removal is written immediately, so the log stays complete even if
     # a later step stops the run.
     with open(OUTPUT_DIR / "removal_log.csv", "a", newline="", encoding="utf-8") as log_file:
@@ -211,6 +217,7 @@ def append_to_removal_log(record, reason):
 
 
 def move_to_removed(record, reason):
+    """Move an image to output/removed/<reason>/ and log it."""
     # Rejected images are moved, not deleted, so every decision can be checked
     # by eye afterwards.
     target_folder = OUTPUT_DIR / "removed" / reason
@@ -222,6 +229,7 @@ def move_to_removed(record, reason):
 
 
 def open_as_rgb(path):
+    """Read an image file as RGB."""
     # Files can be grayscale or CMYK. Converting first means every later
     # calculation receives the same three channels whatever the file stores.
     # The file on disk is left alone: re-saving a JPEG would compress it again
@@ -231,6 +239,7 @@ def open_as_rgb(path):
 
 
 def make_square_thumbnail(path, size):
+    """A small copy of a painting, centred on a white square."""
     # Paintings have different shapes. Centring each one on a white square
     # gives every grid cell the same size, without cropping the painting.
     picture = open_as_rgb(path)
@@ -243,6 +252,7 @@ def make_square_thumbnail(path, size):
 
 
 def hide_axis_frame(axis):
+    """Hide the ticks and the frame of a plot, but keep its labels."""
     # axis.axis("off") would also hide the text labels we need, so only the
     # ticks and the frame are hidden.
     axis.set_xticks([])
@@ -252,14 +262,17 @@ def hide_axis_frame(axis):
 
 
 def get_file_name(record):
+    """Sort key: the file name."""
     return record["file_name"]
 
 
 def get_shorter_side(record):
+    """Sort key: the shorter side in pixels."""
     return min(record["width"], record["height"])
 
 
 def keep_priority(record):
+    """Sort key that puts the best copy of a duplicated painting first."""
     # Most pixels first, as the brief requires. On a tie the shorter name wins
     # so "x.jpg" is preferred to "x(1).jpg", and the name itself makes the
     # order fully repeatable.
@@ -268,12 +281,14 @@ def keep_priority(record):
 
 
 def saturation_sort_key(record):
+    """Sort key: the least saturated image first."""
     # Fully grey images all score exactly 0, so the name settles those ties
     # and keeps the review sheet the same between runs.
     return (record["saturation"], record["file_name"])
 
 
 def parse_title_and_year(file_name):
+    """Read the title and the year ("" if there is none) from a WikiArt file name."""
     stem = Path(file_name).stem
     # Only the first "_" separates the artist from the title; some titles
     # contain more, as in "rembrandt_not_detected_220255".
@@ -296,6 +311,7 @@ def parse_title_and_year(file_name):
 # =============================================================================
 
 def rebuild_output_dir():
+    """Delete the results of an earlier run and create empty output folders."""
     output = OUTPUT_DIR.resolve()
     archive = WIKIART_DIR.resolve()
 
@@ -323,6 +339,7 @@ def rebuild_output_dir():
 
 
 def load_genre_codes():
+    """Read the archive's label file: {"Style/name.jpg": genre number}."""
     # Everything is read as text so that a blank or malformed value stays
     # visible instead of being converted to a number or NaN.
     table = pd.read_csv(LABELS_CSV, dtype=str, keep_default_na=False)
@@ -334,6 +351,7 @@ def load_genre_codes():
 
 
 def find_painter_images():
+    """List every image of the three painters in the archive."""
     # The walk starts from the disk, not the CSV, so that an image without a
     # label is noticed and logged instead of being silently skipped.
     images_by_artist = {}
@@ -375,6 +393,7 @@ def find_painter_images():
 # =============================================================================
 
 def step1_collect(images):
+    """Copy the images into output/dataset/<class>/."""
     records = []
     for image in images:
         target_path = OUTPUT_DIR / "dataset" / image["class"] / image["file_name"]
@@ -390,6 +409,7 @@ def step1_collect(images):
 
 
 def step2_remove_irrelevant(records, genre_code_by_file):
+    """Remove sketches, illustrations, unlabelled files and early Van Gogh works."""
     kept = []
     removed_counts = {}
     for record in records:
@@ -421,6 +441,7 @@ def step2_remove_irrelevant(records, genre_code_by_file):
 
 
 def read_file_name_list(path):
+    """Read the file names of a decision file, without the reasons."""
     # Both decision files use "file_name  # reason". Everything after "#" is
     # for humans, so a line holding only a comment yields no name.
     # utf-8-sig also accepts the invisible marker some editors put at the
@@ -435,6 +456,7 @@ def read_file_name_list(path):
 
 
 def step3_remove_manual_exclusions(records):
+    """Remove the images listed in manual_exclude.txt; returns (kept, excluded)."""
     if not MANUAL_EXCLUDE_FILE.exists():
         MANUAL_EXCLUDE_FILE.touch()
     names_to_exclude = read_file_name_list(MANUAL_EXCLUDE_FILE)
@@ -476,6 +498,7 @@ def read_image_size(path):
 
 
 def step4_remove_corrupted(records):
+    """Remove files that cannot be decoded and store the size of the others."""
     kept = []
     removed_counts = {"corrupted": 0, "too_large": 0}
     for record in records:
@@ -495,6 +518,7 @@ def step4_remove_corrupted(records):
 
 
 def step5_remove_low_quality(records):
+    """Remove images that are too small or too heavily compressed."""
     kept = []
     fails_side = 0
     fails_bytes = 0
@@ -526,11 +550,13 @@ def step5_remove_low_quality(records):
 
 
 def compute_phashes(records):
+    """Store the perceptual hash of every image in its record."""
     for record in records:
         record["phash"] = imagehash.phash(open_as_rgb(record["path"]))
 
 
 def remove_label_conflicts(records):
+    """Remove both images when two painters share the same picture."""
     # The same picture under two painters means at least one label is wrong,
     # and we cannot tell which, so neither image can be trusted.
     conflicted_names = set()
@@ -554,6 +580,7 @@ def remove_label_conflicts(records):
 
 
 def remove_same_class_duplicates(records):
+    """Keep only the best copy of each painting within a class."""
     # Visiting the best copies first means that when an image matches one
     # already kept, the kept one is by construction the better copy. Comparing
     # only with kept images also stops a chain A~B~C from removing C when C
@@ -579,6 +606,7 @@ def remove_same_class_duplicates(records):
 
 
 def step6_remove_duplicates(records):
+    """Remove label conflicts and duplicates, found by perceptual hash."""
     compute_phashes(records)
     # Conflicts are resolved first: if a conflicted image were kept as the
     # "best copy" of a group, it would wrongly remove its same-class copies.
@@ -587,6 +615,7 @@ def step6_remove_duplicates(records):
 
 
 def compute_mean_saturation(path):
+    """Mean HSV saturation of an image (0-255)."""
     # Etchings are ink on paper, so they have almost no colour saturation.
     # The S channel of HSV measures exactly that, independent of brightness.
     saturation_channel = open_as_rgb(path).convert("HSV").getchannel("S")
@@ -594,6 +623,7 @@ def compute_mean_saturation(path):
 
 
 def draw_review_image(axis, record, caption):
+    """Draw one image with its caption in a cell of a review sheet."""
     axis.set_visible(True)
     axis.imshow(make_square_thumbnail(record["path"], 300))
     hide_axis_frame(axis)
@@ -601,6 +631,7 @@ def draw_review_image(axis, record, caption):
 
 
 def draw_red_border(axis):
+    """Mark a cell of a review sheet with a red border."""
     for spine in axis.spines.values():
         spine.set_visible(True)
         spine.set_edgecolor("red")
@@ -608,6 +639,7 @@ def draw_red_border(axis):
 
 
 def make_empty_review_grid(row_count, column_count, cell_width, cell_height):
+    """Create a review sheet of hidden cells; returns the figure and its cells."""
     figure, axes = plt.subplots(
         row_count, column_count,
         figsize=(column_count * cell_width, row_count * cell_height),
@@ -623,6 +655,7 @@ def make_empty_review_grid(row_count, column_count, cell_width, cell_height):
 
 
 def save_review_figure(figure, file_name):
+    """Save a review sheet in the output folder."""
     # bbox_inches="tight" keeps captions on the outer rows inside the image.
     # tight_layout would do the same but takes minutes on a grid this large.
     figure.savefig(OUTPUT_DIR / file_name, dpi=150, bbox_inches="tight")
@@ -630,6 +663,7 @@ def save_review_figure(figure, file_name):
 
 
 def save_saturation_sheet(class_name, members, proposed_names):
+    """Draw the low-saturation images of one class on a review sheet."""
     row_count = (len(members) + REVIEW_COLUMNS - 1) // REVIEW_COLUMNS
     figure, all_axes = make_empty_review_grid(row_count, REVIEW_COLUMNS, 2.0, 2.6)
 
@@ -647,6 +681,7 @@ def save_saturation_sheet(class_name, members, proposed_names):
 
 
 def step7a_save_saturation_review(records):
+    """Save the review sheets that help to spot etchings and drawings."""
     # The file is optional: with no proposals the sheets just have no borders.
     proposed_names = set()
     if PROPOSED_EXCLUSIONS_FILE.exists():
@@ -667,6 +702,7 @@ def step7a_save_saturation_review(records):
 
 
 def hash_readable_excluded_images(manually_excluded):
+    """Hash the manually excluded images that can be read, and return them."""
     # Excluded images stay on the duplicate sheet so that each exclusion can
     # still be checked against its partner. Step 3 runs before the corruption
     # check, so an excluded file may be unreadable and has to be skipped here.
@@ -680,6 +716,7 @@ def hash_readable_excluded_images(manually_excluded):
 
 
 def find_near_duplicate_pairs(records):
+    """Pairs whose hash distance is just above the duplicate limit, the closest first."""
     # Sorting first makes the pair numbering the same on every run.
     ordered = sorted(records, key=get_file_name)
 
@@ -701,11 +738,13 @@ def find_near_duplicate_pairs(records):
 
 
 def duplicate_pair_sort_key(pair):
+    """Sort key: the closest pair first, then by file name."""
     distance, first, second = pair
     return (distance, first["file_name"], second["file_name"])
 
 
 def duplicate_caption(record):
+    """The file name, with a note if the image is manually excluded."""
     caption = "\n".join(textwrap.wrap(record["file_name"], 52))
     if record["manually_excluded"]:
         caption = caption + "\n[in manual_exclude.txt]"
@@ -713,6 +752,7 @@ def duplicate_caption(record):
 
 
 def save_duplicate_review_sheet(pairs):
+    """Draw the near-duplicate pairs side by side on a review sheet."""
     row_count = (len(pairs) + DUPLICATE_PAIRS_PER_ROW - 1) // DUPLICATE_PAIRS_PER_ROW
     column_count = DUPLICATE_PAIRS_PER_ROW * 2
     figure, all_axes = make_empty_review_grid(row_count, column_count, 2.8, 3.5)
@@ -732,6 +772,7 @@ def save_duplicate_review_sheet(pairs):
 
 
 def step7b_save_duplicate_review(records, manually_excluded):
+    """Save the review sheet of near-duplicate pairs."""
     readable_excluded = hash_readable_excluded_images(manually_excluded)
     pairs = find_near_duplicate_pairs(records + readable_excluded)
     print(f"  pairs at Hamming distance {HASH_DISTANCE + 1}-{DUPLICATE_REVIEW_MAX_DISTANCE}: {len(pairs)}")
@@ -740,6 +781,7 @@ def step7b_save_duplicate_review(records, manually_excluded):
 
 
 def step8_balance_by_resolution(records, smallest_class_size):
+    """Keep the same number of images per class, the largest first; the rest go to unused/."""
     n_per_class = min(smallest_class_size, MAX_PER_CLASS)
     if n_per_class < MIN_PER_CLASS:
         stop_with_error(f"N_PER_CLASS = {n_per_class} is below MIN_PER_CLASS = {MIN_PER_CLASS}.")
@@ -768,6 +810,7 @@ def step8_balance_by_resolution(records, smallest_class_size):
 
 
 def step9_assign_split(records):
+    """Assign each image to the train or test split, separately inside each class."""
     for class_name in CLASS_NAMES:
         members = sorted(records_of_class(records, class_name), key=get_file_name)
         random.Random(SEED).shuffle(members)
@@ -788,6 +831,7 @@ def step9_assign_split(records):
 # =============================================================================
 
 def write_metadata(records):
+    """Write metadata.csv, one row per image of the dataset."""
     rows = []
     for record in sorted(records, key=get_file_name):
         title, year = parse_title_and_year(record["file_name"])
@@ -809,6 +853,7 @@ def write_metadata(records):
 
 
 def write_counts(before_counts, after_counts, n_per_class):
+    """Write counts.csv, the class sizes before and after cleaning."""
     rows = []
     for class_name in CLASS_NAMES:
         rows.append({
@@ -821,6 +866,7 @@ def write_counts(before_counts, after_counts, n_per_class):
 
 
 def make_thumbnail_of_height(path, height):
+    """A copy of a painting at a given height, with its proportions kept."""
     # The painting keeps its own shape, so nothing is cropped or stretched.
     picture = open_as_rgb(path)
     width = round(picture.width * height / picture.height)
@@ -828,7 +874,7 @@ def make_thumbnail_of_height(path, height):
 
 
 def choose_sample_grid_records(records):
-    # Returns one list of records per class, in CLASS_NAMES order.
+    """Pick the paintings of the sample figure: one list per class, in CLASS_NAMES order."""
     # Sorting before sampling makes the choice depend only on SEED.
     rows = []
     for class_name in CLASS_NAMES:
@@ -838,6 +884,7 @@ def choose_sample_grid_records(records):
 
 
 def get_row_height(row_records, images_width):
+    """The height at which a row of paintings fills the given width."""
     # At height h, a picture is h * (width / height) wide, so a whole row is
     # h * (sum of those ratios) plus the gaps. Solving that for h gives the
     # height at which the row fills images_width exactly.
@@ -849,6 +896,7 @@ def get_row_height(row_records, images_width):
 
 
 def save_sample_grid(records):
+    """Draw the sample figure, one row of paintings per class."""
     rows = choose_sample_grid_records(records)
 
     # The layout is computed in inches and placed by hand. Each row gets its
@@ -900,6 +948,7 @@ def save_sample_grid(records):
 
 
 def print_final_table(records, before_counts, after_counts, n_per_class):
+    """Print the class sizes and the number of removals for each reason."""
     print("\nFINAL TABLE")
     print(f"  {'class':<10} {'before':>7} {'after':>7} {'used':>6} {'train':>6} {'test':>6}")
     for class_name in CLASS_NAMES:
@@ -927,6 +976,7 @@ def print_final_table(records, before_counts, after_counts, n_per_class):
 # =============================================================================
 
 def main():
+    """Run the nine steps in order and write the result files."""
     # Must be set before any image is opened.
     Image.MAX_IMAGE_PIXELS = MAX_IMAGE_PIXELS
 

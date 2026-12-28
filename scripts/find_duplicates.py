@@ -124,6 +124,7 @@ def compare_all_pairs(class_name, image_ids, features):
 
 
 def range_label(inliers):
+    """The label of the inlier range that a count falls in."""
     for lowest, highest, label in INLIER_RANGES:
         if inliers >= lowest and (highest is None or inliers <= highest):
             return label
@@ -131,6 +132,7 @@ def range_label(inliers):
 
 
 def print_range_table(pairs):
+    """Print how many pairs of each class fall in each inlier range."""
     labels = [label for _, _, label in INLIER_RANGES]
     pairs = pairs.assign(range=pairs["inliers"].map(range_label))
     table = pd.crosstab(pairs["class"], pairs["range"])
@@ -141,6 +143,7 @@ def print_range_table(pairs):
 
 
 def load_thumbnail_rgb(path):
+    """Read an image as RGB, shrunk to the size of the review sheet."""
     # OpenCV reads BGR; matplotlib expects RGB.
     image = cv2.imread(str(path), cv2.IMREAD_COLOR)
     scale = REVIEW_THUMBNAIL_SIDE / max(image.shape[:2])
@@ -150,6 +153,7 @@ def load_thumbnail_rgb(path):
 
 
 def save_review_sheet(review_pairs, paths, split_by_id, review_image):
+    """Draw every pair to review side by side, with its inliers and verdict."""
     if len(review_pairs) == 0:
         print("No pair to review; no review sheet drawn.")
         return
@@ -180,6 +184,7 @@ def save_review_sheet(review_pairs, paths, split_by_id, review_image):
 
 
 def main():
+    """Compare all pairs of each class, then write the pair table and the review sheet."""
     parser = argparse.ArgumentParser(description="Find images that show the same painting.")
     parser.add_argument(
         "--pool", action="store_true",
