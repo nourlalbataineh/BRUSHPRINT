@@ -6,7 +6,7 @@ BrushPrint classifies paintings by **Vincent van Gogh**, **Claude Monet** and **
 
 Course project for *Computer Vision (606384)*, University of Petra, Fall 2026/2027.
 
-> **Status:** in progress. The dataset is complete; the processing pipeline is being implemented.
+> **Status:** complete. The best model by cross-validation, an SVM, names the right painter for 89.4% of the test paintings.
 
 ## Pipeline
 
@@ -32,6 +32,20 @@ An extension also [recognises known paintings](#recognising-known-paintings) in 
 - **Terms:** images from [WikiArt.org](https://www.wikiart.org) are for non-commercial research only. **No images are included in this repository.**
 - [`output/metadata.csv`](output/metadata.csv) lists every image used, with its class and train/test split. [`output/counts.csv`](output/counts.csv) gives the class sizes before and after cleaning.
 
+## Results
+
+Accuracy and macro F1 on the 198 test paintings (66 per painter), and the cross-validated accuracy on the 789 train paintings:
+
+| Model | Test accuracy | Test macro F1 | Cross-validated accuracy |
+|---|---|---|---|
+| SVM (RBF kernel) | 0.894 | 0.894 | 0.918 ± 0.018 |
+| Random Forest | 0.909 | 0.910 | 0.901 ± 0.020 |
+| Logistic Regression | 0.874 | 0.874 | 0.900 ± 0.029 |
+| k-Nearest Neighbours | 0.859 | 0.859 | 0.872 ± 0.013 |
+| Baseline (always one painter) | 0.333 | 0.167 | 0.330 ± 0.001 |
+
+All result tables are in [`results/`](results/) and all figures in [`figures/`](figures/).
+
 ## Getting started
 
 Requires Python 3.12.
@@ -47,6 +61,14 @@ To rebuild the dataset, place the WikiArt archive in `Data/wikiart/` and run:
 ```bash
 python scripts/prepare_dataset.py
 ```
+
+To run the whole pipeline on the dataset and write every result and figure again, run:
+
+```bash
+sh scripts/run_all.sh
+```
+
+It runs the scripts below in this order: `class_statistics.py`, `stroke_statistics.py`, `extract_features.py`, `train_models.py`, `learning_evidence.py`, `evaluate_models.py`, the [recognition](#recognising-known-paintings) scripts (only if the WikiArt archive is present) and `make_figures.py`. Each one can also be run alone.
 
 To check that no painting appears twice (as a re-scan, a crop or a near-identical version), run:
 

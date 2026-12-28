@@ -73,3 +73,16 @@ def test_hog_overlay_draws_coloured_lines_over_the_faded_patch():
     line_colour = np.array(make_figures.HOG_LINE_COLOUR)
     is_line = np.all(np.isclose(overlay, line_colour, atol=1e-6), axis=2)
     assert is_line.any()
+
+
+def test_only_the_recognition_figure_is_skipped_without_the_gallery(tmp_path, monkeypatch, capsys):
+    drawn = []
+    names = ["fig_3_1", "fig_8_recognition", "fig_8_inliers"]
+    figures = {name: lambda name=name: drawn.append(name) for name in names}
+    monkeypatch.setattr(make_figures, "FIGURES", figures)
+    monkeypatch.setattr(make_figures, "GALLERY_DIR", tmp_path / "gallery")
+    monkeypatch.setattr(make_figures, "QUERIES_DIR", tmp_path / "queries")
+    monkeypatch.setattr("sys.argv", ["make_figures.py"])
+    make_figures.main()
+    assert drawn == ["fig_3_1", "fig_8_inliers"]
+    assert "skipped fig_8_recognition" in capsys.readouterr().out

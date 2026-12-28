@@ -1046,13 +1046,23 @@ FIGURES = {
 }
 
 
+def recognition_files_exist():
+    """True if the gallery and the simulated photos are here; they need the WikiArt archive."""
+    photos = [QUERIES_DIR / f"{query_id}.jpg" for query_id in RECOGNITION_EXAMPLES]
+    return all(path.exists() for path in [GALLERY_DIR / GALLERY_CSV_NAME, *photos])
+
+
 def main():
+    """Draw every figure, or only the one named on the command line."""
     parser = argparse.ArgumentParser(description="Draw the report figures into figures/.")
     parser.add_argument("figure", nargs="?", choices=sorted(FIGURES), help="draw only this figure")
     arguments = parser.parse_args()
 
     if arguments.figure is None:
-        for draw in FIGURES.values():
+        for name, draw in FIGURES.items():
+            if name == "fig_8_recognition" and not recognition_files_exist():
+                print(f"skipped {name}: run scripts/build_gallery.py and scripts/make_queries.py first")
+                continue
             draw()
     else:
         FIGURES[arguments.figure]()
