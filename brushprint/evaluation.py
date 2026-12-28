@@ -19,24 +19,10 @@ from brushprint.config import (
     RESULTS_DIR,
     SEED,
 )
+from brushprint.features import FEATURE_GROUPS
 from brushprint.models import best_scores, tune_model
 
 CV_RESULTS_CSV = RESULTS_DIR / "cv_results.csv"
-
-# Feature groups compared in the ablation, by the start of the column name.
-FEATURE_GROUPS = {
-    "Colour and intensity": ("image_",),
-    "Texture (LBP, GLCM, Gabor)": ("lbp_", "glcm_", "gabor_"),
-    "Edges and strokes (HOG, Harris, strokes)": ("hog_", "harris_", "edge_", "stroke_"),
-}
-
-
-def feature_group(name):
-    """The group a feature column belongs to, from the start of its name."""
-    for group, prefixes in FEATURE_GROUPS.items():
-        if name.startswith(prefixes):
-            return group
-    raise ValueError(f"{name!r} does not belong to any feature group")
 
 
 def group_columns(columns, group):

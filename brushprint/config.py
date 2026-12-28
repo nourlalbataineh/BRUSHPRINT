@@ -206,6 +206,33 @@ PERMUTATION_REPEATS = 30
 LABEL_SHUFFLES = 10
 LEARNING_CURVE_FRACTIONS = [0.10, 0.25, 0.50, 0.75, 1.0]
 
+# Explaining one prediction on the web console (brushprint/web.py). The ranges
+# come from the train split only (scripts/build_web.py).
+TYPICAL_QUANTILES = [0.10, 0.50, 0.90]  # of one painter: the middle 80% and the median
+TRAIN_RANGE_QUANTILES = [0.01, 0.99]    # of all train paintings; outside it a value is unusual
+# A measure counts as evidence when the painting is closer to the predicted
+# painter's median than to the runner-up's by at least this many train
+# standard deviations. The strongest MAX_EVIDENCE measures are shown.
+MIN_EVIDENCE_SCORE = 0.5
+MAX_EVIDENCE = 3
+# The features that can be read without knowing the method:
+# {feature: (name on the screen, unit, decimals)}. A "%" feature is stored as
+# a fraction and shown times 100.
+READABLE_FEATURES = {
+    "image_value_mean": ("mean brightness", "", 0),
+    "image_saturation_mean": ("mean saturation", "", 0),
+    "image_dark_fraction": ("dark pixels", "%", 0),
+    "image_hue_fraction": ("coloured pixels", "%", 0),
+    "edge_density_mean": ("edge density", "%", 0),
+    "stroke_area_fraction_mean": ("stroke coverage", "%", 0),
+    "stroke_length_median": ("stroke length", "px", 1),
+    "stroke_width_median": ("stroke width", "px", 1),
+    "stroke_elongation_median": ("stroke elongation", "", 2),
+    "stroke_orientation_entropy": ("direction spread", "bits", 2),
+    "glcm_contrast_d1_mean": ("texture contrast", "", 1),
+    "harris_corner_density_mean": ("corner density", "", 0),
+}
+
 # Recognition of known paintings (brushprint/recognition.py).
 # The gallery is a lookup table of known paintings: the whole dataset plus the
 # finished Leonardo da Vinci paintings below. Leonardo is never a class of the

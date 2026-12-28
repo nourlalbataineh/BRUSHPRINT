@@ -18,7 +18,7 @@ Course project for *Computer Vision (606384)*, University of Petra, Fall 2026/20
 6. **Classification** with several classical classifiers
 7. **Evaluation**: model comparison, confusion matrices and feature importance
 
-An extension also [recognises known paintings](#recognising-known-paintings) in a photo.
+An extension also [recognises known paintings](#recognising-known-paintings) in a photo, and a [web console](#web-console) shows the whole analysis step by step.
 
 ## Dataset
 
@@ -127,6 +127,29 @@ python scripts/stress_recognition.py
 
 A real photo of a gallery painting is named after it, `<painting_id>.jpg` (ids are in `results/painting_info.csv`).
 
+## Web console
+
+**https://nourlalbataineh.github.io/BRUSHPRINT/** shows every step of the analysis for any JPEG or PNG image. It runs this same Python package in the browser (with [Pyodide](https://pyodide.org)), so the image never leaves the computer.
+
+To build the site into `output/site/` and open it on this computer, run:
+
+```bash
+python scripts/build_web.py
+python -m http.server --directory output/site 8000
+```
+
+To check that the browser version gives the same answers as the results in `results/` (needs [Node.js](https://nodejs.org) and the local dataset), run:
+
+```bash
+npm install --prefix ../pyodide pyodide@314.0.8
+node scripts/check_web.mjs ../pyodide painter
+node scripts/check_web.mjs ../pyodide recognition   # about half an hour
+```
+
+`python scripts/make_web_textures.py` draws the paper, linen and background textures in `web/assets/`.
+
+`sh scripts/deploy_web.sh` publishes the site on GitHub Pages.
+
 ## Tests
 
 ```bash
@@ -139,6 +162,7 @@ pytest -m "not data"   # tests that run without the dataset (as in CI)
 ```
 brushprint/   pipeline code
 scripts/      command-line entry points
+web/          web console (HTML, CSS, JavaScript)
 tests/        test suite
 figures/      report figures
 results/      result tables
@@ -148,4 +172,4 @@ output/       dataset metadata (images are not tracked)
 
 ## Acknowledgements
 
-Images courtesy of [WikiArt.org](https://www.wikiart.org), via the WikiArt dataset.
+Images courtesy of [WikiArt.org](https://www.wikiart.org), via the WikiArt dataset. The web console uses the JPEG decoder of [jSquash](https://github.com/jamsinclair/jSquash) (Apache-2.0) and the fonts IBM Plex Mono and Courier Prime (SIL Open Font License); their licences are in `web/`.

@@ -84,7 +84,10 @@ def build_pipelines():
             {"model__n_neighbors": KNN_NEIGHBOURS, "model__weights": KNN_WEIGHTS},
         ),
         "svm_rbf": (
-            scaled_pipeline(SVC(kernel="rbf")),
+            # probability=True also fits a sigmoid to the decision values of
+            # each pair of painters, so the model can give a probability per
+            # painter. The predicted labels do not change.
+            scaled_pipeline(SVC(kernel="rbf", probability=True, random_state=SEED)),
             {"model__C": SVM_C, "model__gamma": SVM_GAMMA},
         ),
         # Trees do not need scaled features, but scaling does not hurt them and

@@ -110,15 +110,20 @@ def overlaps_too_much(candidate, accepted, size):
     return False
 
 
-def patch_positions(gray, image_id, n=N_PATCHES, size=PATCH_SIZE):
-    """Choose n square patches of the given size on textured, different parts of the image.
+def patch_candidates(gray, image_id, n=N_PATCHES, size=PATCH_SIZE):
+    """Draw random patch positions until n are accepted; return (accepted, rejected).
 
     Positions are drawn at random, but the generator is seeded from the image
     id, so the same painting always gets the same patches. A candidate is
-    skipped if its mean gradient is below MIN_PATCH_GRADIENT (it shows no
+    rejected if its mean gradient is below MIN_PATCH_GRADIENT (it shows no
     brushwork), or if it overlaps an accepted patch by more than
     MAX_PATCH_OVERLAP of its area (it would describe the same spot again).
-    Returns a list of n (row, column) top-left corners.
+
+    Each candidate is a dictionary: "draw" (0 for the first one drawn), "row"
+    and "column" of its top-left corner, "texture" (its mean gradient) and
+    "reason" ("flat" or "overlap" if it was rejected, otherwise "").
+    A rejected candidate used to fill a missing place is moved to accepted
+    and keeps its reason.
     """
     height, width = gray.shape
     if height < size or width < size:
@@ -132,7 +137,8 @@ def patch_positions(gray, image_id, n=N_PATCHES, size=PATCH_SIZE):
 
     accepted = []
     rejected = []
-    for _ in range(MAX_PATCH_DRAWS):
+    positions = []
+    for draw in range(MAX_PATCH_DRAWS):
         if len(accepted) == n:
             break
         # integers() excludes the upper bound, so + 1 allows a patch that
@@ -140,20 +146,40 @@ def patch_positions(gray, image_id, n=N_PATCHES, size=PATCH_SIZE):
         row = int(generator.integers(0, height - size + 1))
         column = int(generator.integers(0, width - size + 1))
         texture = float(gradient[row:row + size, column:column + size].mean())
-        if texture < MIN_PATCH_GRADIENT or overlaps_too_much((row, column), accepted, size):
-            rejected.append((texture, row, column))
+        candidate = {"draw": draw, "row": row, "column": column, "texture": texture, "reason": ""}
+        if texture < MIN_PATCH_GRADIENT:
+            candidate["reason"] = "flat"
+            rejected.append(candidate)
+        elif overlaps_too_much((row, column), positions, size):
+            candidate["reason"] = "overlap"
+            rejected.append(candidate)
         else:
-            accepted.append((row, column))
+            accepted.append(candidate)
+            positions.append((row, column))
 
     # A painting with almost no texture (or none, like a flat test image)
     # still gets n patches: the most textured of the rejected candidates,
     # whatever the reason they were rejected.
-    if len(accepted) < n:
-        rejected.sort(reverse=True)
-        for _, row, column in rejected[:n - len(accepted)]:
-            accepted.append((row, column))
+    missing = n - len(accepted)
+    if missing > 0:
+        most_textured = sorted(
+            rejected, key=lambda c: (c["texture"], c["row"], c["column"]), reverse=True
+        )
+        accepted.extend(most_textured[:missing])
+        used = [candidate["draw"] for candidate in accepted]
+        rejected = [candidate for candidate in rejected if candidate["draw"] not in used]
 
-    return accepted
+    return accepted, rejected
+
+
+def patch_positions(gray, image_id, n=N_PATCHES, size=PATCH_SIZE):
+    """Choose n square patches on textured, different parts of the image.
+
+    Returns a list of n (row, column) top-left corners: the accepted
+    candidates of patch_candidates.
+    """
+    accepted, _ = patch_candidates(gray, image_id, n, size)
+    return [(candidate["row"], candidate["column"]) for candidate in accepted]
 
 
 def extract_patches(image, positions, size=PATCH_SIZE):
@@ -164,13 +190,15 @@ def extract_patches(image, positions, size=PATCH_SIZE):
     return patches
 
 
-def preprocess(path, image_id):
-    """Run every preprocessing step on one painting.
+def preprocess_rgb(rgb, image_id):
+    """Run every preprocessing step on an image already loaded as RGB uint8.
 
     Returns a dictionary with the cropped and resized image as "rgb", "hsv"
     and "gray", and the "patch_positions" on it.
     """
-    rgb = load_rgb(path)
+    if rgb.dtype != np.uint8 or rgb.ndim != 3 or rgb.shape[2] != 3:
+        raise ValueError(f"expected an RGB uint8 image, got {rgb.dtype} with shape {rgb.shape}")
+
     rgb = crop_border(rgb, BORDER_FRACTION)
     rgb = resize_short_side(rgb, TARGET_SHORT_SIDE)
     hsv = to_hsv(rgb)
@@ -184,3 +212,8 @@ def preprocess(path, image_id):
         raise ValueError(f"expected {N_PATCHES} patches for {image_id}, got {len(positions)}")
 
     return {"rgb": rgb, "hsv": hsv, "gray": gray, "patch_positions": positions}
+
+
+def preprocess(path, image_id):
+    """Load one painting from a file and run every preprocessing step on it."""
+    return preprocess_rgb(load_rgb(path), image_id)

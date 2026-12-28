@@ -78,16 +78,20 @@ def load_gallery(out_dir):
     return gallery
 
 
+def rank_scores(scores, top):
+    """The top (painting_id, inliers) pairs, most inliers first."""
+    # Equal scores are ordered by id, so the result never depends on the
+    # order of the gallery.
+    return sorted(scores, key=lambda score: (-score[1], score[0]))[:top]
+
+
 def best_matches(query_features, gallery, top=5):
     """The top gallery paintings as (painting_id, inliers), most inliers first."""
     scores = []
     for painting_id, features in gallery.items():
         _, inliers = symmetric_inliers(query_features, features)
         scores.append((painting_id, inliers))
-    # Equal scores are ordered by id, so the result never depends on the
-    # order of the gallery.
-    scores.sort(key=lambda score: (-score[1], score[0]))
-    return scores[:top]
+    return rank_scores(scores, top)
 
 
 def decide(matches, min_inliers):

@@ -332,3 +332,77 @@ def test_preprocess_output(tmp_path):
     assert result["gray"].shape == (height, width)
     assert len(result["patch_positions"]) == N_PATCHES
     assert_inside(result["patch_positions"], (height, width))
+
+
+# patch_candidates
+
+
+def half_flat_image():
+    """Noise with a flat left half: some candidates are flat, some overlap."""
+    gray = noise_image(700, 900)
+    gray[:, :450] = 128
+    return gray
+
+
+def weak_image():
+    """Texture below the threshold everywhere: every patch comes from the fallback."""
+    return (128 + noise_image(600, 800, seed=1) // 128).astype(np.uint8)
+
+
+# Saved before patch_candidates was split out of patch_positions.
+HALF_FLAT_POSITIONS = [
+    (301, 573), (329, 452), (31, 476), (189, 474), (48, 228), (422, 232),
+    (119, 382), (431, 613), (186, 615), (287, 240), (40, 622), (198, 304),
+]
+
+
+def test_patch_positions_are_the_same_as_before_patch_candidates():
+    assert preprocessing.patch_positions(half_flat_image(), "half") == HALF_FLAT_POSITIONS
+
+
+@pytest.mark.parametrize("gray, image_id", [(half_flat_image(), "half"), (weak_image(), "weak")])
+def test_accepted_candidates_are_the_patch_positions(gray, image_id):
+    accepted, _ = preprocessing.patch_candidates(gray, image_id)
+    corners = [(candidate["row"], candidate["column"]) for candidate in accepted]
+    assert corners == preprocessing.patch_positions(gray, image_id)
+
+
+def test_rejected_candidates_have_the_right_reason():
+    accepted, rejected = preprocessing.patch_candidates(half_flat_image(), "half")
+    assert {candidate["reason"] for candidate in accepted} == {""}
+    assert {candidate["reason"] for candidate in rejected} == {"flat", "overlap"}
+    for candidate in rejected:
+        assert (candidate["texture"] < MIN_PATCH_GRADIENT) == (candidate["reason"] == "flat")
+    # Every draw is in exactly one of the two lists.
+    draws = sorted(candidate["draw"] for candidate in accepted + rejected)
+    assert draws == list(range(len(draws)))
+
+
+def test_fallback_candidates_keep_their_reason():
+    accepted, rejected = preprocessing.patch_candidates(weak_image(), "weak")
+    assert [candidate["reason"] for candidate in accepted] == ["flat"] * N_PATCHES
+    assert len(accepted) + len(rejected) == MAX_PATCH_DRAWS
+
+
+# preprocess_rgb
+
+
+def test_preprocess_is_preprocess_rgb_on_the_loaded_image(tmp_path):
+    rgb = np.random.default_rng(3).integers(0, 256, size=(1200, 1300, 3), dtype=np.uint8)
+    path = tmp_path / "painting.png"
+    Image.fromarray(rgb).save(path)
+    from_path = preprocessing.preprocess(path, "painting")
+    from_pixels = preprocessing.preprocess_rgb(rgb, "painting")
+    assert from_path["patch_positions"] == from_pixels["patch_positions"]
+    for name in ["rgb", "hsv", "gray"]:
+        np.testing.assert_array_equal(from_path[name], from_pixels[name])
+
+
+@pytest.mark.parametrize("image", [
+    np.zeros((1200, 1200), dtype=np.uint8),
+    np.zeros((1200, 1200, 4), dtype=np.uint8),
+    np.zeros((1200, 1200, 3), dtype=np.float32),
+])
+def test_preprocess_rgb_rejects_anything_but_rgb_uint8(image):
+    with pytest.raises(ValueError, match="RGB uint8"):
+        preprocessing.preprocess_rgb(image, "painting")

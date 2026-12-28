@@ -57,9 +57,10 @@ from brushprint.config import (  # noqa: E402
     RESULTS_DIR,
     SEED,
 )
-from brushprint.evaluation import best_model_name, feature_group, painter_confusion  # noqa: E402
+from brushprint.evaluation import best_model_name, painter_confusion  # noqa: E402
 from brushprint.features import (  # noqa: E402
     LBP_BINS,
+    feature_group,
     gabor_magnitude,
     lbp_codes,
     orientation_histogram,
