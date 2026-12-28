@@ -1,24 +1,213 @@
+<div align="center">
+
 # BrushPrint
 
-**Painter identification from brushwork, using classical computer vision.**
+**Who painted it? Painter identification from brushwork, with classical computer vision.**
 
-BrushPrint classifies paintings by **Vincent van Gogh**, **Claude Monet** and **Rembrandt** from their colour, texture and brushstroke characteristics. It is built entirely with classical image processing (OpenCV, scikit-image) and classical machine learning (scikit-learn). No deep learning is used.
+[![tests](https://github.com/nourlalbataineh/BRUSHPRINT/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/nourlalbataineh/BRUSHPRINT/actions/workflows/tests.yml)
+[![Python 3.12](https://img.shields.io/badge/python-3.12-3776AB?logo=python&logoColor=white)](requirements.txt)
+[![Web console](https://img.shields.io/badge/web%20console-live-E3AE57)](https://nourlalbataineh.github.io/BRUSHPRINT/)
+
+[Web console](https://nourlalbataineh.github.io/BRUSHPRINT/) ·
+[Results](#results) ·
+[How it works](#how-it-works) ·
+[Limitations](#limitations) ·
+[Getting started](#getting-started) ·
+[Dataset](#dataset)
+
+<a href="https://nourlalbataineh.github.io/BRUSHPRINT/"><img src="docs/images/console-result.jpg" alt="Result screen of the web console for The Starry Night: recognised with 999 matching points, Van Gogh 99%" width="100%"></a>
+
+<sub><i>The Starry Night</i> in the web console. The classifier was not trained on this painting.</sub>
+
+</div>
+
+BrushPrint names the painter of a painting (**Vincent van Gogh**, **Claude Monet** or **Rembrandt**) from its colour, texture and brushstrokes. It also recognises 1,005 known paintings in a photo. Everything is classical image processing (OpenCV, scikit-image) and classical machine learning (scikit-learn), with no deep learning.
+
+| 89.4% | 100 of 100 | 0 of 100 | 149 |
+|:---:|:---:|:---:|:---:|
+| painter accuracy on 198 paintings the model never saw (chance: 33.3%) | simulated photos of known paintings recognised | simulated photos of other paintings mistaken for a known one | features per painting: colour, texture, edges and strokes |
 
 Course project for *Computer Vision (606384)*, University of Petra, Fall 2026/2027.
 
-> **Status:** complete. The best model by cross-validation, an SVM, names the right painter for 89.4% of the test paintings.
+## Web console
 
-## Pipeline
+**[nourlalbataineh.github.io/BRUSHPRINT](https://nourlalbataineh.github.io/BRUSHPRINT/)** analyses any JPEG or PNG image and shows each step as it runs. It uses the same Python package as this repository, inside the browser ([Pyodide](https://pyodide.org)), so the image never leaves the computer.
 
-1. **Dataset preparation**: selection, cleaning and balancing of the WikiArt images
-2. **Preprocessing**: cropping, resizing, colour-space conversion and patch extraction
-3. **Filtering and histogram analysis**
-4. **Segmentation** of brushstroke regions
-5. **Feature extraction**: colour, texture, edge and stroke-shape features, one row per painting
-6. **Classification** with several classical classifiers
-7. **Evaluation**: model comparison, confusion matrices and feature importance
+<table>
+<tr>
+<td width="50%"><img src="docs/images/console-start.jpg" alt="Start screen of the web console, with the place to drop an image and the list of steps"></td>
+<td width="50%"><img src="docs/images/console-analysis.jpg" alt="Segmentation step on The Starry Night: 12 patches, 2,248 brushstrokes, stroke directions and the feature tree"></td>
+</tr>
+<tr>
+<td align="center"><sub>Drop an image or choose a file</sub></td>
+<td align="center"><sub>Segmentation: 2,248 brushstrokes in 12 patches</sub></td>
+</tr>
+</table>
 
-An extension also [recognises known paintings](#recognising-known-paintings) in a photo, and a [web console](#web-console) shows the whole analysis step by step.
+The run in these screenshots, on [a painting from the test set](results/test_probabilities.csv):
+
+| Step | Answer |
+|---|---|
+| Recognition | *The Starry Night*, 999 matching points (at least 14 are needed) |
+| Painter | Van Gogh 99%, Rembrandt 1%, Monet 0% |
+
+The first visit downloads more than 100 MB, and later visits use the saved copy. The painter analysis needs an image with a shorter side of at least 1,162 pixels. Smaller images are only compared with the known paintings.
+
+## Results
+
+Scores on the 198 test paintings (66 per painter), and cross-validated accuracy on the 789 training paintings:
+
+| Model | Test accuracy | Test macro F1 | Cross-validated accuracy |
+|---|---|---|---|
+| **SVM (RBF kernel)**, final model | **0.894** | **0.894** | **0.918 ± 0.018** |
+| Random Forest | 0.909 | 0.910 | 0.901 ± 0.020 |
+| Logistic Regression | 0.874 | 0.874 | 0.900 ± 0.029 |
+| k-Nearest Neighbours | 0.859 | 0.859 | 0.872 ± 0.013 |
+| Baseline (always one painter) | 0.333 | 0.167 | 0.330 ± 0.001 |
+
+The final model is the one with the best cross-validated score.
+
+<table>
+<tr>
+<td width="50%"><img src="figures/fig_5_confusion_svm_rbf.png" alt="Confusion matrix of the SVM: 56, 60 and 61 of 66 paintings right for Van Gogh, Monet and Rembrandt"></td>
+<td width="50%"><img src="figures/fig_5_ablation.png" alt="Accuracy with each feature group alone: colour 0.802, texture 0.853, edges and strokes 0.821, all features 0.918"></td>
+</tr>
+<tr>
+<td align="center"><sub>Confusion matrix of the SVM on the test set</sub></td>
+<td align="center"><sub>Cross-validated accuracy of each feature group alone</sub></td>
+</tr>
+</table>
+
+All result tables are in [`results/`](results/) and all figures in [`figures/`](figures/).
+
+## How it works
+
+<img src="figures/fig_pipeline.png" alt="Pipeline: preprocessing, filtering and histograms, segmentation, feature extraction, classification, evaluation" width="100%">
+
+The edges of a patch enclose its brushstrokes. Each region is measured for length, width, elongation and direction:
+
+<img src="figures/fig_3_3_segmentation.png" alt="Segmentation of one patch per painter: CLAHE patch, Canny edges, closing, coloured strokes, adaptive threshold for comparison" width="100%">
+
+| Feature group | Features | Measured with |
+|---|---|---|
+| Colour and intensity | 35 | HSV and gray histograms, saturation, brightness |
+| Texture | 72 | LBP, GLCM, Gabor filters |
+| Edges and strokes | 42 | HOG, Harris corners, shape and direction of the strokes |
+
+### Recognising known paintings
+
+A photo is matched with SIFT features and a RANSAC homography against a gallery of 1,005 paintings: the whole dataset and 18 paintings by Leonardo da Vinci. If no painting has enough matching points, the photo is "unknown" and only the painter classifier answers.
+
+<img src="figures/fig_8_recognition.png" alt="Three simulated photos matched to The Night Watch, Wheat Field with Cypresses and the Mona Lisa, and one unknown painting that is rejected" width="100%">
+
+## Limitations
+
+- The classifier always answers with one of its three painters, also for a painting by someone else. Its confidence does not show that the painter is unknown.
+- 19 of the 987 images are drawings or etchings, not paintings (5 of them in the test set).
+- The recognition was measured on simulated photos of digital images.
+
+## Getting started
+
+Requires Python 3.12.
+
+```bash
+git clone https://github.com/nourlalbataineh/BRUSHPRINT.git
+cd BRUSHPRINT
+python3.12 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+Place the WikiArt archive in `Data/wikiart/`, build the dataset, then run the whole pipeline:
+
+```bash
+python scripts/prepare_dataset.py   # output/dataset/
+sh scripts/run_all.sh               # every result and figure
+```
+
+`run_all.sh` takes about 20 minutes, or about 2 without the recognition, which is skipped when the archive is missing.
+
+Then analyse an image:
+
+```bash
+python scripts/identify.py photo.jpg             # which known painting is it?
+python scripts/demo.py classify painting.jpg     # who painted it?
+```
+
+<details>
+<summary><b>Every script of the pipeline</b></summary>
+
+<br>
+
+`run_all.sh` runs these in order. Each one can also be run alone.
+
+| Script | What it does | Writes |
+|---|---|---|
+| `class_statistics.py` | Gray histogram, brightness and saturation of each class (train split) | `results/` |
+| `stroke_statistics.py` | Number, length and elongation of the strokes of each class (train split) | `results/` |
+| `extract_features.py` | One row of 149 features per painting, with its label and split | `results/features.csv` |
+| `train_models.py` | Tunes and trains the classifiers with cross-validation (train split) | `results/cv_results.csv`, `output/models/` |
+| `learning_evidence.py` | Shuffled labels, learning curve and feature groups (train split) | `results/learning_evidence.csv` |
+| `evaluate_models.py` | Scores, predictions and feature importance on the test split | `results/` |
+| `build_gallery.py` | SIFT features of every known painting | `output/gallery/` |
+| `build_painting_info.py` | Title, painter, year and description of every known painting | `results/painting_info.csv` |
+| `make_queries.py` | Simulated photos: cropped, rotated, in perspective, blurred, noisy, compressed | `output/queries/` |
+| `evaluate_recognition.py` | `validation` proposes the threshold, `test` measures the recognition | `results/recognition_*.csv` |
+| `stress_recognition.py` | How strong one distortion must be before recognition fails | `results/recognition_stress.csv` |
+| `make_figures.py` | All report figures, or one by name (`make_figures.py fig_3_1`) | `figures/` |
+
+`find_duplicates.py` checks that no painting appears twice as a re-scan, a crop or a near-identical version. With `--pool` it also checks the cleaned images that were not selected.
+
+`evaluate_recognition.py photos` tests real photos in `output/photos/known/` and `output/photos/unknown/`. A photo of a gallery painting is named after it, `<painting_id>.jpg` (ids are in `results/painting_info.csv`).
+
+</details>
+
+<details>
+<summary><b>Demonstration images</b></summary>
+
+<br>
+
+`make_demo.py` collects example images in `output/demo/`: test paintings, paintings by other painters, sketches, simulated photos and changed copies. The expected answer for each one is in `expected.csv`, and `DEMO.md` is a guide. It needs the dataset, the trained models, the gallery and the simulated photos.
+
+```bash
+python scripts/make_demo.py
+python scripts/demo.py classify <image or folder>    # the painter, with the three probabilities
+python scripts/demo.py recognise <image or folder>   # which known painting it is
+python scripts/demo.py pick                          # a random example from every folder
+```
+
+</details>
+
+<details>
+<summary><b>Building the web console</b></summary>
+
+<br>
+
+Build the site into `output/site/` and open it on this computer:
+
+```bash
+python scripts/build_web.py
+python -m http.server --directory output/site 8000
+```
+
+Check that the browser version gives the same answers as `results/` (needs [Node.js](https://nodejs.org) and the local dataset):
+
+```bash
+npm install --prefix ../pyodide pyodide@314.0.8
+node scripts/check_web.mjs ../pyodide painter
+node scripts/check_web.mjs ../pyodide recognition   # about half an hour
+```
+
+`python scripts/make_web_textures.py` draws the textures in `web/assets/`, and `sh scripts/deploy_web.sh` publishes the site on GitHub Pages.
+
+</details>
+
+### Tests
+
+```bash
+pytest                 # all tests, including those that need the local dataset
+pytest -m "not data"   # tests that run without the dataset (as in CI)
+```
 
 ## Dataset
 
@@ -29,166 +218,8 @@ An extension also [recognises known paintings](#recognising-known-paintings) in 
 | Rembrandt | 329 | 263 | 66 |
 
 - **Source:** the [WikiArt dataset](https://huggingface.co/datasets/huggan/wikiart), downloaded from the [Internet Archive](https://archive.org/download/wikiart-dataset/wikiart.tar.gz) on 2 November 2026.
-- **Terms:** images from [WikiArt.org](https://www.wikiart.org) are for non-commercial research only. **No images are included in this repository.**
-- [`output/metadata.csv`](output/metadata.csv) lists every image used, with its class and train/test split. [`output/counts.csv`](output/counts.csv) gives the class sizes before and after cleaning.
-
-## Results
-
-Accuracy and macro F1 on the 198 test paintings (66 per painter), and the cross-validated accuracy on the 789 train paintings:
-
-| Model | Test accuracy | Test macro F1 | Cross-validated accuracy |
-|---|---|---|---|
-| SVM (RBF kernel) | 0.894 | 0.894 | 0.918 ± 0.018 |
-| Random Forest | 0.909 | 0.910 | 0.901 ± 0.020 |
-| Logistic Regression | 0.874 | 0.874 | 0.900 ± 0.029 |
-| k-Nearest Neighbours | 0.859 | 0.859 | 0.872 ± 0.013 |
-| Baseline (always one painter) | 0.333 | 0.167 | 0.330 ± 0.001 |
-
-All result tables are in [`results/`](results/) and all figures in [`figures/`](figures/).
-
-## Getting started
-
-Requires Python 3.12.
-
-```bash
-python3.12 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-```
-
-To rebuild the dataset, place the WikiArt archive in `Data/wikiart/` and run:
-
-```bash
-python scripts/prepare_dataset.py
-```
-
-To run the whole pipeline on the dataset and write every result and figure again, run:
-
-```bash
-sh scripts/run_all.sh
-```
-
-It runs the scripts below in this order: `class_statistics.py`, `stroke_statistics.py`, `extract_features.py`, `train_models.py`, `learning_evidence.py`, `evaluate_models.py`, the [recognition](#recognising-known-paintings) scripts (only if the WikiArt archive is present) and `make_figures.py`. Each one can also be run alone.
-
-To check that no painting appears twice (as a re-scan, a crop or a near-identical version), run:
-
-```bash
-python scripts/find_duplicates.py          # images in the dataset
-python scripts/find_duplicates.py --pool   # also the cleaned images not selected for the dataset
-```
-
-To compute the grayscale histogram, mean brightness and mean saturation of each class on the train split (written to `results/`), run:
-
-```bash
-python scripts/class_statistics.py
-```
-
-To segment the brushstrokes in every train patch and summarise their number, length and elongation per class (written to `results/`), run:
-
-```bash
-python scripts/stroke_statistics.py
-```
-
-To build the feature dataset (one row per painting: colour, texture, edge and stroke features, the label and the train/test split, written to `results/features.csv`), run:
-
-```bash
-python scripts/extract_features.py
-```
-
-To tune and train the classifiers with cross-validation on the train split (scores written to `results/cv_results.csv`, trained models to `output/models/`), run:
-
-```bash
-python scripts/train_models.py
-```
-
-To check on the train split that the best model really learns (shuffled labels, learning curve, feature groups; written to `results/learning_evidence.csv`), run:
-
-```bash
-python scripts/learning_evidence.py
-```
-
-To measure the trained models on the test split (scores, predictions and feature importance written to `results/`), run:
-
-```bash
-python scripts/evaluate_models.py
-```
-
-To draw the report figures into `figures/` (all of them, or one by name), run:
-
-```bash
-python scripts/make_figures.py
-python scripts/make_figures.py fig_3_1
-```
-
-## Recognising known paintings
-
-Besides naming the painter, BrushPrint can recognise *which* painting a photo shows. The photo is matched with SIFT features and a RANSAC homography against a gallery of 1,005 known paintings: the whole dataset and 18 paintings by Leonardo da Vinci. If no painting has enough matching points, the photo is "unknown" and the painter classifier (trained with `train_models.py`) is used instead. Nothing here changes the classifier or its results.
-
-Build the gallery and the descriptions once, then identify a photo:
-
-```bash
-python scripts/build_gallery.py         # features of every known painting, in output/gallery/
-python scripts/build_painting_info.py   # results/painting_info.csv
-python scripts/identify.py photo.jpg
-```
-
-To repeat the evaluation on simulated photos (cropped, rotated, in perspective, blurred, noisy and compressed), run:
-
-```bash
-python scripts/make_queries.py
-python scripts/evaluate_recognition.py validation   # proposes the threshold
-python scripts/evaluate_recognition.py test         # results/recognition_results.csv
-python scripts/evaluate_recognition.py photos       # real photos in output/photos/known/ and unknown/
-```
-
-To see how strong one distortion must be before recognition fails (written to `results/recognition_stress.csv`), run:
-
-```bash
-python scripts/stress_recognition.py
-```
-
-A real photo of a gallery painting is named after it, `<painting_id>.jpg` (ids are in `results/painting_info.csv`).
-
-## Demonstration
-
-`make_demo.py` collects example images in `output/demo/` (test paintings, paintings by other painters, sketches, simulated photos, changed copies), with the expected answer for each one in `expected.csv` and a guide in `DEMO.md`. It needs the dataset, the trained models, the gallery and the simulated photos.
-
-```bash
-python scripts/make_demo.py
-python scripts/demo.py classify <image or folder>    # the painter, with the three probabilities
-python scripts/demo.py recognise <image or folder>   # which known painting it is
-python scripts/demo.py pick                          # a random example from every folder
-```
-
-## Web console
-
-**https://nourlalbataineh.github.io/BRUSHPRINT/** shows every step of the analysis for any JPEG or PNG image. It runs this same Python package in the browser (with [Pyodide](https://pyodide.org)), so the image never leaves the computer.
-
-To build the site into `output/site/` and open it on this computer, run:
-
-```bash
-python scripts/build_web.py
-python -m http.server --directory output/site 8000
-```
-
-To check that the browser version gives the same answers as the results in `results/` (needs [Node.js](https://nodejs.org) and the local dataset), run:
-
-```bash
-npm install --prefix ../pyodide pyodide@314.0.8
-node scripts/check_web.mjs ../pyodide painter
-node scripts/check_web.mjs ../pyodide recognition   # about half an hour
-```
-
-`python scripts/make_web_textures.py` draws the paper, linen and background textures in `web/assets/`.
-
-`sh scripts/deploy_web.sh` publishes the site on GitHub Pages.
-
-## Tests
-
-```bash
-pytest                 # all tests, including those that need the local dataset
-pytest -m "not data"   # tests that run without the dataset (as in CI)
-```
+- **Terms:** images from [WikiArt.org](https://www.wikiart.org) are for non-commercial research only. **The dataset images are not in this repository.**
+- [`output/metadata.csv`](output/metadata.csv) lists every image used, with its class and split. [`output/counts.csv`](output/counts.csv) gives the class sizes before and after cleaning.
 
 ## Repository structure
 
@@ -199,10 +230,11 @@ web/          web console (HTML, CSS, JavaScript)
 tests/        test suite
 figures/      report figures
 results/      result tables
+docs/         screenshots for this page
 config/       dataset configuration
 output/       dataset metadata (images are not tracked)
 ```
 
 ## Acknowledgements
 
-Images courtesy of [WikiArt.org](https://www.wikiart.org), via the WikiArt dataset. The web console uses the JPEG decoder of [jSquash](https://github.com/jamsinclair/jSquash) (Apache-2.0) and the fonts IBM Plex Mono and Courier Prime (SIL Open Font License); their licences are in `web/`.
+Images courtesy of [WikiArt.org](https://www.wikiart.org), via the WikiArt dataset. The web console uses the JPEG decoder of [jSquash](https://github.com/jamsinclair/jSquash) (Apache-2.0) and the fonts IBM Plex Mono and Courier Prime (SIL Open Font License). Their licences are in `web/`.
