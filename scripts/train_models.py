@@ -61,6 +61,7 @@ def grid_table(name, search):
 
 
 def main():
+    """Tune and train every model, then save the models and their scores."""
     X, y = features_and_labels(train_split_only(load_features("train")))
     print(f"{len(X)} train paintings, {X.shape[1]} features")
 

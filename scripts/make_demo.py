@@ -205,6 +205,7 @@ def pick_from_test(probabilities):
 
 
 def make_test_folders():
+    """Folders 01 and 02: all test paintings, and a few picked by how sure the SVM was."""
     test = load_features("test")
     for class_name, members in test.groupby("label"):
         paths = [DATASET_DIR / class_name / f"{image_id}.jpg" for image_id in members["image_id"]]
@@ -215,12 +216,14 @@ def make_test_folders():
 
 
 def make_unused_folder():
+    """Folder 03: Van Gogh and Monet paintings that are not in the dataset."""
     for class_name in ["van_gogh", "monet"]:
         paths = [PROJECT_DIR / file for file in unused_paintings(class_name)["file"]]
         copy_to(pick_large(paths, N_UNUSED), f"03_unused_paintings/{class_name}")
 
 
 def make_other_painters_folder():
+    """Folder 04: one painting each by painters the classifier does not know."""
     table = pd.read_csv(WIKIART_LABELS_CSV)
     table = table[~table["genre"].isin(NOT_PAINTING_GENRES)]
     artists = table["file"].str.split("/").str[1].str.split("_").str[0]
@@ -231,12 +234,14 @@ def make_other_painters_folder():
 
 
 def make_leonardo_folder():
+    """Folder 05: Leonardo paintings, which are in the gallery but are not a class."""
     wanted = {f"leonardo-da-vinci_{name}.jpg" for name in LEONARDO_NAMES}
     paths = [WIKIART_DIR / file for file in LEONARDO_PAINTINGS if Path(file).name in wanted]
     copy_to(paths, "05_leonardo")
 
 
 def make_sketches_folder():
+    """Folder 06: sketches and early works, which were removed from the dataset."""
     removed = OUTPUT_DIR / "removed"
     for name, folder, artist in [
         ("van_gogh_sketches", "sketch_and_study", "vincent-van-gogh"),
@@ -254,6 +259,7 @@ def make_sketches_folder():
 # <painting id>__<more>.jpg, as in evaluate_recognition.py.
 
 def make_known_folder(queries):
+    """Folder 07: simulated photos of paintings that are in the gallery."""
     folder = DEMO_DIR / "07_recognise_known"
     folder.mkdir(parents=True)
     gallery = pd.read_csv(GALLERY_DIR / GALLERY_CSV_NAME).set_index("painting_id")["file"]
@@ -276,6 +282,7 @@ def make_known_folder(queries):
 
 
 def make_unknown_folder(queries):
+    """Folder 08: simulated photos of paintings that are not in the gallery, and full-size originals."""
     photos = DEMO_DIR / "08_recognise_unknown" / "photos"
     photos.mkdir(parents=True)
     unknown = queries[~queries["known"]]
@@ -290,6 +297,7 @@ def make_unknown_folder(queries):
 
 
 def make_hard_folder():
+    """Folder 09: photos at the strongest level of each distortion, recognised and missed."""
     photos = pd.read_csv(RESULTS_DIR / "recognition_stress_photos.csv")
     photos = photos[photos["known"]]
     for outcome in ["recognised", "missed"]:
@@ -346,10 +354,12 @@ def text_page():
 
 
 def plain_image():
+    """An image of one flat colour."""
     return np.full((*PLAIN_SIZE, 3), PLAIN_COLOUR, dtype=np.uint8)
 
 
 def make_changed_folder():
+    """Folder 10: changed copies of The Starry Night, a plain colour and a page of text."""
     folder = DEMO_DIR / "10_changed_and_not_paintings"
     folder.mkdir(parents=True)
     painting = load_rgb(DATASET_DIR / "van_gogh" / f"{STARRY_NIGHT}.jpg")
@@ -392,6 +402,7 @@ def true_painter(path):
 
 
 def painter_columns(label, probabilities, outside, painter):
+    """The classifier's answer for one image as columns of expected.csv."""
     columns = {"predicted_painter": label, "outside_training": outside}
     for name in CLASS_NAMES:
         columns[f"p_{name}"] = round(probabilities[name], 4)
@@ -564,6 +575,7 @@ def write_zip():
 
 
 def main():
+    """Build the demo folder, its expected answers, its guide and the zip file."""
     start = time.time()
     make_folders()
     expected = expected_answers()

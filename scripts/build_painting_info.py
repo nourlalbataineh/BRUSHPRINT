@@ -100,6 +100,7 @@ def info_row(painting_id, title, artist_slug, year, style, genre):
 
 
 def dataset_rows():
+    """One description row per painting of the dataset."""
     # Text everywhere, so a missing year stays "" and 1889 is not 1889.0.
     metadata = pd.read_csv(METADATA_CSV, dtype=str, keep_default_na=False)
     rows = []
@@ -109,6 +110,7 @@ def dataset_rows():
 
 
 def leonardo_rows():
+    """One description row per Leonardo painting, from its file name and WikiArt genre."""
     genre_codes = load_genre_codes()
     rows = []
     for file in LEONARDO_PAINTINGS:
@@ -132,6 +134,7 @@ def add_team_descriptions(info, team):
 
 
 def main():
+    """Write the description table, with the team's own descriptions where there are any."""
     info = pd.DataFrame(dataset_rows() + leonardo_rows())
     if TEAM_DESCRIPTIONS_CSV.exists():
         info = add_team_descriptions(info, pd.read_csv(TEAM_DESCRIPTIONS_CSV))

@@ -89,6 +89,7 @@ def stroke_statistics(metadata, n_jobs=-1):
 
 
 def main():
+    """Compute the stroke statistics and write the table."""
     start = time.time()
     metadata = pd.read_csv(METADATA_CSV)
     summary, image_ids = stroke_statistics(metadata)

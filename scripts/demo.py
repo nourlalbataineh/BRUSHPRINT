@@ -121,6 +121,7 @@ def photo_matches(path):
 
 
 def photo_matches_on_one_core(path):
+    """photo_matches with OpenCV on one core, for photos that are matched in parallel."""
     cv2.setNumThreads(1)
     return photo_matches(path)
 
@@ -163,6 +164,7 @@ def pick_images(folders):
 
 
 def print_picks(folders):
+    """Print the question and ready-to-run commands for one random image of each folder."""
     for name, path in pick_images(folders):
         question, commands = FOLDERS[name]
         print(f"\n{name}: {question}")
@@ -172,6 +174,7 @@ def print_picks(folders):
 
 
 def main():
+    """Read the command line and run classify, recognise or pick."""
     parser = argparse.ArgumentParser(description="Show the classifier and the recognition on example images.")
     commands = parser.add_subparsers(dest="command", required=True)
     for name in ["classify", "recognise"]:

@@ -23,11 +23,13 @@ OUT = f"{PROJECT}/output/web_check"
 
 
 def read_bytes(path):
+    """The content of a file as bytes."""
     with open(path, "rb") as file:
         return file.read()
 
 
 def read_results(name):
+    """A table of results/ by its name without .csv."""
     return pd.read_csv(f"{PROJECT}/results/{name}.csv")
 
 
@@ -56,6 +58,7 @@ async def painter_part(part, processes):
 
 
 def compare_painter(processes):
+    """Compare the painters, probabilities and features of the web console with the saved ones."""
     found = load_parts("painter", processes).set_index("image_id")
     saved = read_results("test_probabilities").set_index("image_id").loc[found.index]
     table = read_results("features").set_index("image_id")
@@ -101,6 +104,7 @@ async def recognition_part(part, processes):
 
 
 def compare_recognition(processes):
+    """Compare the recognised paintings and inliers of the web console with the saved ones."""
     found = load_parts("recognition", processes).set_index("query_id")
     saved = read_results("recognition_results").set_index("query_id").loc[found.index]
     accepted = saved["outcome"] != "rejected"

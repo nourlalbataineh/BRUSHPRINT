@@ -45,6 +45,7 @@ def gallery_entries():
 
 
 def main():
+    """Rebuild the gallery from nothing and print its size."""
     entries = gallery_entries()
     # Features left from an older gallery would only take up space.
     if GALLERY_DIR.is_dir():

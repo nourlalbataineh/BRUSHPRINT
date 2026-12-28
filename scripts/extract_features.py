@@ -149,6 +149,7 @@ def example_table(features):
 
 
 def main():
+    """Extract, check and save the feature dataset."""
     start = time.time()
     metadata = pd.read_csv(METADATA_CSV)
     features, patches = extract_all(metadata)

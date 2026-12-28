@@ -84,6 +84,7 @@ def save_match_figure(photo_path, painting_path, title):
 
 
 def print_painter(path, model):
+    """Print the painter that the SVM predicts for a photo."""
     try:
         painter, _, _ = predict_painter(path, model)
     except ValueError as error:
@@ -138,6 +139,7 @@ def print_identity(path, matches):
 
 
 def main():
+    """Name the painting in a photo; if it is unknown, predict the painter."""
     parser = argparse.ArgumentParser(description="Identify the painting in a photo.")
     parser.add_argument("image", type=Path)
     path = parser.parse_args().image

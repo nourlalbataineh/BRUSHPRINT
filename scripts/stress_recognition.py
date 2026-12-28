@@ -116,6 +116,7 @@ def stress_parameters(query_id, distortion, level):
 
 
 def photo_path(query_id, distortion, level):
+    """The file of one stress photo."""
     # :g writes 320.0 as 320 (the level column of a table holds decimals).
     return STRESS_DIR / f"{query_id}_{distortion}_{level:g}.jpg"
 
@@ -208,6 +209,7 @@ def summarise(results):
 
 
 def main():
+    """Make and match all stress photos, then write the photo table and the rates."""
     start = time.time()
     results = run_photos(photo_table(choose_paintings()))
     results.to_csv(PHOTOS_CSV, index=False, float_format="%.4g")

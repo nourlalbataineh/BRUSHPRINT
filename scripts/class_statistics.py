@@ -98,6 +98,7 @@ def class_statistics(metadata, n_jobs=-1):
 
 
 def main():
+    """Compute the class statistics and write both tables."""
     start = time.time()
     metadata = pd.read_csv(METADATA_CSV)
     summary, histograms, image_ids = class_statistics(metadata)

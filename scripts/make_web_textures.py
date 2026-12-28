@@ -324,6 +324,7 @@ def draw_background(name, paths):
 
 
 def main():
+    """Draw and save the paper, the linen and the background of each screen."""
     paths = sorted(DATASET_DIR.glob("*/*.jpg"))
     if not paths:
         sys.exit(f"no paintings in {DATASET_DIR}: run scripts/prepare_dataset.py first")
