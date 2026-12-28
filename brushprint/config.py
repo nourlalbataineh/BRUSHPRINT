@@ -241,6 +241,8 @@ GALLERY_DIR = OUTPUT_DIR / "gallery"
 QUERIES_DIR = OUTPUT_DIR / "queries"
 # Phone photos, if there are any, in the subfolders known/ and unknown/.
 PHOTOS_DIR = OUTPUT_DIR / "photos"
+# Example images for a demonstration (scripts/make_demo.py).
+DEMO_DIR = OUTPUT_DIR / "demo"
 WIKIART_DIR = DATA_DIR / "wikiart"
 LEONARDO_CLASS = "leonardo"
 # Files in Data/wikiart/, read only.
