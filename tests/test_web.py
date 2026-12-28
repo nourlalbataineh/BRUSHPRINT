@@ -25,7 +25,10 @@ from brushprint.models import build_pipelines
 from brushprint.preprocessing import preprocess_rgb
 from brushprint.recognition import UNKNOWN, best_matches, image_features
 
-SPLITS = {"painting-03": "train", "painting-04": "test"}
+# The entries of gallery.json, with the two values the result uses.
+PAINTINGS = {f"painting-{number:02d}": {"split": None, "artist": "Leonardo da Vinci"} for number in range(20)}
+PAINTINGS["painting-03"] = {"split": "train", "artist": "Claude Monet"}
+PAINTINGS["painting-04"] = {"split": "test", "artist": "Claude Monet"}
 CARD = {
     "per_class": {name: {"precision": 0.9, "recall": 0.8} for name in CLASS_NAMES},
     "profiles": {"train_range": {}, "readable": {}, "typical_outside": 1.0},
@@ -196,7 +199,7 @@ def large_photo():
 
 @pytest.fixture(scope="module")
 def steps(large_photo, gallery, model):
-    return web.analyse(file_bytes(large_photo), "my photo.png", gallery, model, CARD, SPLITS)
+    return web.analyse(file_bytes(large_photo), "my photo.png", gallery, model, CARD, PAINTINGS)
 
 
 def test_analyse_returns_the_nine_steps_in_order(steps):
@@ -243,7 +246,7 @@ def test_unknown_painting_is_not_recognised(steps):
 
 def test_small_photo_is_only_recognised(gallery, model):
     data = file_bytes(painted_image(300, 400, seed=3))
-    steps = web.analyse(data, "small.png", gallery, model, CARD, SPLITS)
+    steps = web.analyse(data, "small.png", gallery, model, CARD, PAINTINGS)
     assert [step["step"] for step in steps] == [0, 6, 8]
     assert steps[0]["data"]["painter_possible"] is False
     assert steps[0]["data"]["short_side"] == 300
@@ -254,28 +257,37 @@ def test_small_photo_is_only_recognised(gallery, model):
 TRAIN_NOTE = "Train: this painting was in the training set, so the painter prediction is not a test of the model."
 
 
-@pytest.mark.parametrize("painting_id, note", [
-    ("painting-03", TRAIN_NOTE),
-    ("painting-04", "Test: unseen by the classifier."),
-    ("painting-05", None),  # in the gallery, not in the dataset
+OUTSIDE_NOTE = ("Leonardo da Vinci is not one of the three painters the classifier knows, "
+                "so this is only the closest of the three.")
+
+
+@pytest.mark.parametrize("painting_id, split_note, outside_note", [
+    ("painting-03", TRAIN_NOTE, None),
+    ("painting-04", "Test: unseen by the classifier.", None),
+    ("painting-05", None, OUTSIDE_NOTE),  # in the gallery, not in the dataset
 ])
-def test_result_says_whether_the_classifier_has_seen_the_painting(painting_id, note):
+def test_result_says_what_the_classifier_knows_of_the_painting(painting_id, split_note, outside_note):
     recognition = {"recognised": True, "candidates": [{"painting_id": painting_id, "inliers": 50}]}
     steps = {6: {"data": recognition}, 7: {"data": {"label": "monet", "low_confidence": False}}}
-    assert web.result_step(steps, SPLITS)["data"]["split_note"] == note
-    # An unknown painting has no split, even when its closest candidate has one.
+    data = web.result_step(steps, PAINTINGS)["data"]
+    assert (data["split_note"], data["outside_note"]) == (split_note, outside_note)
+    # An unknown painting has no note, whatever its closest candidate is.
     recognition["recognised"] = False
-    assert web.result_step(steps, SPLITS)["data"]["split_note"] is None
+    data = web.result_step(steps, PAINTINGS)["data"]
+    assert (data["split_note"], data["outside_note"]) == (None, None)
 
 
 @pytest.mark.parametrize("number, note", [
     (3, "Train: this painting was in the training set."),  # no prediction to warn about
     (4, "Test: unseen by the classifier."),
+    (5, None),  # by a painter the classifier does not know, but nothing was predicted
 ])
 def test_small_photo_also_shows_the_split(gallery, model, number, note):
     data = file_bytes(painted_image(300, 400, seed=number))
-    steps = web.analyse(data, "small.png", gallery, model, CARD, SPLITS)
+    steps = web.analyse(data, "small.png", gallery, model, CARD, PAINTINGS)
     assert steps[-1]["data"]["split_note"] == note
+    assert steps[-1]["data"]["painting_id"] == f"painting-{number:02d}"
+    assert steps[-1]["data"]["outside_note"] is None
 
 
 @pytest.mark.parametrize("short_side, possible", [(1161, False), (1162, True)])

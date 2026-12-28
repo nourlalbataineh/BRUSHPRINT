@@ -533,10 +533,17 @@ def split_note(split, painter_analysed):
     return None
 
 
-def result_step(steps, splits):
+def outside_note(artist):
+    """The note for a recognised painting by a painter who is not a class of the classifier."""
+    return (f"{artist} is not one of the three painters the classifier knows, "
+            "so this is only the closest of the three.")
+
+
+def result_step(steps, paintings):
     """Step 8: the answer, from the steps that ran ({step number: step}).
 
-    splits is {painting id: "train" or "test"} for the paintings of the dataset.
+    paintings is {painting id: its entry in gallery.json}; "split" and
+    "artist" are used. A painting outside the dataset has no split.
     """
     start = time.time()
     recognition = steps[6]["data"]
@@ -547,16 +554,20 @@ def result_step(steps, splits):
         "painter": None,
         "low_confidence": False,
         "split_note": None,
+        "outside_note": None,
     }
     if recognition["recognised"]:
-        data["split_note"] = split_note(splits.get(best["painting_id"]), 7 in steps)
+        painting = paintings[best["painting_id"]]
+        data["split_note"] = split_note(painting["split"], 7 in steps)
+        if painting["split"] is None and 7 in steps:
+            data["outside_note"] = outside_note(painting["artist"])
     if 7 in steps:
         data["painter"] = steps[7]["data"]["label"]
         data["low_confidence"] = steps[7]["data"]["low_confidence"]
     return make_step(8, {}, data, start)
 
 
-def analyse(data, file_name, gallery, model, card, splits, rgb=None):
+def analyse(data, file_name, gallery, model, card, paintings, rgb=None):
     """Run every step on one photo and return them in order, 0 to 8.
 
     Steps 1-5 and 7 are missing when the photo is too small for the painter.
@@ -566,5 +577,5 @@ def analyse(data, file_name, gallery, model, card, splits, rgb=None):
     query = photo_features(data)
     scores = [score for batch in match_batches(query, gallery) for score in batch]
     steps[6] = recognition_step(data, [finish_search(query, gallery, scores)], start)
-    steps[8] = result_step(steps, splits)
+    steps[8] = result_step(steps, paintings)
     return [steps[number] for number in sorted(steps)]

@@ -21,7 +21,7 @@ from brushprint import web
 model = web.load_web_model(io.BytesIO(open("/data/model.npz", "rb").read()))
 card = json.loads(open("/data/model_card.json").read())
 listing = json.loads(open("/data/gallery.json").read())
-splits = {painting["id"]: painting["split"] for painting in listing["paintings"]}
+paintings = {painting["id"]: painting for painting in listing["paintings"]}
 steps_done = {}
 
 def start(data, file_name, pixels, width, height):
@@ -41,7 +41,7 @@ def finish(parts, seconds):
     import time
     step = web.recognition_step(photo, json.loads(parts), time.time() - seconds)
     steps_done[6] = step
-    return [step, web.result_step(steps_done, splits)]
+    return [step, web.result_step(steps_done, paintings)]
 `;
 
 const SEARCH_PYTHON = `

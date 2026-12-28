@@ -909,16 +909,18 @@ function unknownEntry(closest, recognition, count, painter, brushwork) {
 }
 
 // Three numbers about this painting, and what happens without each group of features.
-function whyPainter(painter, explanation, card) {
+// isClosest: the painting is by someone else, so the painter is only the closest one.
+function whyPainter(painter, explanation, card, isClosest) {
   const { confidence, runner_up: runnerUp, lead, hidden, outside, typical_outside: typical } = explanation;
   const name = PAINTERS[painter];
+  const heading = isClosest ? `CLOSEST OF THREE · ${name.toUpperCase()}` : `WHY ${name.toUpperCase()} · THIS PAINTING`;
   // The votes can name a painter who is not the most probable one.
   const distance = lead < 0 ? ["BEHIND", String(-lead)] : ["AHEAD OF", `+${lead}`];
   const stats = [["CONFIDENCE", `${Math.round(100 * confidence)}%`, `${name} probability`],
     [`${distance[0]} ${PAINTERS[runnerUp].toUpperCase()}`, distance[1], "points, runner-up"],
     ["UNLIKE TRAINING", outside.length, `of ${featureCount(card)} · typical ${typical}`]];
-  return el("section", { style: `${at(880, 588, 480)}display:flex;flex-direction:column;gap:14px`, "aria-label": `Why ${name}` },
-    el("div", { class: "tab-row" }, el("span", { class: "tab", style: "padding-right:80px" }, `WHY ${name.toUpperCase()} · THIS PAINTING`)),
+  return el("section", { style: `${at(880, 588, 480)}display:flex;flex-direction:column;gap:14px`, "aria-label": heading },
+    el("div", { class: "tab-row" }, el("span", { class: "tab", style: "padding-right:80px" }, heading)),
     el("div", { style: "display:grid;grid-template-columns:repeat(3,minmax(0,1fr))" }, ...stats.map(([title, value, below], k) =>
       el("div", { class: "stat" }, el("span", {}, title), el("span", k === 0 ? { class: "gold" } : {}, value), el("i", {}, below)))),
     el("div", { style: "display:flex;flex-direction:column;gap:6px" },
@@ -963,10 +965,10 @@ export function resultScene({ steps, gallery, card, onAgain, onReplay, onEverySt
 
   // The painter, or why there is none.
   const painterText = el("span", { style: "color:var(--dim)" });
-  // Below it: whether the classifier was trained with this painting, and a
-  // file the JPEG decoder did not read.
+  // Below it: whether the classifier was trained with this painting or does
+  // not know its painter, and a file the JPEG decoder did not read.
   const notes = el("div", { class: "note", style: `${at(330, 790, 480)}display:flex;flex-direction:column;gap:5px;text-align:center` },
-    painterText, el("span", {}, result.split_note ?? ""),
+    painterText, el("span", {}, result.split_note ?? result.outside_note ?? ""),
     el("span", { style: "font-size:10px;color:var(--dim)" }, decoderNote(steps[0].data)));
   if (result.painter) {
     const { probabilities } = steps[7].data;
@@ -990,7 +992,7 @@ export function resultScene({ steps, gallery, card, onAgain, onReplay, onEverySt
   const explanation = steps[7]?.data.explanation;
   const brushwork = explanation ? brushworkTable(result.painter, explanation, card) : [];
   const entry = recognition.recognised ? galleryEntry(best, recognition, count, brushwork) : unknownEntry(best, recognition, count, result.painter, brushwork);
-  const why = explanation ? whyPainter(result.painter, explanation, card) : el("section");
+  const why = explanation ? whyPainter(result.painter, explanation, card, result.outside_note !== null) : el("section");
   const button = (text, kind, action) => {
     const node = el("button", { type: "button", class: kind }, text);
     node.addEventListener("click", action);
@@ -1052,7 +1054,7 @@ export function stillSteps({ steps, gallery, card }) {
     7: ({ data }) => [["painter", `${PAINTERS[data.label]}${data.low_confidence ? " (low confidence)" : ""}`], ...VOTE_ORDER.map((name) => [`probability, ${PAINTERS[name]}`, percent(data.probabilities[name])]),
       ...data.pairs.map(([a, b], k) => [`${PAINTERS[a]} or ${PAINTERS[b]}`, data.decisions[k].toFixed(3)]), ["precision for this painter", percent(data.precision)], ["recall for this painter", percent(data.recall)],
       ...explanationFacts(data.label, data.explanation)],
-    8: ({ data }) => [["painting", data.painting_id === "unknown" ? "unknown" : describe(gallery.get(data.painting_id))], ["painter by brushwork", data.painter ? PAINTERS[data.painter] : "not analysed"], ...(data.split_note ? [["dataset split", data.split_note]] : []), ["test accuracy of the model", percent(card.accuracy)]],
+    8: ({ data }) => [["painting", data.painting_id === "unknown" ? "unknown" : describe(gallery.get(data.painting_id))], ["painter by brushwork", data.painter ? PAINTERS[data.painter] : "not analysed"], ...(data.split_note ? [["dataset split", data.split_note]] : []), ...(data.outside_note ? [["note", data.outside_note]] : []), ["test accuracy of the model", percent(card.accuracy)]],
   };
   return Object.values(steps).map((step) => {
     const pictures = Object.entries(step.urls).map(([name, src]) => {
