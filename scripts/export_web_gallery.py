@@ -7,8 +7,9 @@ scripts/build_painting_info.py, with:
 It writes to the folder:
     data/gallery-NN.bin    the SIFT features of output/gallery/, unchanged,
                            packed one painting after the other
-    data/gallery.json      one entry per painting: its description, and where
-                           its features are (file, offset, number of points)
+    data/gallery.json      one entry per painting: its description, its split
+                           (null outside the dataset), and where its features
+                           are (file, offset, number of points)
     images/<id>.jpg        the painting, long side IMAGE_SIDE pixels
 """
 
@@ -24,7 +25,7 @@ from joblib import Parallel, delayed
 # imports. Adding the project folder lets it import the brushprint package.
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from brushprint.config import GALLERY_DIR, MATCH_LONG_SIDE, PROJECT_DIR, RESULTS_DIR  # noqa: E402
+from brushprint.config import GALLERY_DIR, MATCH_LONG_SIDE, OUTPUT_DIR, PROJECT_DIR, RESULTS_DIR  # noqa: E402
 from brushprint.gallery_search import pack_features  # noqa: E402
 from brushprint.preprocessing import load_rgb  # noqa: E402
 from brushprint.recognition import GALLERY_CSV_NAME  # noqa: E402
@@ -37,6 +38,12 @@ GALLERY_FILES = 6
 MAX_FILE_BYTES = 25_000_000
 # The matching points are measured on images of this size.
 IMAGE_SIDE = MATCH_LONG_SIDE
+
+
+def painting_splits():
+    """{painting id: "train" or "test"} for every painting of the dataset."""
+    metadata = pd.read_csv(OUTPUT_DIR / "metadata.csv")
+    return dict(zip(metadata["image_id"], metadata["split"]))
 
 
 def read_features(painting_id):
@@ -76,6 +83,7 @@ def export_gallery(out_dir):
 
     table = pd.read_csv(GALLERY_DIR / GALLERY_CSV_NAME)
     info = pd.read_csv(PAINTING_INFO_CSV, dtype=str).set_index("painting_id")
+    splits = painting_splits()
     places = export_features(list(table["painting_id"]), data_dir)
     sizes = Parallel(n_jobs=-1)(
         delayed(save_image)(file, images_dir / f"{painting_id}.jpg")
@@ -85,7 +93,10 @@ def export_gallery(out_dir):
     paintings = []
     for painting_id, class_name, size in zip(table["painting_id"], table["class"], sizes):
         text = info.loc[painting_id, INFO_COLUMNS].fillna("").to_dict()
-        paintings.append({"id": painting_id, "class": class_name, **text, "size": size, **places[painting_id]})
+        paintings.append({
+            "id": painting_id, "class": class_name, "split": splits.get(painting_id),
+            **text, "size": size, **places[painting_id],
+        })
     content = {"files": GALLERY_FILES, "paintings": paintings}
     (data_dir / "gallery.json").write_text(json.dumps(content, ensure_ascii=False), encoding="utf-8")
     return len(paintings)

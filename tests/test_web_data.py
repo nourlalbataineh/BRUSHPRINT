@@ -58,6 +58,15 @@ def test_exported_gallery_equals_the_gallery(tmp_path):
             np.testing.assert_array_equal(descriptors, saved["descriptors"])
 
 
+def test_split_of_every_gallery_painting_is_the_one_the_classifier_used():
+    splits = load_script("export_web_gallery").painting_splits()
+    features = pd.read_csv(RESULTS_DIR / "features.csv")
+    assert splits == dict(zip(features["image_id"], features["split"]))
+    gallery = pd.read_csv(GALLERY_DIR / "gallery.csv")
+    outside = gallery.loc[~gallery["painting_id"].isin(list(splits)), "class"]
+    assert set(outside) == {"leonardo"}
+
+
 def test_model_card_equals_the_saved_results():
     card = load_script("build_web").model_card()
     assert json.loads(json.dumps(card)) == card
@@ -82,3 +91,7 @@ def test_model_card_equals_the_saved_results():
     evidence = pd.read_csv(RESULTS_DIR / "learning_evidence.csv")
     ablation = evidence[evidence["experiment"] == "ablation"]
     assert [row["accuracy"] for row in card["ablation"]] == ablation["cv_accuracy_mean"].tolist()
+    # The feature tree on the screen has the groups and sizes of the ablation.
+    sizes = {row["setting"]: row["features"] for row in card["ablation"]}
+    assert sizes.pop("All features") == sum(sizes.values())
+    assert card["feature_groups"] == sizes

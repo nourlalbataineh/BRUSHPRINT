@@ -148,15 +148,18 @@ function connectors(x, y) {
 
 // Each node stands for the features whose names start with one of its prefixes.
 const TREE = [
-  { name: "COLOUR", letter: "C", size: 35, top: 206, nodes: {
+  { name: "COLOUR", letter: "C", top: 206, nodes: {
     HUE: ["image_hue"], SAT: ["image_saturation"], VAL: ["image_value"], GRY: ["image_gray", "image_dark", "image_bright"] } },
-  { name: "TEXTURE", letter: "T", size: 72, top: 346, nodes: {
+  { name: "TEXTURE", letter: "T", top: 346, nodes: {
     LBP: ["lbp_"], GLC: ["glcm_"], GB4: ["gabor_w4"], GB8: ["gabor_w8"] } },
-  { name: "STROKES", letter: "S", size: 42, top: 486, nodes: {
+  { name: "STROKES", letter: "S", top: 486, nodes: {
     HOG: ["hog_"], HAR: ["harris_"], EDG: ["edge_", "stroke_count", "stroke_area"],
     SHP: ["stroke_length", "stroke_width", "stroke_elongation", "stroke_pooled"], ORI: ["stroke_orientation"] } },
 ];
-const FEATURE_COUNT = 149;
+
+// Features per group, in the order of TREE, and all together.
+const groupSizes = (card) => Object.values(card.feature_groups);
+const featureCount = (card) => groupSizes(card).reduce((sum, size) => sum + size, 0);
 
 const LOOKS = {
   wait: { fill: "rgba(15, 11, 8, 0.8)", stroke: "rgba(239, 228, 207, 0.55)", text: "#EFE4CF" },
@@ -180,7 +183,9 @@ function treeNode(x, y, radius, text, size) {
 // show(states, count, now, text): states[k] is the look of group k or, as an
 // array, of each of its nodes; count features are lit in the ledger, and the
 // ones from now[0] to now[1] are being measured.
-function featureTree() {
+function featureTree(card) {
+  const sizes = groupSizes(card);
+  const total = featureCount(card);
   const parts = [];
   const groups = TREE.map((group) => {
     const x = Object.keys(group.nodes).length === 4 ? [1132, 1180, 1300, 1348] : [1112, 1152, 1292, 1332, 1372];
@@ -192,16 +197,16 @@ function featureTree() {
     parts.push(head.node, ...nodes.map((node) => node.node));
     return { head, nodes };
   });
-  const labels = TREE.map((group) => el("div", { class: "label", style: at(1262, group.top - 6) }, `${group.name} · ${group.size}`));
-  const cells = Array.from({ length: FEATURE_COUNT }, () => el("div"));
+  const labels = TREE.map((group, k) => el("div", { class: "label", style: at(1262, group.top - 6) }, `${group.name} · ${sizes[k]}`));
+  const cells = Array.from({ length: total }, () => el("div"));
   const count = el("span", { class: "bright" });
   const text = el("i", { style: "font-size:11px;line-height:1.5;color:var(--dim)" });
   const node = el("div", {},
     drawing(draw("path", { d: "M 1240 150 L 1240.01 600", stroke: "url(#fade-ends)", "stroke-width": 1.2 }), ringNode(1240, 128, 13), ...parts),
     el("div", { class: "label", style: at(1100, 84) }, "FEATURE TREE"),
-    el("div", { class: "label bright", style: at(1262, 122) }, `${FEATURE_COUNT} FEATURES`), ...labels,
+    el("div", { class: "label bright", style: at(1262, 122) }, `${total} FEATURES`), ...labels,
     el("section", { style: `${at(1100, 610, 270)}display:flex;flex-direction:column;gap:14px` },
-      el("div", { class: "label spread" }, el("span", {}, "FEATURE LEDGER"), el("span", {}, count, ` / ${FEATURE_COUNT}`)),
+      el("div", { class: "label spread" }, el("span", {}, "FEATURE LEDGER"), el("span", {}, count, ` / ${total}`)),
       el("div", { class: "ledger" }, ...cells), text));
   return {
     node,
@@ -241,11 +246,11 @@ function decoderNote(data) {
   return `${data.mode} ${data.format}: the JPEG decoder cannot read it, so Pillow did; its colours can differ slightly from the desktop version`;
 }
 
-function intakeScene({ step }) {
+function intakeScene({ step, card }) {
   const { data, urls } = step;
   const main = mainPicture([data.width, data.height], [urls.photo], "Your image");
   const middle = ring("YOUR PAINTING", el("img", { src: urls.photo, alt: "" }));
-  const tree = featureTree();
+  const tree = featureTree(card);
   const rows = table("THE FILE", [
     ["NAME", data.file_name.length > 28 ? `${data.file_name.slice(0, 25)}...` : data.file_name],
     ["SIZE", `${(data.bytes / 1e6).toFixed(2)} MB`],
@@ -283,7 +288,7 @@ function intakeScene({ step }) {
 // Step 1: preprocessing
 // ---------------------------------------------------------------------------
 
-function preprocessingScene({ step, steps }) {
+function preprocessingScene({ step, steps, card }) {
   const { data, urls } = step;
   const main = mainPicture(data.before, [steps[0].urls.photo], "Your image");
   const { box } = main;
@@ -306,7 +311,8 @@ function preprocessingScene({ step, steps }) {
   });
   const inRing = channels.map(([name]) => el("img", { src: urls[name], alt: "" }));
   const middle = ring("CHANNELS", el("img", { src: urls.resized, alt: "" }), ...inRing);
-  const tree = featureTree();
+  const tree = featureTree(card);
+  const [colour] = groupSizes(card);
   const size = ([width, height]) => `${number.format(width)} × ${number.format(height)}`;
   const rows = table("THE IMAGE · PREPARED", [
     ["ORIGINAL", `${size(data.before)} px`],
@@ -337,7 +343,7 @@ function preprocessingScene({ step, steps }) {
       const shown = Math.min(4, Math.max(0, Math.floor((t - 5.9) / 1.3) + 1));
       middle.label.textContent = shown === 0 ? "RESIZED IMAGE" : `CHANNEL · ${channels[shown - 1][1]}`;
       rows.show(t, 1, 1.6);
-      tree.show([t > 8 ? "now" : "wait", "wait", "wait"], 0, [0, t > 8 ? 35 : 0], t > 8 ? "colour measuring" : "waiting for the channels");
+      tree.show([t > 8 ? "now" : "wait", "wait", "wait"], 0, [0, t > 8 ? colour : 0], t > 8 ? "colour measuring" : "waiting for the channels");
     },
   };
 }
@@ -350,7 +356,7 @@ function patchBox(box, candidate, patchSize, scale) {
   return { left: box.left + candidate.column * scale, top: box.top + candidate.row * scale, width: patchSize * scale, height: patchSize * scale };
 }
 
-function patchesScene({ step }) {
+function patchesScene({ step, card }) {
   const { data, urls } = step;
   const main = mainPicture(data.size, [urls.gray], "Grayscale image");
   main.picture.append(el("div", { class: "shade" }));
@@ -388,7 +394,8 @@ function patchesScene({ step }) {
   rows.node.append(...[["DRAW", value.draw], ["MEAN GRADIENT", value.texture], ["DECISION", value.verdict], ["KEPT", value.kept], ["REJECTED", value.refused],
     ["RULES", el("span", {}, `gradient ≥ ${data.min_gradient} · overlap ≤ ${100 * data.max_overlap}%`)]]
     .map(([name, node]) => el("div", { class: "row" }, el("span", {}, name), node)));
-  const tree = featureTree();
+  const tree = featureTree(card);
+  const [colour] = groupSizes(card);
   return {
     nodes: [title(2, "PATCHES", two(data.accepted.length), "random positions, kept only on textured and different places"), main.picture, main.frame,
       drawing(...marks), under(`${data.accepted.length} PATCHES · ${data.patch_size} PX`, `GRAY · ${number.format(data.size[0])} × ${number.format(data.size[1])} PX`),
@@ -425,7 +432,7 @@ function patchesScene({ step }) {
         bar.style.opacity = rise;
         bar.style.transform = `scaleY(${rise})`;
       });
-      tree.show(["now", "wait", "wait"], 0, [0, 35], "colour measuring · texture and strokes waiting for the patches");
+      tree.show(["now", "wait", "wait"], 0, [0, colour], "colour measuring · texture and strokes waiting for the patches");
     },
   };
 }
@@ -434,7 +441,7 @@ function patchesScene({ step }) {
 // Step 3: CLAHE
 // ---------------------------------------------------------------------------
 
-function claheScene({ step, steps }) {
+function claheScene({ step, steps, card }) {
   const { data, urls } = step;
   const size = steps[1].data.resized;
   const main = mainPicture(size, [urls.gray], "Grayscale image");
@@ -473,7 +480,8 @@ function claheScene({ step, steps }) {
     ["CONTRAST BEFORE", `${data.std_before.toFixed(1)} std`],
     ["CONTRAST AFTER", `${data.std_after.toFixed(1)} std`, true],
   ]);
-  const tree = featureTree();
+  const tree = featureTree(card);
+  const [colour] = groupSizes(card);
   return {
     nodes: [title(3, "FILTERING · CLAHE", "03", "contrast equalized tile by tile, so dark areas show their brushwork"), main.picture, main.frame,
       drawing(...connectors(main.box.left + main.box.width / 2, main.box.top + main.box.height)), under("CONTRAST LIMITED ADAPTIVE EQUALIZATION", `${number.format(size[0])} × ${number.format(size[1])} PX`),
@@ -491,7 +499,7 @@ function claheScene({ step, steps }) {
       barsBefore.forEach((bar, k) => { bar.style.transform = `scaleY(${between(t, 0.4 + k * 0.03, 1.6 + k * 0.03)})`; });
       barsAfter.forEach((bar, k) => { bar.style.transform = `scaleY(${between(t, 4.5 + k * 0.06, 6 + k * 0.06)})`; });
       rows.show(t, 1, 1.8);
-      tree.show(["done", "wait", "wait"], 35, [0, 0], "colour ready · texture and strokes waiting");
+      tree.show(["done", "wait", "wait"], colour, [0, 0], "colour ready · texture and strokes waiting");
     },
   };
 }
@@ -520,7 +528,7 @@ function directionBins(svg) {
   });
 }
 
-function segmentationScene({ step, steps }) {
+function segmentationScene({ step, steps, card }) {
   const { data, urls } = step;
   const placed = steps[2].data;
   const main = mainPicture(placed.size, [steps[3].urls.clahe], "Image after CLAHE");
@@ -561,7 +569,8 @@ function segmentationScene({ step, steps }) {
   const rows = el("section", { style: `${at(708, 590, 344)}display:flex;flex-direction:column;gap:2px` },
     el("div", { class: "tab-row", style: "margin-bottom:8px" }, tab),
     ...names.map((name, k) => el("div", { class: "row" }, el("span", {}, name), values[k])));
-  const tree = featureTree();
+  const tree = featureTree(card);
+  const [colour, texture, strokes] = groupSizes(card);
   const count = data.patches.length;
   const each = (STEP_SECONDS[4] - 1.6) / count;
   const badge = title(4, "SEGMENTATION", "01", "strokes are the regions enclosed by the Canny edges after closing");
@@ -615,8 +624,8 @@ function segmentationScene({ step, steps }) {
       values[3].textContent = `${patch.strokes} · ${data.min_area}–${number.format(data.max_area)} px`;
       values[4].textContent = patch.length_median == null ? "none" : `${patch.length_median.toFixed(1)} px`;
       values[5].textContent = patch.elongation_median == null ? "none" : patch.elongation_median.toFixed(2);
-      const measuring = 107 + Math.round(42 * (k + 1) / count);
-      tree.show(["done", "wait", "now"], 35, [107, measuring], "colour ready · texture waiting · strokes measuring");
+      const measuring = colour + texture + Math.round(strokes * (k + 1) / count);
+      tree.show(["done", "wait", "now"], colour, [colour + texture, measuring], "colour ready · texture waiting · strokes measuring");
     },
   };
 }
@@ -629,7 +638,7 @@ function shortValue(value) {
   return Math.abs(value) >= 100 ? value.toFixed(0) : value.toPrecision(3);
 }
 
-function featuresScene({ step, steps }) {
+function featuresScene({ step, steps, card }) {
   const { features } = step.data;
   const placed = steps[2].data;
   const main = mainPicture(placed.size, [steps[1].urls.resized, steps[3].urls.clahe], "The prepared image");
@@ -654,11 +663,13 @@ function featuresScene({ step, steps }) {
   const rows = el("section", { style: `${at(708, 590, 344)}display:flex;flex-direction:column;gap:2px` },
     el("div", { class: "tab-row", style: "margin-bottom:8px" }, el("span", { class: "tab" }, "FEATURE VALUES")),
     ...lines.map(({ name, value }) => el("div", { class: "row" }, name, value)));
-  const tree = featureTree();
+  const tree = featureTree(card);
+  const [colour] = groupSizes(card);
   // For each tree node, the position of its last feature in the list.
   const lastOf = TREE.map((branch) => Object.values(branch.nodes).map((prefixes) =>
     features.reduce((last, feature, k) => (prefixes.some((prefix) => feature.name.startsWith(prefix)) ? k : last), -1)));
   const seconds = STEP_SECONDS[5] - 2.5;
+  const colourSeconds = seconds * colour / features.length;
   return {
     nodes: [title(5, "FEATURES", String(features.length), "one row of numbers describes the painting"), main.picture, main.frame, outlines,
       drawing(...connectors(main.box.left + main.box.width / 2, main.box.top + main.box.height)), under("COLOUR FROM THE WHOLE IMAGE", "TEXTURE AND STROKES FROM THE PATCHES"),
@@ -670,7 +681,7 @@ function featuresScene({ step, steps }) {
       count.textContent = ready;
       group.textContent = inGroup;
       // Colour is measured on the colour image, the rest on the CLAHE patches.
-      main.images[1].style.opacity = outlines.style.opacity = between(t, 0.6 + seconds * 35 / 149, 2.2 + seconds * 35 / 149);
+      main.images[1].style.opacity = outlines.style.opacity = between(t, 0.6 + colourSeconds, 2.2 + colourSeconds);
       bars.forEach((bar, k) => {
         const begin = 0.6 + seconds * k / features.length;
         bar.style.transform = `scaleY(${between(t, begin, begin + 1)})`;
@@ -816,7 +827,7 @@ function classificationScene({ step, steps, card }) {
     el("span", { class: "note" }, `accuracy over ${card.test_paintings} unseen test paintings; precision and recall for ${PAINTERS[data.label]}`,
       ...(data.low_confidence ? [el("br"), "The votes and the probabilities name different painters, so this painting is close to a boundary."] : [])));
   return {
-    nodes: [title(7, "CLASSIFICATION", "07", `support vector machine on all ${FEATURE_COUNT} features`), main.picture, main.frame,
+    nodes: [title(7, "CLASSIFICATION", "07", `support vector machine on all ${featureCount(card)} features`), main.picture, main.frame,
       drawing(...branches.map((branch) => branch.node)), names, confidence, votes, verdict,
       el("div", { class: "note", style: `${at(74, 730, 600)}text-align:center` }, "The model knows only these three painters, so any other painter gets one of their names too.")],
     draw(t) {
@@ -896,7 +907,12 @@ export function resultScene({ steps, gallery, card, onAgain, onReplay, onEverySt
     el("span", { class: "note", style: "color:var(--dim)" }, `searched against all ${count} paintings`));
 
   // The painter, or why there is none.
-  const painterText = el("div", { class: "note", style: `${at(330, 790, 480)}text-align:center;color:var(--dim)` });
+  const painterText = el("span", { style: "color:var(--dim)" });
+  // Below it: whether the classifier was trained with this painting, and a
+  // file the JPEG decoder did not read.
+  const notes = el("div", { class: "note", style: `${at(330, 790, 480)}display:flex;flex-direction:column;gap:5px;text-align:center` },
+    painterText, el("span", {}, result.split_note ?? ""),
+    el("span", { style: "font-size:10px;color:var(--dim)" }, decoderNote(steps[0].data)));
   if (result.painter) {
     const { probabilities } = steps[7].data;
     VOTE_ORDER.forEach((name, k) => {
@@ -911,7 +927,7 @@ export function resultScene({ steps, gallery, card, onAgain, onReplay, onEverySt
     painterText.textContent = `brushwork closest to ${PAINTERS[result.painter]} · confidence in %${result.low_confidence ? " · low confidence: the votes and the probabilities disagree" : ""}`;
   } else {
     const intake = steps[0].data;
-    painterText.style.top = "700px";
+    notes.style.top = "700px";
     painterText.textContent = `The painter analysis needs a larger image: the shorter side must have at least ${number.format(card.smallest_short_side)} px, and this one has ${number.format(intake.short_side)}.`;
   }
 
@@ -919,7 +935,7 @@ export function resultScene({ steps, gallery, card, onAgain, onReplay, onEverySt
   const scores = result.painter
     ? [["ACCURACY", card.accuracy, true], [`${PAINTERS[result.painter].toUpperCase()} PRECISION`, steps[7].data.precision], [`${PAINTERS[result.painter].toUpperCase()} RECALL`, steps[7].data.recall]]
     : [["ACCURACY", card.accuracy, true], ["KNOWN PHOTOS", card.known_recognised / card.known_photos], ["FALSE ACCEPTS", card.false_accepts / card.unknown_photos]];
-  const short = { "Colour and intensity": "colour", "Texture (LBP, GLCM, Gabor)": "texture", "Edges and strokes (HOG, Harris, strokes)": "strokes", "All features": `all ${FEATURE_COUNT} features` };
+  const short = { "Colour and intensity": "colour", "Texture (LBP, GLCM, Gabor)": "texture", "Edges and strokes (HOG, Harris, strokes)": "strokes", "All features": `all ${featureCount(card)} features` };
   const model = el("section", { style: `${at(880, 590, 480)}display:flex;flex-direction:column;gap:14px`, "aria-label": "The model" },
     el("div", { class: "tab-row" }, el("span", { class: "tab" }, `THE MODEL · ${card.test_paintings} UNSEEN PAINTINGS`)),
     el("div", { style: "display:grid;grid-template-columns:repeat(3,minmax(0,1fr))" }, ...scores.map(([name, value, gold]) =>
@@ -931,9 +947,7 @@ export function resultScene({ steps, gallery, card, onAgain, onReplay, onEverySt
     return node;
   };
   const buttons = el("div", { class: "buttons" }, button("ANALYSE ANOTHER", "main", onAgain), button("REPLAY", "quiet", onReplay), button("EVERY STEP", "quiet", onEveryStep));
-  // A file the JPEG decoder did not read is named here too.
-  const decoder = el("div", { class: "note", style: `${at(330, 828, 480)}text-align:center;font-size:10px;color:var(--dim)` }, decoderNote(steps[0].data));
-  const parts = [candidates, points, painterText, decoder];
+  const parts = [candidates, points, notes];
   return {
     nodes: [...nodes, drawing(...shapes, ...lines.map((line) => line.node)), ...parts, entry, model, buttons],
     draw(t) {
@@ -978,7 +992,7 @@ export function stillSteps({ steps, gallery, card }) {
       ...data.candidates.map(({ painting_id: id, inliers }, k) => [`candidate ${k + 1}`, `${describe(gallery.get(id))}: ${inliers}`])],
     7: ({ data }) => [["painter", `${PAINTERS[data.label]}${data.low_confidence ? " (low confidence)" : ""}`], ...VOTE_ORDER.map((name) => [`probability, ${PAINTERS[name]}`, percent(data.probabilities[name])]),
       ...data.pairs.map(([a, b], k) => [`${PAINTERS[a]} or ${PAINTERS[b]}`, data.decisions[k].toFixed(3)]), ["precision for this painter", percent(data.precision)], ["recall for this painter", percent(data.recall)]],
-    8: ({ data }) => [["painting", data.painting_id === "unknown" ? "unknown" : describe(gallery.get(data.painting_id))], ["painter by brushwork", data.painter ? PAINTERS[data.painter] : "not analysed"], ["test accuracy of the model", percent(card.accuracy)]],
+    8: ({ data }) => [["painting", data.painting_id === "unknown" ? "unknown" : describe(gallery.get(data.painting_id))], ["painter by brushwork", data.painter ? PAINTERS[data.painter] : "not analysed"], ...(data.split_note ? [["dataset split", data.split_note]] : []), ["test accuracy of the model", percent(card.accuracy)]],
   };
   return Object.values(steps).map((step) => {
     const pictures = Object.entries(step.urls).map(([name, src]) => {

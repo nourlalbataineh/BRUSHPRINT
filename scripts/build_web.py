@@ -40,6 +40,8 @@ from brushprint.config import (  # noqa: E402
     TARGET_SHORT_SIDE,
 )
 from brushprint.evaluation import overall_scores, per_class_scores  # noqa: E402
+from brushprint.features import FEATURE_GROUPS, feature_group  # noqa: E402
+from brushprint.models import features_and_labels, load_features  # noqa: E402
 
 WEB_DIR = PROJECT_DIR / "web"
 SITE_DIR = OUTPUT_DIR / "site"
@@ -53,6 +55,13 @@ def smallest_short_side():
     while side - 2 * int(side * BORDER_FRACTION) < TARGET_SHORT_SIDE:
         side += 1
     return side
+
+
+def feature_group_sizes():
+    """{group: number of features}, with the groups of the ablation."""
+    X, _ = features_and_labels(load_features("train"))
+    groups = [feature_group(name) for name in X.columns]
+    return {group: groups.count(group) for group in FEATURE_GROUPS}
 
 
 def model_card():
@@ -84,6 +93,7 @@ def model_card():
         "false_accepts": int((unknown["outcome"] != "rejected").sum()),
         "gallery_paintings": len(info),
         "smallest_short_side": smallest_short_side(),
+        "feature_groups": feature_group_sizes(),
         "ablation": [
             {"setting": setting, "features": int(features), "accuracy": float(accuracy)}
             for setting, features, accuracy

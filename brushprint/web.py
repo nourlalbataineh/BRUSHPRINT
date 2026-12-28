@@ -438,8 +438,26 @@ def painter_steps(data, file_name, model, card, rgb=None):
 # =============================================================================
 
 
-def result_step(steps):
-    """Step 8: the answer, from the steps that ran ({step number: step})."""
+def split_note(split, painter_analysed):
+    """What the split of a recognised painting means for the painter prediction.
+
+    split is "train" or "test", or None for a painting outside the dataset.
+    """
+    if split == "test":
+        return "Test: unseen by the classifier."
+    if split == "train" and painter_analysed:
+        return ("Train: this painting was in the training set, "
+                "so the painter prediction is not a test of the model.")
+    if split == "train":
+        return "Train: this painting was in the training set."
+    return None
+
+
+def result_step(steps, splits):
+    """Step 8: the answer, from the steps that ran ({step number: step}).
+
+    splits is {painting id: "train" or "test"} for the paintings of the dataset.
+    """
     start = time.time()
     recognition = steps[6]["data"]
     best = recognition["candidates"][0]
@@ -448,14 +466,17 @@ def result_step(steps):
         "inliers": best["inliers"],
         "painter": None,
         "low_confidence": False,
+        "split_note": None,
     }
+    if recognition["recognised"]:
+        data["split_note"] = split_note(splits.get(best["painting_id"]), 7 in steps)
     if 7 in steps:
         data["painter"] = steps[7]["data"]["label"]
         data["low_confidence"] = steps[7]["data"]["low_confidence"]
     return make_step(8, {}, data, start)
 
 
-def analyse(data, file_name, gallery, model, card, rgb=None):
+def analyse(data, file_name, gallery, model, card, splits, rgb=None):
     """Run every step on one photo and return them in order, 0 to 8.
 
     Steps 1-5 and 7 are missing when the photo is too small for the painter.
@@ -465,5 +486,5 @@ def analyse(data, file_name, gallery, model, card, rgb=None):
     query = photo_features(data)
     scores = [score for batch in match_batches(query, gallery) for score in batch]
     steps[6] = recognition_step(data, [finish_search(query, gallery, scores)], start)
-    steps[8] = result_step(steps)
+    steps[8] = result_step(steps, splits)
     return [steps[number] for number in sorted(steps)]
