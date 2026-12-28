@@ -55,14 +55,18 @@ IDENTIFY_DIR = OUTPUT_DIR / "identify"
 LINE_COLOUR = (0, 200, 0)  # RGB
 
 
-def predict_painter(path):
-    """Class name predicted by the SVM from the same features as in training."""
+def predict_painter(path, model):
+    """The painter the SVM predicts for an image file, from the same features as in training.
+
+    Returns (class name, {class name: probability}, {feature: value}).
+    Raises ValueError if the image is too small.
+    """
     result = preprocess(path, path.stem)
     row, _ = painting_features(result["hsv"], result["gray"], result["patch_positions"])
-    model = joblib.load(MODEL_PATH)
     # The same columns in the same order as in the training table.
     table = pd.DataFrame([row])[list(model.feature_names_in_)]
-    return model.predict(table)[0]
+    probabilities = dict(zip(model.classes_, model.predict_proba(table)[0]))
+    return model.predict(table)[0], probabilities, row
 
 
 def save_match_figure(photo_path, painting_path, title):
@@ -79,39 +83,40 @@ def save_match_figure(photo_path, painting_path, title):
     return figure_path
 
 
-def print_painter(path):
+def print_painter(path, model):
     try:
-        painter = PAINTER_NAMES[predict_painter(path)]
+        painter, _, _ = predict_painter(path, model)
     except ValueError as error:
         # preprocess never enlarges a photo, so a small one has no features.
         print(f"The painter cannot be predicted: {error}.")
         return
-    print(f"Predicted painter (SVM): {painter}")
+    print(f"Predicted painter (SVM): {PAINTER_NAMES[painter]}")
     print("The classifier only knows Van Gogh, Monet and Rembrandt, so any other painter gets one of these names too.")
 
 
-def main():
-    parser = argparse.ArgumentParser(description="Identify the painting in a photo.")
-    parser.add_argument("image", type=Path)
-    path = parser.parse_args().image
-    if not path.is_file():
-        sys.exit(f"file not found: {path}")
+def find_matches(path):
+    """The two gallery paintings with the most inliers: [(painting id, inliers)].
 
-    try:
-        features = image_features(path)
-    except ValueError as error:
-        sys.exit(str(error))
-    matches = best_matches(features, load_gallery(GALLERY_DIR), top=2)
+    Raises ValueError if the file cannot be read as an image.
+    """
+    return best_matches(image_features(path), load_gallery(GALLERY_DIR), top=2)
+
+
+def print_identity(path, matches):
+    """Print which painting the photo shows, from find_matches, and save the match figure.
+
+    Returns the painting id, or UNKNOWN.
+    """
     painting_id = decide(matches, MIN_RECOGNITION_INLIERS)
-
     info = pd.read_csv(PAINTING_INFO_CSV).set_index("painting_id")
+
     (best_id, best_inliers), (second_id, second_inliers) = matches
     best = info.loc[best_id]
     if painting_id == UNKNOWN:
         print("No known painting matched.")
         print(f"Closest: {best['title']} ({best['artist']}), {best_inliers} inliers, "
               f"below the {MIN_RECOGNITION_INLIERS} needed")
-        print_painter(path)
+        print_painter(path, joblib.load(MODEL_PATH))
         title = f"No match. Closest: {best['title']} ({best_inliers} inliers)"
     else:
         print(f"Recognised: {best['title']} ({best['artist']})")
@@ -123,7 +128,27 @@ def main():
         title = f"{best['title']} ({best['artist']}), {best_inliers} inliers"
 
     files = pd.read_csv(GALLERY_DIR / GALLERY_CSV_NAME).set_index("painting_id")["file"]
-    print(f"Match figure: {save_match_figure(path, PROJECT_DIR / files[best_id], title)}")
+    painting_path = PROJECT_DIR / files[best_id]
+    if painting_path.exists():
+        print(f"Match figure: {save_match_figure(path, painting_path, title)}")
+    else:
+        # The gallery holds only features, so it also works without the images.
+        print("No match figure: the image of the gallery painting is not on this computer.")
+    return painting_id
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Identify the painting in a photo.")
+    parser.add_argument("image", type=Path)
+    path = parser.parse_args().image
+    if not path.is_file():
+        sys.exit(f"file not found: {path}")
+
+    try:
+        matches = find_matches(path)
+    except ValueError as error:
+        sys.exit(str(error))
+    print_identity(path, matches)
 
 
 if __name__ == "__main__":
