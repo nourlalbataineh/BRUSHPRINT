@@ -37,12 +37,15 @@ from brushprint.config import (
     CLAHE_TILES,
     CLOSING_ITERATIONS,
     CLOSING_KERNEL,
+    MAX_EVIDENCE,
     MAX_PATCH_OVERLAP,
     MAX_STROKE_AREA,
+    MIN_EVIDENCE_SCORE,
     MIN_PATCH_GRADIENT,
     MIN_RECOGNITION_INLIERS,
     MIN_STROKE_AREA,
     PATCH_SIZE,
+    READABLE_FEATURES,
     TARGET_SHORT_SIDE,
 )
 from brushprint.features import (
@@ -226,6 +229,82 @@ def svm_predict(model, features):
 
 
 # =============================================================================
+# WHY THIS PAINTER
+# =============================================================================
+
+
+def outside_features(row, train_range):
+    """Names of the features whose value lies outside the usual range of the train paintings."""
+    return [name for name, (low, high) in train_range.items() if not low <= row[name] <= high]
+
+
+def hide_group(model, row, group):
+    """The features with one group replaced by the train average, so it says nothing."""
+    hidden = dict(row)
+    for name, mean in zip(model["feature_names"], model["mean"]):
+        if feature_group(str(name)) == group:
+            hidden[str(name)] = float(mean)
+    return hidden
+
+
+def find_evidence(row, readable, label, runner_up):
+    """The readable measures that speak most for the predicted painter against the runner-up."""
+    evidence = []
+    for name, profile in readable.items():
+        value = row[name]
+        low, median, high = profile[label]
+        other_low, other_median, other_high = profile[runner_up]
+        # How much closer the value is to the predicted painter's median, in
+        # train standard deviations, so measures with other units compare.
+        score = (abs(value - other_median) - abs(value - median)) / profile["std"]
+        if low <= value <= high and score >= MIN_EVIDENCE_SCORE:
+            text, unit, decimals = READABLE_FEATURES[name]
+            evidence.append({
+                "feature": name, "label": text, "unit": unit, "decimals": decimals,
+                "value": value, "score": score,
+                "predicted_range": [low, high], "runner_up_range": [other_low, other_high],
+            })
+    evidence.sort(key=lambda item: item["score"], reverse=True)
+    return evidence[:MAX_EVIDENCE]
+
+
+def explain_prediction(model, row, profiles):
+    """Why the classifier names this painter for this painting.
+
+    profiles describes the train paintings (scripts/build_web.py). Returns:
+    - "confidence": the probability of the predicted painter; "runner_up": the
+      most probable other painter; "lead": the points between the two, from
+      the whole percentages the screen shows (negative if the runner-up is
+      more probable);
+    - "hidden": {group: probability of the predicted painter and new label
+      when only that group is set to the train average};
+    - "outside": the features outside the usual range of the train paintings,
+      and "typical_outside", the usual number of them;
+    - "evidence": up to MAX_EVIDENCE readable measures.
+    """
+    prediction = svm_predict(model, row)
+    label = prediction["label"]
+    probabilities = prediction["probabilities"]
+    others = [name for name in probabilities if name != label]
+    runner_up = max(others, key=probabilities.get)
+
+    hidden = {}
+    for group in FEATURE_GROUPS:
+        changed = svm_predict(model, hide_group(model, row, group))
+        hidden[group] = {"probability": changed["probabilities"][label], "label": changed["label"]}
+
+    return {
+        "confidence": probabilities[label],
+        "runner_up": runner_up,
+        "lead": round(100 * probabilities[label]) - round(100 * probabilities[runner_up]),
+        "hidden": hidden,
+        "outside": outside_features(row, profiles["train_range"]),
+        "typical_outside": profiles["typical_outside"],
+        "evidence": find_evidence(row, profiles["readable"], label, runner_up),
+    }
+
+
+# =============================================================================
 # STEP 6: RECOGNITION
 # =============================================================================
 
@@ -382,7 +461,7 @@ def features_step(row, model, start):
 
 
 def classification_step(model, row, card):
-    """Step 7: the painter, the probabilities, and how good the model is for that painter."""
+    """Step 7: the painter, the probabilities, why, and how good the model is for that painter."""
     start = time.time()
     prediction = svm_predict(model, row)
     probabilities = prediction["probabilities"]
@@ -397,6 +476,7 @@ def classification_step(model, row, card):
         "low_confidence": max(probabilities, key=probabilities.get) != label,
         "precision": card["per_class"][label]["precision"],
         "recall": card["per_class"][label]["recall"],
+        "explanation": explain_prediction(model, row, card["profiles"]),
     }, start)
 
 

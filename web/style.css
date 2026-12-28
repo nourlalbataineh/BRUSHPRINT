@@ -143,7 +143,8 @@ button.quiet:hover { border-color: var(--gold); }
 .big { font-size: 44px; font-weight: 300; line-height: 1; }
 .stat { padding: 2px 0 2px 16px; border-left: 1px solid rgba(214, 160, 90, 0.4); display: flex; flex-direction: column; gap: 6px; }
 .stat span:first-child { font-size: 9px; letter-spacing: 0.22em; color: var(--mid); }
-.stat span:last-child { font-size: 30px; font-weight: 300; line-height: 1; }
+.stat span:nth-child(2) { font-size: 30px; font-weight: 300; line-height: 1; }
+.stat i { font-size: 11px; color: var(--dim); }
 .ledger { display: grid; grid-template-columns: repeat(15, 6px); gap: 11px 11.5px; }
 .ledger div { width: 6px; height: 6px; border-radius: 3px; background: rgba(239, 228, 207, 0.16); transition: background 0.8s, box-shadow 0.8s; }
 .ledger div.on { background: var(--cream); }
@@ -152,16 +153,22 @@ button.quiet:hover { border-color: var(--gold); }
 .candidate.best img { outline-color: rgba(227, 174, 87, 0.9); box-shadow: 0 0 26px rgba(227, 174, 87, 0.5); }
 
 /* 03 Result */
-.entry { position: absolute; left: 880px; top: 92px; width: 480px; height: 452px; color: var(--ink); font: 13px/1.5 "Courier Prime", monospace; box-shadow: 0 0 60px rgba(236, 180, 96, 0.18), 0 26px 54px rgba(0, 0, 0, 0.55); }
+.entry { position: absolute; left: 880px; top: 92px; width: 480px; height: 452px; color: var(--ink); font: 13px/1.4 "Courier Prime", monospace; box-shadow: 0 0 60px rgba(236, 180, 96, 0.18), 0 26px 54px rgba(0, 0, 0, 0.55); }
 .entry > img { position: absolute; inset: 0; width: 480px; height: 452px; object-fit: cover; }
-.entry > div { position: absolute; inset: 24px 30px; display: flex; flex-direction: column; overflow: hidden; }
+.entry > div { position: absolute; inset: 22px 30px; display: flex; flex-direction: column; overflow: hidden; }
 .entry .paper-label { font-family: "IBM Plex Mono", monospace; line-height: normal; }
 .entry h1 { margin: 16px 0 14px; font-size: 32px; line-height: 1.1; font-weight: 700; }
 .entry h1.long { font-size: 24px; }
+.entry h1.longest { font-size: 18px; margin: 10px 0 7px; }
 .entry .rule { height: 1px; flex: none; background: rgba(46, 32, 16, 0.35); margin-bottom: 12px; }
 .entry .facts { display: grid; grid-template-columns: 90px minmax(0, 1fr); gap: 1px 12px; }
-.entry h2 { margin: 16px 0 0; font-size: 13px; font-weight: 700; }
+.entry h2 { margin: 11px 0 0; font-size: 13px; font-weight: 700; }
 .entry p { margin: 2px 0 0; }
+.entry p.apart { margin-top: 11px; }
+.entry .measures { display: grid; grid-template-columns: 160px 54px minmax(0, 1fr) minmax(0, 1fr); gap: 0 10px; font-size: 12px; line-height: 1.5; }
+.entry .head { padding-top: 4px; font: 8px/1.55 "IBM Plex Mono", monospace; letter-spacing: 0.2em; color: var(--ink-mid); }
+.entry .other, .entry .small { color: var(--ink-mid); }
+.entry .small { margin-top: 4px; font-size: 11px; }
 .buttons { position: absolute; left: 880px; top: 772px; display: flex; gap: 12px; }
 
 /* Every step */

@@ -16,16 +16,20 @@ from brushprint.config import (
     MIN_RECOGNITION_INLIERS,
     N_PATCHES,
     PROJECT_DIR,
+    READABLE_FEATURES,
     SEED,
 )
-from brushprint.features import painting_features
+from brushprint.features import FEATURE_GROUPS, feature_group, painting_features
 from brushprint.matching import load_gray_for_matching
 from brushprint.models import build_pipelines
 from brushprint.preprocessing import preprocess_rgb
 from brushprint.recognition import UNKNOWN, best_matches, image_features
 
 SPLITS = {"painting-03": "train", "painting-04": "test"}
-CARD = {"per_class": {name: {"precision": 0.9, "recall": 0.8} for name in CLASS_NAMES}}
+CARD = {
+    "per_class": {name: {"precision": 0.9, "recall": 0.8} for name in CLASS_NAMES},
+    "profiles": {"train_range": {}, "readable": {}, "typical_outside": 1.0},
+}
 
 
 def load_script(name):
@@ -305,10 +309,92 @@ def test_low_confidence_when_the_most_probable_painter_is_another(monkeypatch):
         "probabilities": {"monet": 0.3, "rembrandt": 0.3, "van_gogh": 0.4},
     }
     monkeypatch.setattr(web, "svm_predict", lambda model, features: prediction)
-    model = {"classes": sorted(CLASS_NAMES)}
+    model = {"classes": sorted(CLASS_NAMES), "feature_names": [], "mean": []}
     assert web.classification_step(model, {}, CARD)["data"]["low_confidence"] is True
     prediction["label"] = "van_gogh"
     assert web.classification_step(model, {}, CARD)["data"]["low_confidence"] is False
+
+
+# =============================================================================
+# WHY THIS PAINTER
+# =============================================================================
+
+
+def test_every_readable_feature_exists(model):
+    assert set(READABLE_FEATURES) <= {str(name) for name in model["feature_names"]}
+
+
+def test_hidden_group_equals_a_prediction_with_the_scaler_mean(steps, model):
+    row = {item["name"]: item["value"] for item in steps[5]["data"]["features"]}
+    explanation = steps[7]["data"]["explanation"]
+    label = steps[7]["data"]["label"]
+    assert list(explanation["hidden"]) == list(FEATURE_GROUPS)
+    for group, found in explanation["hidden"].items():
+        by_hand = dict(row)
+        for column, name in enumerate(model["feature_names"].tolist()):
+            if feature_group(name) == group:
+                by_hand[name] = model["mean"][column]
+        expected = web.svm_predict(model, by_hand)
+        assert found == {"probability": expected["probabilities"][label], "label": expected["label"]}
+    # Hiding changes a copy, not the painting's own features.
+    assert web.svm_predict(model, row)["probabilities"][label] == explanation["confidence"]
+
+
+@pytest.mark.parametrize("label, runner_up, lead", [("van_gogh", "rembrandt", 98), ("rembrandt", "van_gogh", -98)])
+def test_lead_is_the_difference_of_the_percentages_on_the_screen(monkeypatch, label, runner_up, lead):
+    prediction = {"label": label, "probabilities": {"monet": 0.0001, "rembrandt": 0.0053, "van_gogh": 0.9946}}
+    monkeypatch.setattr(web, "svm_predict", lambda model, features: prediction)
+    explanation = web.explain_prediction({"feature_names": [], "mean": []}, {}, CARD["profiles"])
+    assert (explanation["runner_up"], explanation["lead"]) == (runner_up, lead)
+
+
+def test_features_outside_the_train_range_are_named():
+    train_range = {"low": [0, 1], "inside": [0, 1], "edge": [0, 1], "high": [0, 1]}
+    row = {"low": -0.1, "inside": 0.5, "edge": 1, "high": 1.1}
+    assert web.outside_features(row, train_range) == ["low", "high"]
+
+
+def evidence_profile(predicted_median, other_median):
+    """A measure with standard deviation 1, whose usual values lie within 1 of the median."""
+    ranges = {"monet": predicted_median, "rembrandt": other_median}
+    return {"std": 1.0, **{name: [median - 1, median, median + 1] for name, median in ranges.items()}}
+
+
+def test_evidence_keeps_the_three_strongest_measures():
+    names = list(READABLE_FEATURES)
+    # The painting has the value 0 everywhere, and the predicted painter's
+    # median is 0 too, so the score is the distance to the other median.
+    other_medians = [1.0, 3.0, 0.5, 0.4, -2.0]
+    readable = {name: evidence_profile(0, other) for name, other in zip(names, other_medians)}
+    # Very far from the other painter, but also outside the predicted painter's range.
+    readable[names[5]] = evidence_profile(1.5, 9)
+    row = dict.fromkeys(names, 0.0)
+
+    evidence = web.find_evidence(row, readable, "monet", "rembrandt")
+    assert [item["feature"] for item in evidence] == [names[1], names[4], names[0]]
+    assert evidence[0]["label"] == READABLE_FEATURES[names[1]][0]
+    assert evidence[0]["predicted_range"] == [-1, 1]
+    assert evidence[0]["runner_up_range"] == [2, 4]
+
+    # The limit itself counts, anything less does not.
+    limits = {name: readable[name] for name in names[2:4]}
+    assert [item["feature"] for item in web.find_evidence(row, limits, "monet", "rembrandt")] == [names[2]]
+    nothing = {name: readable[name] for name in [names[3], names[5]]}
+    assert web.find_evidence(row, nothing, "monet", "rembrandt") == []
+
+
+def test_profiles_use_the_train_rows_only():
+    build_web = load_script("build_web")
+    X, y = overlapping_classes(list(READABLE_FEATURES))
+    table = X.assign(image_id=[f"painting-{number}" for number in range(len(X))], label=y, split="train")
+    profiles = build_web.training_profiles(table)
+    assert profiles["paintings"] == len(table)
+
+    extreme = table.iloc[[0]].assign(split="test", **dict.fromkeys(READABLE_FEATURES, 1e9))
+    with_test = pd.concat([table, extreme], ignore_index=True)
+    assert build_web.training_profiles(with_test) == profiles
+    # The only number about the test paintings: all measures of this one are unusual.
+    assert build_web.typical_outside(with_test, profiles["train_range"]) == len(READABLE_FEATURES)
 
 
 # =============================================================================

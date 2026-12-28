@@ -8,7 +8,8 @@ build_painting_info.py to have been run. The site is a copy of web/ plus:
     brushprint.zip         this package, unchanged; it runs in the browser
     data/model.npz         the trained SVM as arrays
     data/gallery*          the features and descriptions of the known paintings
-    data/model_card.json   the measured results shown on the screen
+    data/model_card.json   the measured results shown on the screen, and the
+                           ranges of the train paintings
     images/                the known paintings, long side 640 pixels
 To look at it on this computer:
     .venv/bin/python -m http.server --directory output/site 8000
@@ -34,14 +35,19 @@ from export_web_model import export_model  # noqa: E402
 
 from brushprint.config import (  # noqa: E402
     BORDER_FRACTION,
+    CLASS_NAMES,
     OUTPUT_DIR,
     PROJECT_DIR,
+    READABLE_FEATURES,
     RESULTS_DIR,
     TARGET_SHORT_SIDE,
+    TRAIN_RANGE_QUANTILES,
+    TYPICAL_QUANTILES,
 )
 from brushprint.evaluation import overall_scores, per_class_scores  # noqa: E402
 from brushprint.features import FEATURE_GROUPS, feature_group  # noqa: E402
 from brushprint.models import features_and_labels, load_features  # noqa: E402
+from brushprint.web import outside_features  # noqa: E402
 
 WEB_DIR = PROJECT_DIR / "web"
 SITE_DIR = OUTPUT_DIR / "site"
@@ -64,6 +70,38 @@ def feature_group_sizes():
     return {group: groups.count(group) for group in FEATURE_GROUPS}
 
 
+def training_profiles(table):
+    """What is usual among the train paintings; the other rows of the table are not used.
+
+    "train_range": {feature: [low, high]} over all the train paintings;
+    "readable": {feature: its standard deviation, and [low, median, high] of
+    each painter}, for the features that explain a prediction.
+    """
+    train = table[table["split"] == "train"]
+    X, _ = features_and_labels(train)
+    readable = {}
+    for name in READABLE_FEATURES:
+        readable[name] = {"std": float(train[name].std())}
+        for painter in CLASS_NAMES:
+            values = train.loc[train["label"] == painter, name]
+            readable[name][painter] = values.quantile(TYPICAL_QUANTILES).tolist()
+    return {
+        "paintings": len(train),
+        "train_range": {name: X[name].quantile(TRAIN_RANGE_QUANTILES).tolist() for name in X.columns},
+        "readable": readable,
+    }
+
+
+def typical_outside(table, train_range):
+    """How many features of a test painting are usually outside the train range (the median).
+
+    It only describes the test paintings on the screen; nothing is chosen with it.
+    """
+    test = table[table["split"] == "test"]
+    counts = [len(outside_features(row, train_range)) for row in test.to_dict("records")]
+    return float(pd.Series(counts).median())
+
+
 def model_card():
     """The numbers of the model that the screen shows, all from the tables in results/."""
     # The score tables are rounded to 4 decimals. Rounding them again to one
@@ -78,6 +116,9 @@ def model_card():
     evidence = pd.read_csv(RESULTS_DIR / "learning_evidence.csv")
     ablation = evidence[evidence["experiment"] == "ablation"]
     info = pd.read_csv(RESULTS_DIR / "painting_info.csv")
+    features = pd.read_csv(RESULTS_DIR / "features.csv")
+    profiles = training_profiles(features)
+    profiles["typical_outside"] = typical_outside(features, profiles["train_range"])
     return {
         "model": MODEL_NAME,
         "test_paintings": len(predictions),
@@ -99,6 +140,7 @@ def model_card():
             for setting, features, accuracy
             in zip(ablation["setting"], ablation["features"], ablation["cv_accuracy_mean"])
         ],
+        "profiles": profiles,
     }
 
 

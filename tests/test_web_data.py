@@ -11,7 +11,7 @@ import pytest
 from brushprint.config import CLASS_NAMES, GALLERY_DIR, OUTPUT_DIR, PROJECT_DIR, RESULTS_DIR
 from brushprint.gallery_search import unpack_features
 from brushprint.models import features_and_labels, load_features
-from brushprint.web import load_web_model, svm_predict
+from brushprint.web import explain_prediction, load_web_model, svm_predict
 
 pytestmark = pytest.mark.data
 
@@ -34,6 +34,23 @@ def test_web_model_agrees_with_the_trained_svm_on_every_test_painting(tmp_path):
     assert [prediction["label"] for prediction in predictions] == pipeline.predict(X).tolist()
     probabilities = [[p["probabilities"][name] for name in pipeline.classes_] for p in predictions]
     np.testing.assert_allclose(probabilities, pipeline.predict_proba(X), atol=1e-6)
+
+
+def test_explanation_of_the_starry_night(tmp_path):
+    load_script("export_web_model").export_model(tmp_path / "model.npz")
+    model = load_web_model(tmp_path / "model.npz")
+    table = load_features("test")
+    X, _ = features_and_labels(table[table["image_id"] == "vincent-van-gogh_the-starry-night-1889(1)"])
+    profiles = load_script("build_web").model_card()["profiles"]
+    explanation = explain_prediction(model, X.to_dict("records")[0], profiles)
+
+    assert round(100 * explanation["confidence"]) == 99
+    assert (explanation["runner_up"], explanation["lead"]) == ("rembrandt", 98)
+    assert [round(100 * group["probability"]) for group in explanation["hidden"].values()] == [96, 94, 100]
+    assert {group["label"] for group in explanation["hidden"].values()} == {"van_gogh"}
+    assert len(explanation["outside"]) == 12
+    assert explanation["typical_outside"] == 1
+    assert [item["label"] for item in explanation["evidence"]] == ["mean brightness", "stroke coverage", "edge density"]
 
 
 def test_saved_probabilities_agree_with_the_saved_predictions():

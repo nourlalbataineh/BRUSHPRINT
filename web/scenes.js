@@ -852,24 +852,79 @@ function classificationScene({ step, steps, card }) {
 // Step 8: the result screen
 // ---------------------------------------------------------------------------
 
-function galleryEntry(painting, recognition, count) {
-  const facts = [["Painter:", el("b", {}, painting.artist)], ["Year:", painting.year], ["Style:", painting.style], ["Source:", painting.source]];
-  return el("section", { class: "entry", "aria-label": "Gallery entry" }, el("img", { src: "assets/paper.jpg", alt: "" }),
-    el("div", {}, el("div", { class: "paper-label" }, el("span", {}, "06 · RECOGNISED IN THE GALLERY"), el("span", {}, count)),
-      el("h1", painting.title.length > 40 ? { class: "long" } : {}, painting.title), el("div", { class: "rule" }),
-      el("div", { class: "facts" }, ...facts.flatMap(([name, value]) => [el("span", {}, name), el("span", {}, value)])),
-      el("h2", {}, "Overview"), el("p", {}, painting.description),
-      el("h2", {}, "Decision"), el("p", {}, `Recognised: ${number.format(recognition.candidates[0].inliers)} matching points, against a threshold of ${recognition.threshold}.`)));
+// Short names of the feature groups, for the screen.
+const GROUP_NAMES = { "Colour and intensity": "colour", "Texture (LBP, GLCM, Gabor)": "texture", "Edges and strokes (HOG, Harris, strokes)": "edges and strokes" };
+const NO_EVIDENCE = "No single measure stands out; the decision comes from many features together.";
+
+// A value or a range of a readable measure. "%" measures are stored as fractions.
+function measured(values, { unit, decimals }) {
+  const isShare = unit === "%";
+  return values.map((value) => (isShare ? 100 * value : value).toFixed(decimals)).join("–") + (isShare ? "%" : "");
 }
 
-function unknownEntry(closest, recognition, count, painter) {
-  return el("section", { class: "entry", "aria-label": "Not in the gallery" }, el("img", { src: "assets/paper.jpg", alt: "" }),
-    el("div", {}, el("div", { class: "paper-label" }, el("span", {}, "06 · NOT IN THE GALLERY"), el("span", {}, count)),
-      el("h1", {}, "Unknown painting"), el("div", { class: "rule" }),
-      el("p", {}, `None of the ${count} known paintings matches this image.`),
-      el("h2", {}, "Closest candidate"), el("p", {}, describe(closest)),
-      el("h2", {}, "Decision"), el("p", {}, `Rejected: ${recognition.candidates[0].inliers} matching points, below the threshold of ${recognition.threshold}.`),
-      el("h2", {}, "Painter"), el("p", {}, painter ? `The brushwork is closest to ${PAINTERS[painter]}, among the three painters the model knows.` : "Not analysed: the image is too small.")));
+const measureName = ({ label, unit }) => (unit && unit !== "%" ? `${label}, ${unit}` : label);
+
+// "96%", or "41% → Monet" when the painter changes without this group.
+const hiddenText = ({ probability, label }, painter) => `${Math.round(100 * probability)}%${label === painter ? "" : ` → ${PAINTERS[label]}`}`;
+
+// The table on the paper: this painting next to the two most probable painters.
+function brushworkTable(painter, { evidence, runner_up: runnerUp }, card) {
+  const heading = el("h2", {}, "Brushwork, compared with the training paintings");
+  if (evidence.length === 0) {
+    return [heading, el("p", {}, NO_EVIDENCE)];
+  }
+  const head = ["measure", "here", PAINTERS[painter], PAINTERS[runnerUp]].map((text) => el("span", { class: "head" }, text.toUpperCase()));
+  const rows = evidence.flatMap((item) => [el("span", {}, measureName(item)), el("b", {}, measured([item.value], item)),
+    el("span", {}, measured(item.predicted_range, item)), el("span", { class: "other" }, measured(item.runner_up_range, item))]);
+  return [heading, el("div", { class: "measures" }, ...head, ...rows),
+    el("i", { class: "small" }, `typical = middle 80% of the ${card.profiles.paintings} training paintings`)];
+}
+
+function paper(name, label, count, ...content) {
+  return el("section", { class: "entry", "aria-label": name }, el("img", { src: "assets/paper.jpg", alt: "" }),
+    el("div", {}, el("div", { class: "paper-label" }, el("span", {}, `06 · ${label}`), el("span", {}, count)), ...content));
+}
+
+function galleryEntry(painting, recognition, count, brushwork) {
+  // The source also says in brackets which parts of the metadata were used.
+  const facts = [["Painter:", el("b", {}, painting.artist)], ["Year:", painting.year], ["Style:", painting.style], ["Source:", painting.source.split(" (")[0]]];
+  // Longer titles are set smaller, so that everything fits on the paper.
+  const size = painting.title.length > 29 ? "longest" : painting.title.length > 21 ? "long" : "";
+  return paper("Gallery entry", "RECOGNISED IN THE GALLERY", count,
+    el("h1", { class: size }, painting.title), el("div", { class: "rule" }),
+    el("div", { class: "facts" }, ...facts.flatMap(([name, value]) => [el("span", {}, name), el("span", {}, value)])),
+    ...(size === "" ? [el("h2", {}, "Overview"), el("p", {}, painting.description)] : [el("p", { class: "apart" }, el("b", {}, "Overview:"), ` ${painting.description}`)]),
+    el("p", { class: "apart" }, el("b", {}, "Decision:"), ` recognised, ${number.format(recognition.candidates[0].inliers)} matching points (needs ${recognition.threshold}).`),
+    ...brushwork);
+}
+
+function unknownEntry(closest, recognition, count, painter, brushwork) {
+  return paper("Not in the gallery", "NOT IN THE GALLERY", count,
+    el("h1", {}, "Unknown painting"), el("div", { class: "rule" }),
+    el("p", {}, `None of the ${count} known paintings matches this image.`),
+    el("p", { class: "apart" }, el("b", {}, "Closest candidate:"), ` ${describe(closest)}`),
+    el("p", { class: "apart" }, el("b", {}, "Decision:"), ` rejected, ${recognition.candidates[0].inliers} matching points (needs ${recognition.threshold}).`),
+    el("p", { class: "apart" }, el("b", {}, "Painter:"), painter ? ` the brushwork is closest to ${PAINTERS[painter]}, among the three painters the model knows.` : " not analysed, the image is too small."),
+    ...brushwork);
+}
+
+// Three numbers about this painting, and what happens without each group of features.
+function whyPainter(painter, explanation, card) {
+  const { confidence, runner_up: runnerUp, lead, hidden, outside, typical_outside: typical } = explanation;
+  const name = PAINTERS[painter];
+  // The votes can name a painter who is not the most probable one.
+  const distance = lead < 0 ? ["BEHIND", String(-lead)] : ["AHEAD OF", `+${lead}`];
+  const stats = [["CONFIDENCE", `${Math.round(100 * confidence)}%`, `${name} probability`],
+    [`${distance[0]} ${PAINTERS[runnerUp].toUpperCase()}`, distance[1], "points, runner-up"],
+    ["UNLIKE TRAINING", outside.length, `of ${featureCount(card)} · typical ${typical}`]];
+  return el("section", { style: `${at(880, 588, 480)}display:flex;flex-direction:column;gap:14px`, "aria-label": `Why ${name}` },
+    el("div", { class: "tab-row" }, el("span", { class: "tab", style: "padding-right:80px" }, `WHY ${name.toUpperCase()} · THIS PAINTING`)),
+    el("div", { style: "display:grid;grid-template-columns:repeat(3,minmax(0,1fr))" }, ...stats.map(([title, value, below], k) =>
+      el("div", { class: "stat" }, el("span", {}, title), el("span", k === 0 ? { class: "gold" } : {}, value), el("i", {}, below)))),
+    el("div", { style: "display:flex;flex-direction:column;gap:6px" },
+      el("span", { class: "label", style: "letter-spacing:0.22em;color:var(--mid);white-space:nowrap" }, `${name.toUpperCase()} % IF ONE GROUP IS SET TO THE TRAINING AVERAGE`),
+      el("div", { style: "display:flex;flex-wrap:wrap;gap:4px 22px" }, ...Object.entries(hidden).map(([group, change]) =>
+        el("span", {}, el("i", { style: "color:var(--mid)" }, GROUP_NAMES[group]), ` ${hiddenText(change, painter)}`)))));
 }
 
 export function resultScene({ steps, gallery, card, onAgain, onReplay, onEveryStep }) {
@@ -931,16 +986,11 @@ export function resultScene({ steps, gallery, card, onAgain, onReplay, onEverySt
     painterText.textContent = `The painter analysis needs a larger image: the shorter side must have at least ${number.format(card.smallest_short_side)} px, and this one has ${number.format(intake.short_side)}.`;
   }
 
-  const entry = recognition.recognised ? galleryEntry(best, recognition, count) : unknownEntry(best, recognition, count, result.painter);
-  const scores = result.painter
-    ? [["ACCURACY", card.accuracy, true], [`${PAINTERS[result.painter].toUpperCase()} PRECISION`, steps[7].data.precision], [`${PAINTERS[result.painter].toUpperCase()} RECALL`, steps[7].data.recall]]
-    : [["ACCURACY", card.accuracy, true], ["KNOWN PHOTOS", card.known_recognised / card.known_photos], ["FALSE ACCEPTS", card.false_accepts / card.unknown_photos]];
-  const short = { "Colour and intensity": "colour", "Texture (LBP, GLCM, Gabor)": "texture", "Edges and strokes (HOG, Harris, strokes)": "strokes", "All features": `all ${featureCount(card)} features` };
-  const model = el("section", { style: `${at(880, 590, 480)}display:flex;flex-direction:column;gap:14px`, "aria-label": "The model" },
-    el("div", { class: "tab-row" }, el("span", { class: "tab" }, `THE MODEL · ${card.test_paintings} UNSEEN PAINTINGS`)),
-    el("div", { style: "display:grid;grid-template-columns:repeat(3,minmax(0,1fr))" }, ...scores.map(([name, value, gold]) =>
-      el("div", { class: "stat" }, el("span", { style: name.length > 16 ? "letter-spacing:0.08em;white-space:nowrap" : "" }, name), el("span", gold ? { class: "gold" } : {}, percent(value))))),
-    el("span", { class: "note" }, `cross-validation, each group alone: ${card.ablation.map((row) => `${short[row.setting]} ${percent(row.accuracy)}`).join(" · ")}`));
+  // A photo too small for the painter analysis has no explanation.
+  const explanation = steps[7]?.data.explanation;
+  const brushwork = explanation ? brushworkTable(result.painter, explanation, card) : [];
+  const entry = recognition.recognised ? galleryEntry(best, recognition, count, brushwork) : unknownEntry(best, recognition, count, result.painter, brushwork);
+  const why = explanation ? whyPainter(result.painter, explanation, card) : el("section");
   const button = (text, kind, action) => {
     const node = el("button", { type: "button", class: kind }, text);
     node.addEventListener("click", action);
@@ -949,7 +999,7 @@ export function resultScene({ steps, gallery, card, onAgain, onReplay, onEverySt
   const buttons = el("div", { class: "buttons" }, button("ANALYSE ANOTHER", "main", onAgain), button("REPLAY", "quiet", onReplay), button("EVERY STEP", "quiet", onEveryStep));
   const parts = [candidates, points, notes];
   return {
-    nodes: [...nodes, drawing(...shapes, ...lines.map((line) => line.node)), ...parts, entry, model, buttons],
+    nodes: [...nodes, drawing(...shapes, ...lines.map((line) => line.node)), ...parts, entry, why, buttons],
     draw(t) {
       const rise = between(t, 0.6, 3);
       hero.style.opacity = between(t, 0, 1.6);
@@ -961,7 +1011,7 @@ export function resultScene({ steps, gallery, card, onAgain, onReplay, onEverySt
       for (const part of parts) {
         part.style.opacity = between(t, 1, 2.4);
       }
-      model.style.opacity = between(t, 3, 4.6);
+      why.style.opacity = between(t, 3, 4.6);
       buttons.style.opacity = between(t, 4.4, 5.6);
     },
   };
@@ -972,6 +1022,15 @@ export const SCENES = [intakeScene, preprocessingScene, patchesScene, claheScene
 // ---------------------------------------------------------------------------
 // Every step: images and numbers without motion
 // ---------------------------------------------------------------------------
+
+// The numbers of the "why" block and of the table on the paper.
+function explanationFacts(painter, { runner_up: runnerUp, lead, hidden, outside, typical_outside: typical, evidence }) {
+  return [[`lead over ${PAINTERS[runnerUp]}`, `${lead} points`],
+    ...Object.entries(hidden).map(([group, change]) => [`${GROUP_NAMES[group]} set to the training average`, hiddenText(change, painter)]),
+    ["features outside the training range", `${outside.length} (typical ${typical})${outside.length > 0 ? `: ${outside.join(", ")}` : ""}`],
+    ...(evidence.length === 0 ? [["measures that stand out", "none"]] : evidence.map((item) => [measureName(item),
+      `${measured([item.value], item)} (${PAINTERS[painter]} ${measured(item.predicted_range, item)}, ${PAINTERS[runnerUp]} ${measured(item.runner_up_range, item)})`]))];
+}
 
 export function stillSteps({ steps, gallery, card }) {
   const size = ([width, height]) => `${number.format(width)} × ${number.format(height)} px`;
@@ -991,7 +1050,8 @@ export function stillSteps({ steps, gallery, card }) {
     6: ({ data }) => [["decision", data.recognised ? "recognised" : "unknown painting"], ["matching points needed", data.threshold],
       ...data.candidates.map(({ painting_id: id, inliers }, k) => [`candidate ${k + 1}`, `${describe(gallery.get(id))}: ${inliers}`])],
     7: ({ data }) => [["painter", `${PAINTERS[data.label]}${data.low_confidence ? " (low confidence)" : ""}`], ...VOTE_ORDER.map((name) => [`probability, ${PAINTERS[name]}`, percent(data.probabilities[name])]),
-      ...data.pairs.map(([a, b], k) => [`${PAINTERS[a]} or ${PAINTERS[b]}`, data.decisions[k].toFixed(3)]), ["precision for this painter", percent(data.precision)], ["recall for this painter", percent(data.recall)]],
+      ...data.pairs.map(([a, b], k) => [`${PAINTERS[a]} or ${PAINTERS[b]}`, data.decisions[k].toFixed(3)]), ["precision for this painter", percent(data.precision)], ["recall for this painter", percent(data.recall)],
+      ...explanationFacts(data.label, data.explanation)],
     8: ({ data }) => [["painting", data.painting_id === "unknown" ? "unknown" : describe(gallery.get(data.painting_id))], ["painter by brushwork", data.painter ? PAINTERS[data.painter] : "not analysed"], ...(data.split_note ? [["dataset split", data.split_note]] : []), ["test accuracy of the model", percent(card.accuracy)]],
   };
   return Object.values(steps).map((step) => {
