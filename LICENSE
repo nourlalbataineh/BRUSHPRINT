@@ -1,0 +1,29 @@
+Copyright (c) 2026 The BrushPrint contributors. All rights reserved.
+
+This repository is public so that the project can be read and assessed. It is
+not open source, and no licence to use it is granted.
+
+Without written permission from the copyright holders, you may not copy,
+modify, publish, distribute, sublicense or sell this project or any part of
+it, use it in another project, or submit it as your own work.
+
+Exceptions:
+
+- The instructor and examiners of the course Computer Vision (606384) at the
+  University of Petra may download, run and keep a copy of the project in order
+  to assess it.
+- Anyone may use the public web console in a browser.
+- GitHub users keep the rights that GitHub's Terms of Service give them for
+  public repositories.
+
+Outside contributions are not accepted.
+
+Third-party material is not covered by this notice and keeps its own terms:
+
+- jSquash JPEG decoder: web/vendor/jsquash-jpeg/ (Apache-2.0, and the licences
+  in codec/LICENSE.codec.md)
+- Courier Prime and IBM Plex Mono fonts: web/fonts/ (SIL Open Font License)
+- Paintings and their metadata from the WikiArt dataset
+
+THE PROJECT IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND. THE COPYRIGHT
+HOLDERS ARE NOT LIABLE FOR ANY CLAIM OR DAMAGE ARISING FROM IT.
